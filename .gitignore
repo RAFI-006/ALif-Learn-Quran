@@ -1,33 +1,81 @@
-*.iml
+# ---------- Gradle / Kotlin ----------
 .gradle/
-.idea/
-.kotlin/
 build/
+.kotlin/
 local.properties
+*.hprof
+
+# ---------- IDE (Android Studio / IntelliJ / Fleet / VS Code) ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.fleet/
+.vscode/
+
+# ---------- Android ----------
 captures/
-.DS_Store
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+composeApp/release/
+composeApp/debug/
+
+# ---------- iOS / Xcode ----------
 xcuserdata/
 *.xcworkspace/xcuserdata/
+*.xcuserstate
+DerivedData/
 Pods/
-# ML: the model is downloaded at runtime / kept out of git (299 MB)
+*.ipa
+*.dSYM.zip
+*.dSYM/
+iosApp/Configuration/*.local.xcconfig
+
+# ---------- macOS / misc ----------
+.DS_Store
+*.log
+*.swp
+*~
+
+# ---------- Python / notebooks (ml/, scripts/, alif-avatar/tools) ----------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# ---------- ML: the model is downloaded at runtime / kept out of git (299 MB) ----------
 *.onnx
 *.ort
 ml/testdata/*.wav
-# Firebase backend
+
+# ---------- Firebase backend ----------
 firebase/functions/node_modules/
 firebase/functions/lib/
 firebase/.firebase/
+node_modules/
 firebase-debug.log
+firestore-debug.log
+ui-debug.log
 **/keys/*.json
 *-admin.json
 # Secret env files (the dev file with only ENFORCE_APP_CHECK=false is allowed)
+.env
 .env.*
 !firebase/functions/.env.alif-dev
 
-# Release signing secrets
+# Old duplicate of firebase/ (kept locally, not in git)
+alif-firebase-dev/
+
+# ---------- Release signing secrets ----------
 keystore.properties
 *.jks
 *.keystore
-
-# Old duplicate of firebase/ (kept locally, not in git)
-alif-firebase-dev/
+*.p12
+*.p8
+*.mobileprovision
