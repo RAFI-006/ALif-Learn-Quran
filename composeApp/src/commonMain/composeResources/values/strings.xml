@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Default (English) UI text. Translations live next to this folder: values-ar, values-hi,
+  values-id (+ values-in, Android's legacy code for Indonesian), values-bn, values-ml.
+  Keys marked "same in every language" (Arabic content, native language names, the brand) exist
+  only here; every other key must be added to all translation files too.
+  Formatting: %1$s / %1$d placeholders. A literal percent sign is a plain % (no %%).
+-->
+<resources>
+    <!-- Brand (same in every language) -->
+    <string name="brand_wordmark">ALIF</string>
+    <string name="brand_letter">ا</string>
+
+    <!-- Brand -->
+    <string name="brand_tagline">Learn Quran, one letter at a time.</string>
+    <string name="cd_alif_logo">ALIF logo</string>
+
+    <!-- Common -->
+    <string name="common_continue">Continue</string>
+    <string name="common_next">Next</string>
+    <string name="common_skip">Skip</string>
+    <string name="common_prefer_not_to_say">Prefer not to say</string>
+    <string name="common_save_error">Couldn’t save your choice. Please try again.</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_profile">Profile</string>
+    <string name="cd_selected">Selected</string>
+    <string name="cd_ustadha_noor">Ustadha Noor, your teacher</string>
+
+    <!-- Sign in -->
+    <string name="sign_in_google">Continue with Google</string>
+    <string name="sign_in_error">Couldn’t sign in. Check your connection and try again.</string>
+    <string name="sign_in_legal">By continuing, you agree to our %1$s and %2$s.</string>
+    <string name="sign_in_terms">Terms</string>
+    <string name="sign_in_privacy">Privacy Policy</string>
+
+    <!-- Welcome -->
+    <string name="welcome_iqra_caption">Iqra’ · Read</string>
+    <string name="welcome_iqra_eyebrow">THE FIRST WORD</string>
+    <string name="welcome_iqra_title">The first word revealed was “Read”</string>
+    <string name="welcome_iqra_meaning">Read, in the name of your Lord who created.</string>
+    <string name="welcome_iqra_reference">Al-ʿAlaq 96:1</string>
+    <string name="welcome_knowledge_eyebrow">THE PROPHET ﷺ SAID</string>
+    <string name="welcome_knowledge_title">Learning is part of your faith</string>
+    <string name="welcome_knowledge_meaning">Seeking knowledge is an obligation upon every Muslim.</string>
+    <string name="welcome_knowledge_reference">Sunan Ibn Majah 224 · graded sahih by al-Albani</string>
+    <string name="welcome_knowledge_note">Not a hobby — a duty, for every man and woman. And for the Qur’an, it begins with the letters.</string>
+    <string name="welcome_alif_eyebrow">MEET ALIF</string>
+    <string name="welcome_alif_title">Everything you need to learn Quran</string>
+    <string name="welcome_alif_subtitle">From your first letter to reading with confidence — at your own pace, in your own language.</string>
+    <string name="welcome_feature_lessons_title">Guided lessons</string>
+    <string name="welcome_feature_lessons_body">Clear, step-by-step lessons in your own language.</string>
+    <string name="welcome_feature_practice_title">Listen, say, write</string>
+    <string name="welcome_feature_practice_body">Hear it, say it aloud for instant feedback, then write it by hand.</string>
+    <string name="welcome_feature_quizzes_title">Quizzes and tests</string>
+    <string name="welcome_feature_quizzes_body">Check what you’ve learned and watch your progress grow.</string>
+    <string name="welcome_begin">Begin my journey</string>
+    <string name="cd_page_indicator">Page %1$d of %2$d</string>
+
+    <!-- Welcome: Arabic content and transliteration (same in every language) -->
+    <string name="welcome_iqra_arabic">ٱقْرَأْ</string>
+    <string name="welcome_iqra_verse">ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ</string>
+    <string name="welcome_iqra_ayah_marker">﴿١﴾</string>
+    <string name="welcome_iqra_transliteration">Iqraʾ bismi rabbika alladhī khalaq</string>
+    <string name="welcome_knowledge_hadith">طَلَبُ ٱلْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ</string>
+    <string name="welcome_knowledge_transliteration">Ṭalabu al-ʿilmi farīḍatun ʿalā kulli muslim</string>
+    <string name="welcome_alif_letters">ا ب ت</string>
+
+    <!-- Onboarding steps -->
+    <string name="onboarding_step">STEP %1$d OF %2$d</string>
+
+    <!-- Language -->
+    <string name="language_title">Which language would you like to learn in?</string>
+    <string name="language_subtitle">You can change this anytime in Profile.</string>
+    <string name="language_name_arabic">Arabic</string>
+    <string name="language_name_english">English</string>
+    <string name="language_name_hindi">Hindi</string>
+    <string name="language_name_indonesian">Indonesian</string>
+    <string name="language_name_bengali">Bengali</string>
+    <string name="language_name_malayalam">Malayalam</string>
+    <string name="language_primary_badge">PRIMARY</string>
+    <string name="language_default_medium">Default instructional medium</string>
+    <string name="language_note">Tajwīd phonetics &amp; Qur’anic morphology align automatically to your mother tongue phonemes.</string>
+
+    <!-- Language: native names (same in every language) -->
+    <string name="language_native_arabic">العربية</string>
+    <string name="language_native_english">English</string>
+    <string name="language_native_hindi">हिन्दी</string>
+    <string name="language_native_indonesian">Bahasa Indonesia</string>
+    <string name="language_native_bengali">বাংলা</string>
+    <string name="language_native_malayalam">മലയാളം</string>
+
+    <!-- Gender -->
+    <string name="gender_title">How should we address you?</string>
+    <string name="gender_subtitle">In Arabic, grammatical forms shift between masculine and feminine — so we can guide and praise you accurately.</string>
+    <string name="gender_female">Female</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_example_says">You’ll hear: %1$s</string>
+    <string name="gender_well_done">“well done”</string>
+    <string name="gender_note">Classical Arabic marks dual and singular address through vocalic inflections (%1$s). You can modify this choice anytime within settings.</string>
+
+    <!-- Gender: Arabic content (same in every language) -->
+    <string name="gender_female_pronoun">أَنْتِ</string>
+    <string name="gender_male_pronoun">أَنْتَ</string>
+    <string name="gender_female_praise">أَحْسَنْتِ</string>
+    <string name="gender_male_praise">أَحْسَنْتَ</string>
+    <string name="gender_harakat">الْحَرَكَات</string>
+
+    <!-- Age -->
+    <string name="age_title">How old are you?</string>
+    <string name="age_subtitle">We adjust the teaching pace and voice — the app looks the same for everyone.</string>
+    <string name="age_under_13">Under 13</string>
+    <string name="age_13_17">13–17</string>
+    <string name="age_18_24">18–24</string>
+    <string name="age_25_39">25–39</string>
+    <string name="age_40_59">40–59</string>
+    <string name="age_60_plus">60+</string>
+    <string name="age_years">years</string>
+
+    <!-- Home -->
+    <string name="home_title">Home</string>
+    <string name="home_salam">Assalamu alaikum,</string>
+    <string name="home_greeting_guest">Assalamu alaikum</string>
+    <string name="home_teacher_name">Ustadha Noor</string>
+    <string name="home_teacher_role">Your teacher</string>
+    <string name="home_teacher_role_male">Your teacher</string>
+    <string name="home_teacher_specialty">Classical Arabic &amp; Tajweed</string>
+    <string name="home_guide">Guide</string>
+    <string name="home_teacher_quote">“We’ll learn Arabic together — step by step, at your own pace.”</string>
+    <string name="home_step_listen">Listen</string>
+    <string name="home_step_listen_hint">(carefully)</string>
+    <string name="home_step_say">Say it</string>
+    <string name="home_step_say_hint">(out loud)</string>
+    <string name="home_step_write">Write it</string>
+    <string name="home_step_write_hint">(by hand)</string>
+    <string name="home_step_quiz">Quiz</string>
+    <string name="home_step_quiz_hint">(check yourself)</string>
+    <string name="home_step_test">Test</string>
+    <string name="home_step_test_hint">(each chapter)</string>
+    <string name="home_unlock_rule">Score %1$d% or more to unlock the next lesson.</string>
+    <string name="home_your_path">Your path</string>
+    <string name="home_chapter_count">2 chapters</string>
+    <string name="home_chapter_one_eyebrow">CHAPTER 1</string>
+    <string name="home_chapter_one_title">Master the Alphabet</string>
+    <string name="home_chapter_one_summary">%1$d letters · recognise, say &amp; write</string>
+    <string name="home_stage">Stage %1$d: %2$s</string>
+    <string name="home_completed">%1$d of %2$d completed</string>
+    <string name="home_start_with">Start with %1$s</string>
+    <string name="home_continue_with">Continue with %1$s</string>
+    <string name="home_chapter_two_eyebrow">CHAPTER 2</string>
+    <string name="home_chapter_two_title">Zabar, Zer &amp; Pesh</string>
+    <string name="home_chapter_two_locked">Unlocks after Chapter 1</string>
+    <string name="cd_bookmarks">Bookmarks</string>
+
+    <!-- Home: Arabic content (same in every language) -->
+    <string name="home_chapter_one_letters">ا ب ت</string>
+    <string name="home_chapter_two_letter">بَ</string>
+
+    <!-- Bottom tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_learn">Chapters</string>
+    <string name="tab_progress">Progress</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- ===== Chapter detail, lesson, writing, avatars ===== -->
+
+    <!-- Teachers (avatars) -->
+    <string name="teacher_noor">Ustadha Noor</string>
+    <string name="teacher_khurram">Ustaad Khurram</string>
+    <string name="cd_teacher">%1$s, your teacher. Tap to say hello.</string>
+
+    <!-- Chapter detail + lesson, shared -->
+    <string name="letter_of_total">LETTER %1$d OF %2$d</string>
+    <string name="percent_value">%1$d%</string>
+    <string name="score_none">—</string>
+
+    <!-- Chapter detail -->
+    <string name="chapter_mastery">Mastery</string>
+    <string name="chapter_unlock_tick">%1$d% req</string>
+    <string name="chapter_action_start">Start lesson</string>
+    <string name="chapter_action_continue">Continue lesson</string>
+    <string name="chapter_action_review">Review letter</string>
+    <string name="chapter_stat_mastered">Mastered</string>
+    <string name="chapter_stat_mastered_value">%1$d/%2$d</string>
+    <string name="chapter_stat_streak">Streak</string>
+    <string name="chapter_stat_attempts">Attempts</string>
+    <string name="chapter_your_alphabet">Your alphabet</string>
+    <string name="chapter_rtl_hint">Read right-to-left, exactly as written</string>
+    <string name="chapter_progress">Progress</string>
+    <string name="chapter_note_title">Scholastic note</string>
+    <string name="chapter_note_changes_shape">The letter %1$s changes shape depending on whether it sits at the beginning, middle, or end of a word.</string>
+    <string name="chapter_note_joins_right">The letter %1$s never joins the letter after it, so it has only two shapes: on its own and at the end of a word.</string>
+    <string name="cd_alphabet_info">About the alphabet</string>
+    <string name="cd_letter_mastered">%1$s, mastered</string>
+    <string name="cd_letter_review">%1$s, practise again later</string>
+    <string name="cd_letter_current">%1$s, current letter</string>
+    <string name="cd_letter_locked">%1$s, locked</string>
+
+    <!-- Lesson -->
+    <string name="cd_close_lesson">Close lesson</string>
+    <string name="cd_captions">Captions</string>
+    <string name="cd_lesson_progress">Step %1$d of %2$d</string>
+    <string name="lesson_step_say">Say</string>
+    <string name="lesson_step_write">Write</string>
+    <string name="lesson_step_result">Result</string>
+    <string name="lesson_tries">Tries</string>
+    <string name="lesson_tries_value">%1$d/%2$d</string>
+    <string name="cd_mic">Record yourself saying %1$s</string>
+    <string name="cd_write">Write the letter</string>
+    <string name="hint_say">Tap and say ‘%1$s’</string>
+    <string name="hint_preparing">Getting ready to listen… %1$d%</string>
+    <string name="hint_unavailable">Couldn’t get ready. Tap the mic to try again.</string>
+    <string name="hint_listening">Listening…</string>
+    <string name="hint_checking">Checking…</string>
+    <string name="hint_attempt">%1$d% · tap to try again</string>
+    <string name="hint_passed">%1$d% · now tap Write</string>
+    <string name="lesson_continue_later">Continue — practise later</string>
+    <string name="lesson_mastery">Mastery %1$d%</string>
+    <string name="lesson_unlocks_next">%1$d% unlocks %2$s</string>
+    <string name="lesson_unlocked_next">%1$s unlocked</string>
+    <string name="lesson_completes_chapter">%1$d% completes the chapter</string>
+    <string name="lesson_pronunciation">Pronunciation</string>
+    <string name="lesson_handwriting">Handwriting</string>
+
+    <!-- Writing sheet -->
+    <string name="write_title">Write %1$s</string>
+    <string name="write_subtitle">Trace over the grey letter</string>
+    <string name="cd_close_writing">Back to saying</string>
+    <string name="cd_writing_canvas">Writing area. Trace the letter %1$s with your finger.</string>
+    <string name="write_undo">Undo</string>
+    <string name="write_clear">Clear</string>
+    <string name="write_show_me">Show me</string>
+    <string name="write_check">Check my writing</string>
+
+    <!-- Lesson result -->
+    <string name="result_mastered">%1$s mastered</string>
+    <string name="result_keep_practising">Keep practising %1$s</string>
+    <string name="result_next">Next letter</string>
+    <string name="result_again">Practise again</string>
+    <string name="result_finish">Back to chapter</string>
+
+    <!-- Noor's captions in the lesson -->
+    <string name="noor_welcome">This is %1$s. Tap the microphone and say it with me.</string>
+    <string name="noor_getting_ready">One moment, I’m getting ready to listen.</string>
+    <string name="noor_cant_listen">I couldn’t get ready to listen. Check your connection and tap the mic again.</string>
+    <string name="noor_listening">I’m listening…</string>
+    <string name="noor_checking">Let me think about that…</string>
+    <string name="noor_excellent">Excellent! That’s exactly right.</string>
+    <string name="noor_close">Good, very close! Try to make it a little more like %1$s.</string>
+    <string name="noor_sounded_like">That sounded like %1$s (%2$s). Let’s try again.</string>
+    <string name="noor_try_again">Almost. Try once more.</string>
+    <string name="noor_nothing_heard">I couldn’t hear you clearly. Say it once more.</string>
+    <string name="noor_practise_later">We’ll practise this one again later. Now let’s write it.</string>
+    <string name="noor_write_intro">Now let’s write it. Trace over the grey letter and take your time.</string>
+    <string name="noor_write_demo">Watch the shape first, then trace it.</string>
+    <string name="noor_writing_good">Beautiful writing!</string>
+    <string name="noor_writing_retry">Nice try. Trace a little closer to the grey letter.</string>
+    <string name="noor_mastered">Mā shā’ Allāh! You’ve mastered %1$s.</string>
+    <string name="noor_keep_practising">Good work. We’ll come back to %1$s and make it stronger.</string>
+    <string name="noor_something_wrong">Something went wrong. Let’s try that again.</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile</string>
+    <string name="profile_your_learning">YOUR LEARNING</string>
+    <string name="profile_personalized">Personalized</string>
+    <string name="profile_teacher">Teacher</string>
+    <string name="profile_teaching_language">Teaching language</string>
+    <string name="profile_address_as">How Noor addresses you</string>
+    <string name="profile_age_range">Age range</string>
+    <string name="profile_not_set">Not set</string>
+    <string name="profile_address_value">(%1$s)</string>
+    <string name="profile_sadaqah_badge">SADAQAH JARIYAH</string>
+    <string name="profile_sadaqah_arabic">صَدَقَةٌ جَارِيَة</string>
+    <string name="profile_sadaqah_title">Share the gift of Arabic</string>
+    <string name="profile_sadaqah_body">Every letter your friend recites becomes a continuous light on your scales and theirs.</string>
+    <string name="profile_invite_friends">Invite friends</string>
+    <string name="profile_invite_message">I’m learning to read and pronounce Arabic letters with ALIF. Learn with me: %1$s</string>
+    <string name="profile_pick_teacher">Choose your teacher</string>
+    <string name="profile_pick_language">Teaching language</string>
+    <string name="profile_pick_address">How should Noor address you?</string>
+    <string name="profile_pick_age">Your age range</string>
+    <string name="profile_save_failed">Couldn’t save. Please try again.</string>
+    <string name="profile_selected">Selected</string>
+    <string name="profile_support">SUPPORT &amp; COMMUNITY</string>
+    <string name="profile_rate">Rate ALIF</string>
+    <string name="profile_rate_hint">Review</string>
+    <string name="profile_help">Help &amp; feedback</string>
+    <string name="profile_about">About ALIF</string>
+    <string name="profile_privacy">Privacy policy</string>
+    <string name="profile_terms">Terms of use</string>
+    <string name="profile_sign_out">Sign out</string>
+    <string name="profile_signing_out">Signing out…</string>
+    <string name="profile_sign_out_failed">Couldn’t sign out. Please try again.</string>
+    <string name="profile_colophon">ALIF v%1$s</string>
+    <string name="profile_alif_mark">ا</string>
+
+    <string name="mic_eyebrow">BEFORE YOU SPEAK</string>
+    <string name="mic_title">Let Noor hear you say it</string>
+    <string name="mic_subtitle">Noor needs your microphone to check your pronunciation and help you sound right.</string>
+    <string name="mic_private_title">Stays on your phone</string>
+    <string name="mic_private_body">Your voice is checked right here, even offline. It’s never uploaded.</string>
+    <string name="mic_tap_title">Only when you tap</string>
+    <string name="mic_tap_body">Noor listens only while the mic button is on.</string>
+    <string name="mic_quiet_title">A quiet spot helps</string>
+    <string name="mic_quiet_body">Speak clearly, about a hand’s length from the phone.</string>
+    <string name="mic_allow">Allow microphone</string>
+    <string name="mic_open_settings">Open Settings</string>
+    <string name="mic_skip">I’ll listen and write for now</string>
+    <string name="mic_not_now">Not now</string>
+    <string name="mic_change_later">You can change this anytime in Settings.</string>
+    <string name="mic_denied">Noor can’t hear you yet. Tap “Allow microphone” to try again.</string>
+    <string name="mic_blocked">The microphone is off for ALIF. Turn it on in Settings, then come back.</string>
+    <string name="noor_mic_needed">I need your microphone to hear you. Tap the mic and choose Allow.</string>
+
+    <plurals name="chapter_streak_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+
+    <!-- Offline voice setup (Stitch: ALIF - Offline Voice Setup): downloading Noor's listening model -->
+    <string name="cd_close_voice_setup">Close voice setup</string>
+    <string name="voice_setup_studio">Studio audio</string>
+    <string name="voice_setup_eyebrow">One-time setup</string>
+    <string name="voice_setup_title_downloading">Setting up your lessons</string>
+    <string name="voice_setup_stage_downloading">Downloading what you need</string>
+    <string name="voice_setup_stage_gathering">Gathering the sounds of every letter</string>
+    <string name="voice_setup_stage_building">Building your learning space</string>
+    <string name="voice_setup_title_paused">Download paused</string>
+    <string name="voice_setup_title_verifying">Checking the download</string>
+    <string name="voice_setup_title_ready">Everything is ready</string>
+    <string name="voice_setup_title_confirm">Use mobile data?</string>
+    <string name="voice_setup_title_offline">You’re offline</string>
+    <string name="voice_setup_title_storage">Not enough space</string>
+    <string name="voice_setup_title_checksum">The download didn’t check out</string>
+    <string name="voice_setup_title_network">The connection dropped</string>
+    <string name="voice_setup_title_not_hosted">%1$s’s listening model isn’t available yet</string>
+    <string name="voice_setup_title_broken">%1$s’s listening model needs a fresh copy</string>
+    <string name="voice_setup_title_unknown">Something went wrong</string>
+    <string name="voice_setup_preparing">Preparing the download…</string>
+    <string name="voice_setup_progress">%1$d MB of %2$d MB</string>
+    <string name="voice_setup_progress_minutes">%1$d MB of %2$d MB · about %3$d min left</string>
+    <string name="voice_setup_progress_soon">%1$d MB of %2$d MB · less than a minute left</string>
+    <string name="voice_setup_verifying_body">Making sure every part arrived safely.</string>
+    <string name="voice_setup_ready_body">Opening your lesson…</string>
+    <string name="voice_setup_confirm_body">One-time %1$d MB download. Use mobile data?</string>
+    <string name="voice_setup_offline_body">Needs internet once to download %1$s’s listening model.</string>
+    <string name="voice_setup_storage_body">There isn’t enough free space on this phone. Free up some space, then try again.</string>
+    <string name="voice_setup_checksum_body">The file arrived damaged twice. Try again to download a fresh copy.</string>
+    <string name="voice_setup_network_body">Your progress is saved. Try again to pick up where it stopped.</string>
+    <string name="voice_setup_not_hosted_body">Copy alif_phoneme_int8.onnx into the app’s models folder, then try again.</string>
+    <string name="voice_setup_broken_body">The saved model can’t be opened. Try again to download it again.</string>
+    <string name="voice_setup_unknown_body">Please try again in a moment.</string>
+    <string name="voice_setup_connected">Connected</string>
+    <string name="voice_setup_offline">Offline</string>
+    <string name="voice_setup_paused">Paused</string>
+    <string name="voice_setup_pause">Pause</string>
+    <string name="voice_setup_resume">Resume</string>
+    <string name="voice_setup_retry">Try again</string>
+    <string name="voice_setup_explain">A single download, and %1$s can listen to every letter you say, fully offline, forever.</string>
+    <string name="voice_setup_while_you_wait">While you wait</string>
+    <string name="voice_setup_privacy_title">Your voice stays here</string>
+    <string name="voice_setup_privacy_body">%1$s listens and checks your letters right on this phone, without the internet. That’s why we’re setting it all up here first.</string>
+    <string name="voice_setup_did_you_know">Did you know? Arabic is read right to left, so our alphabet begins at the top right of the illuminated page.</string>
+    <string name="voice_setup_leave_note">You can leave the app. We’ll let you know when %1$s is ready.</string>
+    <string name="voice_setup_stay_note">Keep ALIF open until the download finishes.</string>
+    <string name="voice_setup_use_mobile_data">Use mobile data</string>
+    <string name="voice_setup_wait_for_wifi">Wait for Wi-Fi</string>
+    <string name="voice_setup_not_now">Not now</string>
+    <string name="voice_setup_notification_channel">Lesson setup</string>
+    <string name="voice_setup_notification_ready_body">Open ALIF and say your first letter.</string>
+</resources>

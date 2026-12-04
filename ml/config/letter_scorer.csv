@@ -1,0 +1,197 @@
+﻿file,letter,score,verdict,sounded_like,heard
+001_rafi_qaaf_name_correct_t1.wav,ق,100.0,pass,,q
+002_rafi_qaaf_name_correct_t2.wav,ق,80.1,pass,ك,k aa f
+003_rafi_qaaf_name_correct_t3.wav,ق,80.3,pass,ك,k a aa f
+004_rafi_qaaf_name_correct_t4.wav,ق,100.0,pass,,q aa
+005_rafi_seen_name_correct_t1.wav,س,99.6,pass,,s a n
+006_rafi_seen_name_correct_t2.wav,س,99.9,pass,,s ii n
+007_rafi_seen_name_correct_t3.wav,س,99.6,pass,,s n
+008_rafi_seen_name_correct_t4.wav,س,100.0,pass,,s a m
+009_rafi_saad_name_correct_t1.wav,ص,80.7,pass,س,s aa d
+010_rafi_saad_name_correct_t2.wav,ص,99.2,pass,,S aa d
+011_rafi_saad_name_correct_t3.wav,ص,80.0,pass,ز,z aa d
+012_rafi_saad_name_correct_t4.wav,ص,0.0,fail,د,d aa aa d
+013_rafi_kaaf_name_correct_t1.wav,ك,97.0,pass,,k aa
+014_rafi_kaaf_name_correct_t2.wav,ك,80.0,pass,ق,q aa f
+015_rafi_kaaf_name_correct_t3.wav,ك,80.1,pass,ق,q aa b
+016_rafi_kaaf_name_correct_t4.wav,ك,98.9,pass,,k aa b
+017_rafi_haa_name_correct_t1.wav,ح,80.5,pass,ه,h aa
+018_rafi_haa_name_correct_t2.wav,ح,80.2,pass,ه,h
+019_rafi_haa_name_correct_t3.wav,ح,96.1,pass,,H aa
+020_rafi_haa_name_correct_t4.wav,ح,81.9,pass,ه,h aa
+021_rafi_haah_name_correct_t1.wav,ه,99.7,pass,,h aa
+022_rafi_haah_name_correct_t2.wav,ه,97.1,pass,,h aa
+023_rafi_haah_name_correct_t3.wav,ه,0.0,fail,,aa
+024_rafi_haah_name_correct_t4.wav,ه,99.9,pass,,h aa
+025_rafi_ayn_name_correct_t1.wav,ع,80.0,pass,ا,< aa n
+026_rafi_ayn_name_correct_t2.wav,ع,100.0,pass,,E aa n
+027_rafi_ayn_name_correct_t3.wav,ع,80.1,pass,ا,< i
+028_rafi_ayn_name_correct_t4.wav,ع,80.0,pass,ا,< ii n
+029_rafi_alif_name_correct_t1.wav,ا,98.1,pass,,< a l i f
+030_rafi_alif_name_correct_t2.wav,ا,99.5,pass,,< a l f < a l i f
+031_rafi_alif_name_correct_t3.wav,ا,99.1,pass,,< a l i m
+032_rafi_alif_name_correct_t4.wav,ا,99.2,pass,,< a r i m
+033_rafi_baa_name_correct_t1.wav,ب,100.0,pass,,b aa
+034_rafi_baa_name_correct_t2.wav,ب,100.0,pass,,b aa
+035_rafi_baa_name_correct_t3.wav,ب,81.3,pass,م,m aa h
+036_rafi_baa_name_correct_t4.wav,ب,100.0,pass,,b aa
+037_rafi_taa_name_correct_t1.wav,ت,24.5,fail,ا,< aa m
+038_rafi_taa_name_correct_t2.wav,ت,97.9,pass,,t
+039_rafi_taa_name_correct_t3.wav,ت,31.4,fail,ا,< aa
+040_rafi_taa_name_correct_t4.wav,ت,98.8,pass,,t aa
+041_rafi_thaa_name_correct_t1.wav,ث,80.0,pass,س,s aa
+042_rafi_thaa_name_correct_t2.wav,ث,80.0,pass,ز,z aa
+043_rafi_thaa_name_correct_t3.wav,ث,0.8,fail,ت,t aa aa
+044_rafi_thaa_name_correct_t4.wav,ث,80.0,pass,س,s aa
+045_rafi_jeem_name_correct_t1.wav,ج,6.7,fail,د,d ii m
+046_rafi_jeem_name_correct_t2.wav,ج,14.3,fail,ك,k ii n
+047_rafi_jeem_name_correct_t3.wav,ج,16.4,fail,د,d ii l
+048_rafi_jeem_name_correct_t4.wav,ج,0.0,fail,,aa
+049_rafi_khaa_name_correct_t1.wav,خ,0.2,fail,ه,h aa n
+050_rafi_khaa_name_correct_t2.wav,خ,80.0,pass,ك,k
+051_rafi_khaa_name_correct_t3.wav,خ,100.0,pass,,x aa l
+052_rafi_khaa_name_correct_t4.wav,خ,2.0,fail,ف,f
+053_rafi_daal_name_correct_t1.wav,د,19.4,fail,ب,b aa l
+054_rafi_daal_name_correct_t2.wav,د,4.3,fail,ل,aa l
+055_rafi_daal_name_correct_t3.wav,د,99.7,pass,,d aa l
+056_rafi_daal_name_correct_t4.wav,د,2.7,fail,ل,l < aa l
+057_rafi_dhaal_name_correct_t1.wav,ذ,80.0,pass,د,d aa n
+058_rafi_dhaal_name_correct_t2.wav,ذ,80.0,pass,د,d aa n
+059_rafi_dhaal_name_correct_t3.wav,ذ,80.0,pass,ز,z aa l
+060_rafi_dhaal_name_correct_t4.wav,ذ,80.0,pass,ز,z aa l
+061_rafi_raa_name_correct_t1.wav,ر,0.0,fail,ز,z aa l
+062_rafi_raa_name_correct_t2.wav,ر,0.0,fail,ز,z aa l
+063_rafi_raa_name_correct_t3.wav,ر,97.4,pass,,r aa
+064_rafi_raa_name_correct_t4.wav,ر,0.1,fail,ذ,* aa
+065_rafi_zaay_name_correct_t1.wav,ز,0.0,fail,ل,l aa
+066_rafi_zaay_name_correct_t2.wav,ز,100.0,pass,,z aa
+067_rafi_zaay_name_correct_t3.wav,ز,99.8,pass,,z aa
+068_rafi_zaay_name_correct_t4.wav,ز,100.0,pass,,z aa
+069_rafi_sheen_name_correct_t1.wav,ش,80.0,pass,س,s n
+070_rafi_sheen_name_correct_t2.wav,ش,0.5,fail,ت,t ii ii n
+071_rafi_sheen_name_correct_t3.wav,ش,80.0,pass,س,s ii n
+072_rafi_sheen_name_correct_t4.wav,ش,80.0,pass,س,s n
+073_rafi_daad_name_correct_t1.wav,ض,80.0,pass,س,s n
+074_rafi_daad_name_correct_t2.wav,ض,80.0,pass,ز,z aa d
+075_rafi_daad_name_correct_t3.wav,ض,80.0,pass,س,s aa E d
+076_rafi_daad_name_correct_t4.wav,ض,0.0,fail,ع,E aa d
+077_rafi_taa_name_correct_t1.wav,ط,80.0,pass,د,aa d
+078_rafi_taa_name_correct_t2.wav,ط,80.0,pass,ت,t aa aa
+079_rafi_taa_name_correct_t3.wav,ط,0.0,fail,ل,l aa aa
+080_rafi_taa_name_correct_t4.wav,ط,0.0,fail,,aa
+081_rafi_zaa_name_correct_t1.wav,ظ,80.0,pass,ت,t aa
+082_rafi_zaa_name_correct_t2.wav,ظ,80.0,pass,ز,z aa
+083_rafi_zaa_name_correct_t3.wav,ظ,80.0,pass,ز,z aa
+084_rafi_zaa_name_correct_t4.wav,ظ,0.0,fail,,aa
+085_rafi_ghayn_name_correct_t1.wav,غ,0.0,fail,ز,z aa
+086_rafi_ghayn_name_correct_t2.wav,غ,80.0,pass,ك,k aa n
+087_rafi_ghayn_name_correct_t3.wav,غ,100.0,pass,,g a y n
+088_rafi_ghayn_name_correct_t4.wav,غ,99.9,pass,,g aa n
+089_rafi_faa_name_correct_t1.wav,ف,97.1,pass,,f aa
+090_rafi_faa_name_correct_t2.wav,ف,0.0,fail,,aa
+091_rafi_faa_name_correct_t3.wav,ف,99.8,pass,,f aa b
+092_rafi_faa_name_correct_t4.wav,ف,99.9,pass,,f aa
+093_rafi_laam_name_correct_t1.wav,ل,100.0,pass,,l aa m
+094_rafi_laam_name_correct_t2.wav,ل,0.8,fail,م,m
+095_rafi_laam_name_correct_t3.wav,ل,99.9,pass,,l aa n
+096_rafi_laam_name_correct_t4.wav,ل,94.1,pass,,l E aa m
+097_rafi_meem_name_correct_t1.wav,م,100.0,pass,,m ii n
+098_rafi_meem_name_correct_t2.wav,م,99.8,pass,,ii m
+099_rafi_meem_name_correct_t3.wav,م,99.7,pass,,m ii m
+100_rafi_meem_name_correct_t4.wav,م,100.0,pass,,m
+101_rafi_noon_name_correct_t1.wav,ن,4.8,fail,ي,y uu m
+102_rafi_noon_name_correct_t2.wav,ن,82.8,pass,ل,l a n
+103_rafi_noon_name_correct_t3.wav,ن,81.0,pass,ل,aa l
+104_rafi_noon_name_correct_t4.wav,ن,83.6,pass,ل,l aa n
+105_rafi_waaw_name_correct_t1.wav,و,97.0,pass,,w aa
+106_rafi_waaw_name_correct_t2.wav,و,95.2,pass,,w aa
+107_rafi_waaw_name_correct_t3.wav,و,0.0,fail,,aa
+108_rafi_waaw_name_correct_t4.wav,و,96.9,pass,,w aa
+109_rafi_yaa_name_correct_t1.wav,ي,99.6,pass,,y aa
+110_rafi_yaa_name_correct_t2.wav,ي,0.0,fail,,aa
+111_rafi_yaa_name_correct_t3.wav,ي,99.4,pass,,y aa
+112_rafi_yaa_name_correct_t4.wav,ي,100.0,pass,,y aa
+113_mehnaz_qaaf_name_correct_t1.wav,ق,40.3,fail,ب,b a * r k aa
+114_mehnaz_qaaf_name_correct_t2.wav,ق,99.8,pass,,q a u < aa l y aa q aa l
+115_mehnaz_qaaf_name_correct_t3.wav,ق,99.2,pass,,q aa
+116_mehnaz_seen_name_correct_t1.wav,س,37.3,fail,ق,q s n
+117_mehnaz_seen_name_correct_t2.wav,س,96.5,pass,,s n
+118_mehnaz_seen_name_correct_t3.wav,س,84.0,pass,ث,^ uu n
+119_mehnaz_saad_name_correct_t1.wav,ص,80.0,pass,س,s aa E d
+120_mehnaz_saad_name_correct_t2.wav,ص,80.0,pass,س,s aa d
+121_mehnaz_saad_name_correct_t3.wav,ص,80.0,pass,س,s aa d
+122_mehnaz_kaaf_name_correct_t1.wav,ك,80.0,pass,ق,q aa f
+123_mehnaz_kaaf_name_correct_t2.wav,ك,99.7,pass,,k aa
+124_mehnaz_kaaf_name_correct_t3.wav,ك,80.0,pass,ق,q aa
+125_mehnaz_haa_name_correct_t1.wav,ح,80.0,pass,ه,h aa
+126_mehnaz_haa_name_correct_t2.wav,ح,0.6,fail,ل,l
+127_mehnaz_haa_name_correct_t3.wav,ح,80.0,pass,ه,h aa
+128_mehnaz_haah_name_correct_t1.wav,ه,100.0,pass,,h aa
+129_mehnaz_haah_name_correct_t2.wav,ه,100.0,pass,,h aa l
+130_mehnaz_haah_name_correct_t3.wav,ه,100.0,pass,,h aa
+131_mehnaz_ayn_name_correct_t1.wav,ع,80.0,pass,ا,< aa n
+132_mehnaz_ayn_name_correct_t2.wav,ع,99.3,pass,,E aa n
+133_mehnaz_ayn_name_correct_t3.wav,ع,80.1,pass,ا,< aa n
+134_mehnaz_alif_name_correct_t1.wav,ا,100.0,pass,,< a l i f
+135_mehnaz_alif_name_correct_t2.wav,ا,81.8,pass,ع,E a n ii f
+136_mehnaz_alif_name_correct_t3.wav,ا,99.9,pass,,< a l ii f
+137_mehnaz_baa_name_correct_t1.wav,ب,98.1,pass,,a b aa h
+138_mehnaz_baa_name_correct_t2.wav,ب,99.9,pass,,b aa
+139_mehnaz_baa_name_correct_t3.wav,ب,80.6,pass,م,m aa
+140_mehnaz_taa_name_correct_t1.wav,ت,97.2,pass,,t aa
+141_mehnaz_taa_name_correct_t2.wav,ت,4.9,fail,س,s aa
+142_mehnaz_taa_name_correct_t3.wav,ت,13.9,fail,ق,q y l
+143_mehnaz_thaa_name_correct_t1.wav,ث,0.0,fail,ت,t aa m
+144_mehnaz_thaa_name_correct_t2.wav,ث,0.0,fail,ت,t aa
+145_mehnaz_thaa_name_correct_t3.wav,ث,0.5,fail,ت,t m
+146_mehnaz_jeem_name_correct_t1.wav,ج,80.0,pass,ز,z n
+147_mehnaz_jeem_name_correct_t2.wav,ج,80.0,pass,ز,z ii m
+148_mehnaz_jeem_name_correct_t3.wav,ج,100.0,pass,,j aa
+149_mehnaz_khaa_name_correct_t1.wav,خ,82.3,pass,ق,q aa m
+150_mehnaz_khaa_name_correct_t2.wav,خ,95.7,pass,,x aa
+151_mehnaz_khaa_name_correct_t3.wav,خ,100.0,pass,,x a y
+152_mehnaz_daal_name_correct_t1.wav,د,19.6,fail,ن,n aa l
+153_mehnaz_daal_name_correct_t2.wav,د,98.4,pass,,d aa l
+154_mehnaz_daal_name_correct_t3.wav,د,84.2,pass,ذ,* aa l
+155_mehnaz_dhaal_name_correct_t1.wav,ذ,0.3,fail,ه,h aa E ii
+156_mehnaz_dhaal_name_correct_t2.wav,ذ,80.0,pass,س,s aa E
+157_mehnaz_dhaal_name_correct_t3.wav,ذ,80.0,pass,ج,j aa l
+158_mehnaz_raa_name_correct_t1.wav,ر,98.3,pass,,r aa
+159_mehnaz_raa_name_correct_t2.wav,ر,99.3,pass,,r aa
+160_mehnaz_raa_name_correct_t3.wav,ر,81.3,pass,ل,l aa
+161_mehnaz_zaay_name_correct_t1.wav,ز,81.5,pass,ذ,* aa
+162_mehnaz_zaay_name_correct_t2.wav,ز,1.3,fail,ت,t ii
+163_mehnaz_zaay_name_correct_t3.wav,ز,83.7,pass,ذ,* aa
+164_mehnaz_sheen_name_correct_t1.wav,ش,80.0,pass,س,s
+165_mehnaz_sheen_name_correct_t2.wav,ش,82.5,pass,س,s n
+166_mehnaz_sheen_name_correct_t3.wav,ش,81.0,pass,س,s m
+167_mehnaz_daad_name_correct_t1.wav,ض,80.0,pass,د,d a E d
+168_mehnaz_daad_name_correct_t2.wav,ض,80.0,pass,ز,z aa d
+169_mehnaz_daad_name_correct_t3.wav,ض,80.0,pass,ج,j aa d
+170_mehnaz_taa_name_correct_t1.wav,ط,80.0,pass,ت,t aa
+171_mehnaz_taa_name_correct_t2.wav,ط,0.0,fail,ل,l aa aa
+172_mehnaz_taa_name_correct_t3.wav,ط,80.0,pass,ت,t uu
+173_mehnaz_zaa_name_correct_t1.wav,ظ,80.0,pass,ز,z uu
+174_mehnaz_zaa_name_correct_t2.wav,ظ,80.0,pass,ز,z aa
+175_mehnaz_zaa_name_correct_t3.wav,ظ,80.0,pass,ز,z aa m
+176_mehnaz_ghayn_name_correct_t1.wav,غ,0.1,fail,د,d aa
+177_mehnaz_ghayn_name_correct_t2.wav,غ,80.0,pass,ك,k aa n
+178_mehnaz_ghayn_name_correct_t3.wav,غ,0.0,fail,د,d aa n
+179_mehnaz_faa_name_correct_t1.wav,ف,94.7,pass,,f aa
+180_mehnaz_faa_name_correct_t2.wav,ف,100.0,pass,,f aa
+181_mehnaz_faa_name_correct_t3.wav,ف,94.1,pass,,f
+182_mehnaz_laam_name_correct_t1.wav,ل,100.0,pass,,l aa m
+183_mehnaz_laam_name_correct_t2.wav,ل,99.9,pass,,l aa m
+184_mehnaz_laam_name_correct_t3.wav,ل,100.0,pass,,l aa m
+185_mehnaz_meem_name_correct_t1.wav,م,100.0,pass,,m a yy ii n
+186_mehnaz_meem_name_correct_t2.wav,م,100.0,pass,,m a n
+187_mehnaz_meem_name_correct_t3.wav,م,99.7,pass,,m i n
+188_mehnaz_noon_name_correct_t1.wav,ن,85.6,pass,ل,l uu n
+189_mehnaz_noon_name_correct_t2.wav,ن,85.1,pass,ل,l a n
+190_mehnaz_noon_name_correct_t3.wav,ن,97.5,pass,,n uu n
+191_mehnaz_waaw_name_correct_t1.wav,و,0.9,fail,ظ,Z aa
+192_mehnaz_waaw_name_correct_t2.wav,و,96.9,pass,,w aa
+193_mehnaz_waaw_name_correct_t3.wav,و,13.7,fail,ض,D aa
+194_mehnaz_yaa_name_correct_t1.wav,ي,51.1,fail,ل,l y aa
+195_mehnaz_yaa_name_correct_t2.wav,ي,99.4,pass,,y aa
+196_mehnaz_yaa_name_correct_t3.wav,ي,100.0,pass,,y aa

@@ -1,0 +1,17 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /tts/{all=**}     { allow read: if request.auth != null; allow write: if false; }
+    match /avatars/{all=**} { allow read: if request.auth != null; allow write: if false; }
+
+    // Beta voice collection (docs/context/ALIF — Beta voice collection.md).
+    // Only the alif-dev bucket accepts uploads, so production can never receive audio.
+    match /recordings/{uid}/{file} {
+      allow create, update: if bucket == 'alif-dev.firebasestorage.app'
+        && request.auth != null && request.auth.uid == uid
+        && request.resource.contentType == 'audio/wav'
+        && request.resource.size < 400 * 1024;
+      allow read, delete: if false;
+    }
+  }
+}

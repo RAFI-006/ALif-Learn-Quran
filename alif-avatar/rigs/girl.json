@@ -1,0 +1,193 @@
+{
+  "format": "alif-avatar",
+  "version": 1,
+  "id": "girl",
+  "name": "Ustadha Noor",
+  "viewBox": [
+    400,
+    480
+  ],
+  "pivots": {
+    "body": [
+      200,
+      480
+    ],
+    "head": [
+      200,
+      300
+    ]
+  },
+  "palette": {
+    "skin": "#E7B792",
+    "skinShade": "#C98C69",
+    "ink": "#252A36",
+    "lip": "#B0605A",
+    "mouthInner": "#6B2C2C",
+    "blush": "#E58C7E",
+    "scarf": "#8FA3C4",
+    "scarfShade": "#7489AE",
+    "scarfLight": "#A9B9D5",
+    "blouse": "#F5F3EE",
+    "blouseShade": "#E4E0D6",
+    "white": "#FFFFFF"
+  },
+  "layers": [
+    {
+      "id": "blouse",
+      "group": "body",
+      "d": "M34 480 C40 404 96 366 158 352 L242 352 C304 366 360 404 366 480 Z",
+      "fill": "blouse"
+    },
+    {
+      "id": "blouseFold",
+      "group": "body",
+      "d": "M92 480 C98 440 110 410 128 392",
+      "stroke": "blouseShade",
+      "strokeWidth": 3
+    },
+    {
+      "id": "blouseFold2",
+      "group": "body",
+      "d": "M308 480 C302 440 290 410 272 392",
+      "stroke": "blouseShade",
+      "strokeWidth": 3
+    },
+    {
+      "id": "drape",
+      "group": "body",
+      "d": "M118 296 C92 330 64 360 50 410 L44 456 C110 442 160 452 200 478 C240 452 290 442 356 456 L350 410 C336 360 308 330 282 296 Z",
+      "fill": "scarf"
+    },
+    {
+      "id": "drapeFold",
+      "group": "body",
+      "d": "M146 360 C140 392 144 424 156 452",
+      "stroke": "scarfShade",
+      "strokeWidth": 3
+    },
+    {
+      "id": "drapeFold2",
+      "group": "body",
+      "d": "M254 360 C260 392 256 424 244 452",
+      "stroke": "scarfShade",
+      "strokeWidth": 3
+    },
+    {
+      "id": "hood",
+      "group": "head",
+      "d": "M200 90 C284 90 320 150 318 222 C316 280 300 318 280 342 L120 342 C100 318 84 280 82 222 C80 150 116 90 200 90 Z",
+      "fill": "scarf"
+    },
+    {
+      "id": "hoodShine",
+      "group": "head",
+      "d": "M108 196 C104 244 112 290 132 324",
+      "stroke": "scarfLight",
+      "strokeWidth": 4,
+      "opacity": 0.8
+    },
+    {
+      "id": "chinShadow",
+      "group": "head",
+      "d": "M156 306 a44 14 0 1 0 88 0 a44 14 0 1 0 -88 0",
+      "fill": "scarfShade",
+      "opacity": 0.9
+    },
+    {
+      "id": "face",
+      "group": "head",
+      "d": "M200 126 C250 126 272 168 272 212 C272 262 244 304 200 304 C156 304 128 262 128 212 C128 168 150 126 200 126 Z",
+      "fill": "skin"
+    },
+    {
+      "id": "faceShade",
+      "group": "head",
+      "d": "M236 136 C262 154 274 186 272 222 C270 262 248 296 214 303 C244 286 260 256 262 222 C264 188 254 158 236 136 Z",
+      "fill": "skinShade",
+      "opacity": 0.3
+    },
+    {
+      "id": "underscarf",
+      "group": "head",
+      "d": "M126 206 C128 152 160 120 200 120 C240 120 272 152 274 206 C262 170 236 150 200 150 C164 150 138 170 126 206 Z",
+      "fill": "scarfShade"
+    },
+    {
+      "id": "scarfEdge",
+      "group": "head",
+      "d": "M120 214 C120 150 156 112 200 112 C244 112 280 150 280 214 C272 160 240 128 200 128 C160 128 128 160 120 214 Z",
+      "fill": "scarfLight",
+      "opacity": 0.55
+    },
+    {
+      "id": "nose",
+      "group": "head",
+      "d": "M201 232 C198 244 196 250 201 253",
+      "stroke": "skinShade",
+      "strokeWidth": 3
+    },
+    {
+      "type": "face"
+    },
+    {
+      "id": "pin",
+      "group": "head",
+      "d": "M268 300 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0",
+      "fill": "#D9B875"
+    }
+  ],
+  "face": {
+    "eyes": {
+      "left": [
+        172,
+        222
+      ],
+      "right": [
+        228,
+        222
+      ],
+      "rx": 8,
+      "ry": 10,
+      "color": "ink",
+      "lid": true,
+      "lash": true
+    },
+    "brows": {
+      "left": [
+        172,
+        199
+      ],
+      "right": [
+        228,
+        199
+      ],
+      "width": 28,
+      "thickness": 4.5,
+      "color": "#4A3A33"
+    },
+    "mouth": {
+      "center": [
+        200,
+        276
+      ],
+      "width": 34,
+      "color": "lip",
+      "inner": "mouthInner",
+      "strokeWidth": 3
+    },
+    "blush": {
+      "left": [
+        158,
+        256
+      ],
+      "right": [
+        242,
+        256
+      ],
+      "rx": 14,
+      "ry": 8,
+      "color": "blush"
+    }
+  },
+  "sparkleColor": "#D9B875"
+}

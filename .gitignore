@@ -1,0 +1,33 @@
+*.iml
+.gradle/
+.idea/
+.kotlin/
+build/
+local.properties
+captures/
+.DS_Store
+xcuserdata/
+*.xcworkspace/xcuserdata/
+Pods/
+# ML: the model is downloaded at runtime / kept out of git (299 MB)
+*.onnx
+*.ort
+ml/testdata/*.wav
+# Firebase backend
+firebase/functions/node_modules/
+firebase/functions/lib/
+firebase/.firebase/
+firebase-debug.log
+**/keys/*.json
+*-admin.json
+# Secret env files (the dev file with only ENFORCE_APP_CHECK=false is allowed)
+.env.*
+!firebase/functions/.env.alif-dev
+
+# Release signing secrets
+keystore.properties
+*.jks
+*.keystore
+
+# Old duplicate of firebase/ (kept locally, not in git)
+alif-firebase-dev/

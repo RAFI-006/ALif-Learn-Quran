@@ -1,0 +1,9 @@
+{
+  "name": "alif-functions",
+  "private": true,
+  "main": "lib/index.js",
+  "engines": { "node": "24" },
+  "scripts": { "build": "tsc", "deploy": "firebase deploy --only functions" },
+  "dependencies": { "firebase-admin": "latest", "firebase-functions": "latest" },
+  "devDependencies": { "typescript": "latest", "@types/node": "^24" }
+}

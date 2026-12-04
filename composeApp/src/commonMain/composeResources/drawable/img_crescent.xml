@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Crescent moon from the ALIF designs. Tinted gold at use site. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:fillColor="#FF000000" android:pathData="M12.1,2C6.7,2.6 2.5,7.1 2.5,12.6C2.5,18.3 7.2,23 12.9,23C15.6,23 18.1,22 20,20.3C14.3,19.8 9.9,15 9.9,9.1C9.9,6.2 10.8,3.7 12.1,2Z" />
+</vector>

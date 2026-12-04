@@ -1,0 +1,5 @@
+functions/node_modules/
+functions/lib/
+*-admin.json
+.firebase/
+firebase-debug.log

@@ -1,0 +1,1306 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "3da309e1eb4bcadcd44d76e1c0446a92",
+    "entities": [
+      {
+        "tableName": "profile",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`uid` TEXT NOT NULL, `displayName` TEXT, `email` TEXT, `photoUrl` TEXT, `authProviders` TEXT NOT NULL, `appLanguage` TEXT NOT NULL, `teacherLanguage` TEXT NOT NULL, `gender` TEXT, `ageGroup` TEXT, `isMinor` INTEGER NOT NULL, `teacherId` TEXT NOT NULL, `onboardingCompleted` INTEGER NOT NULL, `onboardingStep` TEXT, `onboardingCompletedAt` INTEGER, `currentChapterId` TEXT NOT NULL, `currentLetterId` TEXT, `totalPracticeMs` INTEGER NOT NULL, `lettersMastered` INTEGER NOT NULL, `streakCurrent` INTEGER NOT NULL, `streakLongest` INTEGER NOT NULL, `lastActiveDate` TEXT, `dailyGoalMinutes` INTEGER, `timeZone` TEXT NOT NULL, `reminderEnabled` INTEGER NOT NULL, `reminderTime` TEXT, `appearance` TEXT NOT NULL, `textSize` TEXT NOT NULL, `voiceSpeed` TEXT NOT NULL, `soundEffects` INTEGER NOT NULL, `notificationsOptIn` INTEGER NOT NULL, `analyticsOptIn` INTEGER NOT NULL, `marketingOptIn` INTEGER NOT NULL, `voiceDonationOptIn` INTEGER NOT NULL, `voiceDonationOptInAt` INTEGER, `privacyPolicyVersion` TEXT, `termsVersion` TEXT, `subscriptionPlan` TEXT, `subscriptionStatus` TEXT, `subscriptionExpiresAt` INTEGER, `referralCode` TEXT, `firstSeenApp` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `lastLoginAt` INTEGER, `appVersion` TEXT NOT NULL, `platform` TEXT NOT NULL, `schemaVersion` INTEGER NOT NULL, `syncState` TEXT NOT NULL, `updatedAt` INTEGER NOT NULL, `syncedAt` INTEGER, `syncError` TEXT, `syncAttempts` INTEGER NOT NULL, PRIMARY KEY(`uid`))",
+        "fields": [
+          {
+            "fieldPath": "uid",
+            "columnName": "uid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayName",
+            "columnName": "displayName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "email",
+            "columnName": "email",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "photoUrl",
+            "columnName": "photoUrl",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "authProviders",
+            "columnName": "authProviders",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "appLanguage",
+            "columnName": "appLanguage",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teacherLanguage",
+            "columnName": "teacherLanguage",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gender",
+            "columnName": "gender",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "ageGroup",
+            "columnName": "ageGroup",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isMinor",
+            "columnName": "isMinor",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teacherId",
+            "columnName": "teacherId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "onboardingCompleted",
+            "columnName": "onboardingCompleted",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "onboardingStep",
+            "columnName": "onboardingStep",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "onboardingCompletedAt",
+            "columnName": "onboardingCompletedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "currentChapterId",
+            "columnName": "currentChapterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "currentLetterId",
+            "columnName": "currentLetterId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "totalPracticeMs",
+            "columnName": "totalPracticeMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lettersMastered",
+            "columnName": "lettersMastered",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "streakCurrent",
+            "columnName": "streakCurrent",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "streakLongest",
+            "columnName": "streakLongest",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastActiveDate",
+            "columnName": "lastActiveDate",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "dailyGoalMinutes",
+            "columnName": "dailyGoalMinutes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "timeZone",
+            "columnName": "timeZone",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reminderEnabled",
+            "columnName": "reminderEnabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reminderTime",
+            "columnName": "reminderTime",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "appearance",
+            "columnName": "appearance",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "textSize",
+            "columnName": "textSize",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "voiceSpeed",
+            "columnName": "voiceSpeed",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "soundEffects",
+            "columnName": "soundEffects",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "notificationsOptIn",
+            "columnName": "notificationsOptIn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "analyticsOptIn",
+            "columnName": "analyticsOptIn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "marketingOptIn",
+            "columnName": "marketingOptIn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "voiceDonationOptIn",
+            "columnName": "voiceDonationOptIn",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "voiceDonationOptInAt",
+            "columnName": "voiceDonationOptInAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "privacyPolicyVersion",
+            "columnName": "privacyPolicyVersion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "termsVersion",
+            "columnName": "termsVersion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "subscriptionPlan",
+            "columnName": "subscriptionPlan",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "subscriptionStatus",
+            "columnName": "subscriptionStatus",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "subscriptionExpiresAt",
+            "columnName": "subscriptionExpiresAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "referralCode",
+            "columnName": "referralCode",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "firstSeenApp",
+            "columnName": "firstSeenApp",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastLoginAt",
+            "columnName": "lastLoginAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "appVersion",
+            "columnName": "appVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "platform",
+            "columnName": "platform",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schemaVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.syncState",
+            "columnName": "syncState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.syncedAt",
+            "columnName": "syncedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.syncError",
+            "columnName": "syncError",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sync.syncAttempts",
+            "columnName": "syncAttempts",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "uid"
+          ]
+        }
+      },
+      {
+        "tableName": "attempts",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`attemptId` TEXT NOT NULL, `uid` TEXT NOT NULL, `sessionId` TEXT, `chapterId` TEXT NOT NULL, `letterId` TEXT NOT NULL, `letterChar` TEXT NOT NULL, `lessonItemId` TEXT, `step` TEXT NOT NULL, `mode` TEXT NOT NULL, `attemptNo` INTEGER NOT NULL, `countsAsTry` INTEGER NOT NULL, `result` TEXT NOT NULL, `pronunciationScore` INTEGER, `heardLetterId` TEXT, `heardTokens` TEXT, `confidence` REAL, `soundedLikeLetterId` TEXT, `recordingMs` INTEGER, `inferenceMs` INTEGER, `handwritingScore` INTEGER, `strokeCount` INTEGER, `tracingCoverage` REAL, `startPointOk` INTEGER, `directionOk` INTEGER, `timeSpentMs` INTEGER NOT NULL, `teacherId` TEXT NOT NULL, `responseKeys` TEXT NOT NULL, `misheardFlag` INTEGER NOT NULL, `misheardAt` INTEGER, `modelVersion` TEXT NOT NULL, `scorerVersion` TEXT NOT NULL, `appVersion` TEXT NOT NULL, `platform` TEXT NOT NULL, `deviceModel` TEXT, `osVersion` TEXT, `createdAt` INTEGER NOT NULL, `schemaVersion` INTEGER NOT NULL, `syncState` TEXT NOT NULL, `updatedAt` INTEGER NOT NULL, `syncedAt` INTEGER, `syncError` TEXT, `syncAttempts` INTEGER NOT NULL, PRIMARY KEY(`attemptId`))",
+        "fields": [
+          {
+            "fieldPath": "attemptId",
+            "columnName": "attemptId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uid",
+            "columnName": "uid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sessionId",
+            "columnName": "sessionId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "chapterId",
+            "columnName": "chapterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "letterId",
+            "columnName": "letterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "letterChar",
+            "columnName": "letterChar",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lessonItemId",
+            "columnName": "lessonItemId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "step",
+            "columnName": "step",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "mode",
+            "columnName": "mode",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attemptNo",
+            "columnName": "attemptNo",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "countsAsTry",
+            "columnName": "countsAsTry",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "result",
+            "columnName": "result",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pronunciationScore",
+            "columnName": "pronunciationScore",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "heardLetterId",
+            "columnName": "heardLetterId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "heardTokens",
+            "columnName": "heardTokens",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "confidence",
+            "columnName": "confidence",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "soundedLikeLetterId",
+            "columnName": "soundedLikeLetterId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "recordingMs",
+            "columnName": "recordingMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "inferenceMs",
+            "columnName": "inferenceMs",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "handwritingScore",
+            "columnName": "handwritingScore",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "strokeCount",
+            "columnName": "strokeCount",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "tracingCoverage",
+            "columnName": "tracingCoverage",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "startPointOk",
+            "columnName": "startPointOk",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "directionOk",
+            "columnName": "directionOk",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "timeSpentMs",
+            "columnName": "timeSpentMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "teacherId",
+            "columnName": "teacherId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "responseKeys",
+            "columnName": "responseKeys",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "misheardFlag",
+            "columnName": "misheardFlag",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "misheardAt",
+            "columnName": "misheardAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "modelVersion",
+            "columnName": "modelVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "scorerVersion",
+            "columnName": "scorerVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "appVersion",
+            "columnName": "appVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "platform",
+            "columnName": "platform",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceModel",
+            "columnName": "deviceModel",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "osVersion",
+            "columnName": "osVersion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schemaVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.syncState",
+            "columnName": "syncState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.syncedAt",
+            "columnName": "syncedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.syncError",
+            "columnName": "syncError",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sync.syncAttempts",
+            "columnName": "syncAttempts",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "attemptId"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_attempts_uid_letterId",
+            "unique": false,
+            "columnNames": [
+              "uid",
+              "letterId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attempts_uid_letterId` ON `${TABLE_NAME}` (`uid`, `letterId`)"
+          },
+          {
+            "name": "index_attempts_syncState",
+            "unique": false,
+            "columnNames": [
+              "syncState"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_attempts_syncState` ON `${TABLE_NAME}` (`syncState`)"
+          }
+        ]
+      },
+      {
+        "tableName": "progress",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`uid` TEXT NOT NULL, `letterId` TEXT NOT NULL, `chapterId` TEXT NOT NULL, `status` TEXT NOT NULL, `unlockedAt` INTEGER, `startedAt` INTEGER, `masteredAt` INTEGER, `bestPronunciationScore` INTEGER NOT NULL, `bestHandwritingScore` INTEGER NOT NULL, `lastPronunciationScore` INTEGER, `lastHandwritingScore` INTEGER, `overallScore` INTEGER NOT NULL, `attemptsCount` INTEGER NOT NULL, `passCount` INTEGER NOT NULL, `failCount` INTEGER NOT NULL, `needsReview` INTEGER NOT NULL, `reviewDueAt` INTEGER, `reviewCount` INTEGER NOT NULL, `timeSpentMs` INTEGER NOT NULL, `lastPracticedAt` INTEGER, `schemaVersion` INTEGER NOT NULL, `syncState` TEXT NOT NULL, `updatedAt` INTEGER NOT NULL, `syncedAt` INTEGER, `syncError` TEXT, `syncAttempts` INTEGER NOT NULL, PRIMARY KEY(`uid`, `letterId`))",
+        "fields": [
+          {
+            "fieldPath": "uid",
+            "columnName": "uid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "letterId",
+            "columnName": "letterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chapterId",
+            "columnName": "chapterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unlockedAt",
+            "columnName": "unlockedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "startedAt",
+            "columnName": "startedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "masteredAt",
+            "columnName": "masteredAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "bestPronunciationScore",
+            "columnName": "bestPronunciationScore",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bestHandwritingScore",
+            "columnName": "bestHandwritingScore",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastPronunciationScore",
+            "columnName": "lastPronunciationScore",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "lastHandwritingScore",
+            "columnName": "lastHandwritingScore",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "overallScore",
+            "columnName": "overallScore",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attemptsCount",
+            "columnName": "attemptsCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "passCount",
+            "columnName": "passCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "failCount",
+            "columnName": "failCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "needsReview",
+            "columnName": "needsReview",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "reviewDueAt",
+            "columnName": "reviewDueAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "reviewCount",
+            "columnName": "reviewCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "timeSpentMs",
+            "columnName": "timeSpentMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastPracticedAt",
+            "columnName": "lastPracticedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schemaVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.syncState",
+            "columnName": "syncState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.syncedAt",
+            "columnName": "syncedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.syncError",
+            "columnName": "syncError",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sync.syncAttempts",
+            "columnName": "syncAttempts",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "uid",
+            "letterId"
+          ]
+        }
+      },
+      {
+        "tableName": "sessions",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`sessionId` TEXT NOT NULL, `uid` TEXT NOT NULL, `chapterId` TEXT NOT NULL, `letterIds` TEXT NOT NULL, `startedAt` INTEGER NOT NULL, `endedAt` INTEGER, `durationMs` INTEGER NOT NULL, `attemptsCount` INTEGER NOT NULL, `lettersMastered` INTEGER NOT NULL, `appVersion` TEXT NOT NULL, `platform` TEXT NOT NULL, `schemaVersion` INTEGER NOT NULL, `syncState` TEXT NOT NULL, `updatedAt` INTEGER NOT NULL, `syncedAt` INTEGER, `syncError` TEXT, `syncAttempts` INTEGER NOT NULL, PRIMARY KEY(`sessionId`))",
+        "fields": [
+          {
+            "fieldPath": "sessionId",
+            "columnName": "sessionId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uid",
+            "columnName": "uid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "chapterId",
+            "columnName": "chapterId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "letterIds",
+            "columnName": "letterIds",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "startedAt",
+            "columnName": "startedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "endedAt",
+            "columnName": "endedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "durationMs",
+            "columnName": "durationMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "attemptsCount",
+            "columnName": "attemptsCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lettersMastered",
+            "columnName": "lettersMastered",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "appVersion",
+            "columnName": "appVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "platform",
+            "columnName": "platform",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "schemaVersion",
+            "columnName": "schemaVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.syncState",
+            "columnName": "syncState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.syncedAt",
+            "columnName": "syncedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.syncError",
+            "columnName": "syncError",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sync.syncAttempts",
+            "columnName": "syncAttempts",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "sessionId"
+          ]
+        }
+      },
+      {
+        "tableName": "response_lines",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`lang` TEXT NOT NULL, `key` TEXT NOT NULL, `text` TEXT NOT NULL, `version` INTEGER NOT NULL, PRIMARY KEY(`lang`, `key`))",
+        "fields": [
+          {
+            "fieldPath": "lang",
+            "columnName": "lang",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "text",
+            "columnName": "text",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "version",
+            "columnName": "version",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "lang",
+            "key"
+          ]
+        }
+      },
+      {
+        "tableName": "app_config",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `unlockThreshold` INTEGER NOT NULL, `minSkillScore` INTEGER NOT NULL, `pronunciationWeight` REAL NOT NULL, `handwritingWeight` REAL NOT NULL, `maxTriesBeforeContinue` INTEGER NOT NULL, `nothingHeardCountsAsTry` INTEGER NOT NULL, `passMark` INTEGER NOT NULL, `recordingMaxMs` INTEGER NOT NULL, `minSupportedAppVersion` TEXT, `maintenanceMode` INTEGER NOT NULL, `maintenanceMessage` TEXT, `featureFlags` TEXT NOT NULL, `updatedAt` INTEGER, `fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unlockThreshold",
+            "columnName": "unlockThreshold",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "minSkillScore",
+            "columnName": "minSkillScore",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pronunciationWeight",
+            "columnName": "pronunciationWeight",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "handwritingWeight",
+            "columnName": "handwritingWeight",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maxTriesBeforeContinue",
+            "columnName": "maxTriesBeforeContinue",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nothingHeardCountsAsTry",
+            "columnName": "nothingHeardCountsAsTry",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "passMark",
+            "columnName": "passMark",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "recordingMaxMs",
+            "columnName": "recordingMaxMs",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "minSupportedAppVersion",
+            "columnName": "minSupportedAppVersion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "maintenanceMode",
+            "columnName": "maintenanceMode",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "maintenanceMessage",
+            "columnName": "maintenanceMessage",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "featureFlags",
+            "columnName": "featureFlags",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "fetchedAt",
+            "columnName": "fetchedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "content_manifest",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `manifestVersion` INTEGER NOT NULL, `avatars` TEXT NOT NULL, `responseVersions` TEXT NOT NULL, `updatedAt` INTEGER, `fetchedAt` INTEGER NOT NULL, `localModelVersion` TEXT, `localModelMetaVersion` TEXT, `localScorerVersion` TEXT, `localModelPath` TEXT, `localModelMetaPath` TEXT, `localScorerPath` TEXT, `localAvatarVersions` TEXT NOT NULL, `localResponseVersions` TEXT NOT NULL, `model_version` TEXT, `model_url` TEXT, `model_sha256` TEXT, `model_sizeBytes` INTEGER, `model_minAppVersion` TEXT, `modelMeta_version` TEXT, `modelMeta_url` TEXT, `modelMeta_sha256` TEXT, `modelMeta_sizeBytes` INTEGER, `modelMeta_minAppVersion` TEXT, `scorer_version` TEXT, `scorer_url` TEXT, `scorer_sha256` TEXT, `scorer_sizeBytes` INTEGER, `scorer_minAppVersion` TEXT, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "manifestVersion",
+            "columnName": "manifestVersion",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "avatars",
+            "columnName": "avatars",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "responseVersions",
+            "columnName": "responseVersions",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "fetchedAt",
+            "columnName": "fetchedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localModelVersion",
+            "columnName": "localModelVersion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "localModelMetaVersion",
+            "columnName": "localModelMetaVersion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "localScorerVersion",
+            "columnName": "localScorerVersion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "localModelPath",
+            "columnName": "localModelPath",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "localModelMetaPath",
+            "columnName": "localModelMetaPath",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "localScorerPath",
+            "columnName": "localScorerPath",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "localAvatarVersions",
+            "columnName": "localAvatarVersions",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "localResponseVersions",
+            "columnName": "localResponseVersions",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "model.version",
+            "columnName": "model_version",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "model.url",
+            "columnName": "model_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "model.sha256",
+            "columnName": "model_sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "model.sizeBytes",
+            "columnName": "model_sizeBytes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "model.minAppVersion",
+            "columnName": "model_minAppVersion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "modelMeta.version",
+            "columnName": "modelMeta_version",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "modelMeta.url",
+            "columnName": "modelMeta_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "modelMeta.sha256",
+            "columnName": "modelMeta_sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "modelMeta.sizeBytes",
+            "columnName": "modelMeta_sizeBytes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "modelMeta.minAppVersion",
+            "columnName": "modelMeta_minAppVersion",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "scorer.version",
+            "columnName": "scorer_version",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "scorer.url",
+            "columnName": "scorer_url",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "scorer.sha256",
+            "columnName": "scorer_sha256",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "scorer.sizeBytes",
+            "columnName": "scorer_sizeBytes",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "scorer.minAppVersion",
+            "columnName": "scorer_minAppVersion",
+            "affinity": "TEXT"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "voice_cache",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`teacherId` TEXT NOT NULL, `lang` TEXT NOT NULL, `key` TEXT NOT NULL, `text` TEXT NOT NULL, `hash` TEXT NOT NULL, `filePath` TEXT NOT NULL, `bytes` INTEGER NOT NULL, `downloadedAt` INTEGER NOT NULL, `lastPlayedAt` INTEGER, PRIMARY KEY(`teacherId`, `lang`, `key`))",
+        "fields": [
+          {
+            "fieldPath": "teacherId",
+            "columnName": "teacherId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lang",
+            "columnName": "lang",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "key",
+            "columnName": "key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "text",
+            "columnName": "text",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "hash",
+            "columnName": "hash",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "filePath",
+            "columnName": "filePath",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bytes",
+            "columnName": "bytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "downloadedAt",
+            "columnName": "downloadedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastPlayedAt",
+            "columnName": "lastPlayedAt",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "teacherId",
+            "lang",
+            "key"
+          ]
+        }
+      },
+      {
+        "tableName": "pending_feedback",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`feedbackId` TEXT NOT NULL, `uid` TEXT NOT NULL, `category` TEXT NOT NULL, `message` TEXT NOT NULL, `letterId` TEXT, `appVersion` TEXT NOT NULL, `platform` TEXT NOT NULL, `deviceModel` TEXT, `createdAt` INTEGER NOT NULL, `syncState` TEXT NOT NULL, `updatedAt` INTEGER NOT NULL, `syncedAt` INTEGER, `syncError` TEXT, `syncAttempts` INTEGER NOT NULL, PRIMARY KEY(`feedbackId`))",
+        "fields": [
+          {
+            "fieldPath": "feedbackId",
+            "columnName": "feedbackId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "uid",
+            "columnName": "uid",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "category",
+            "columnName": "category",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "message",
+            "columnName": "message",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "letterId",
+            "columnName": "letterId",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "appVersion",
+            "columnName": "appVersion",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "platform",
+            "columnName": "platform",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deviceModel",
+            "columnName": "deviceModel",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.syncState",
+            "columnName": "syncState",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sync.syncedAt",
+            "columnName": "syncedAt",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sync.syncError",
+            "columnName": "syncError",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sync.syncAttempts",
+            "columnName": "syncAttempts",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "feedbackId"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '3da309e1eb4bcadcd44d76e1c0446a92')"
+    ]
+  }
+}

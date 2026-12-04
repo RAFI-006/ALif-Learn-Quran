@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ALIF — Arabic Letter Pronunciation POC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ivory:#F5F3EE; --white:#FFFFFF; --sunken:#ECE9E2; --line:#E4E0D6;
+    --midnight:#1E2A4A; --lapis:#3B4F82; --mist:#A9B6D3; --pale:#E6EAF3;
+    --ink:#252A36; --muted:#767B86; --gold:#D9B875;
+    --ok:#2F7D5B; --warn:#B7862C; --bad:#9A4A3A;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:linear-gradient(180deg,#E3E8F2 0,var(--ivory) 260px);color:var(--ink);
+       font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 20px 60px}
+  .eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--lapis);font-weight:600}
+  h1{font:400 34px/1.15 Newsreader,serif;margin:6px 0 6px;letter-spacing:-.01em}
+  h2{font:400 22px/1.2 Newsreader,serif;margin:0 0 12px}
+  p.sub{color:var(--muted);margin:0 0 22px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px;
+        box-shadow:0 6px 24px rgba(30,42,74,.05)}
+  label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+  select,input[type=text],input[type=password]{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;
+        font:inherit;background:var(--white);color:var(--ink)}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>*{flex:1 1 200px}
+  .target{display:flex;align-items:center;gap:18px;margin-top:16px;padding:16px;border-radius:18px;background:var(--pale)}
+  .glyph{font:700 64px/1 Amiri,serif;color:var(--midnight);width:96px;height:96px;display:grid;place-items:center;
+         background:var(--white);border-radius:48px 48px 16px 16px;border:1px solid var(--gold)}
+  .tname{font:400 28px/1.1 Newsreader,serif}
+  .tar{font:400 26px Amiri,serif;color:var(--lapis);direction:rtl}
+  .tipa{font-size:13px;color:var(--muted)}
+  .listen{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .pill{border:0;border-radius:999px;padding:8px 14px;background:var(--white);color:var(--midnight);font:600 13px Inter,sans-serif;cursor:pointer;box-shadow:0 1px 0 var(--line)}
+  .pill:hover{background:#fff;outline:1px solid var(--mist)}
+  .pill.playing{background:linear-gradient(160deg,var(--midnight),var(--lapis));color:var(--ivory)}
+  #voiceSel{width:auto;padding:7px 10px;border-radius:999px;font-size:13px}
+  .engines{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--white);font-size:14px;user-select:none}
+  .chip input{margin-right:6px;accent-color:var(--midnight)}
+  .mic{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 0 4px}
+  .micbtn{width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;color:var(--ivory);
+          background:linear-gradient(160deg,var(--midnight),var(--lapis));box-shadow:0 0 0 14px var(--pale);font-size:30px;transition:transform .1s}
+  .micbtn:active{transform:scale(.97)}
+  .micbtn.rec{background:linear-gradient(160deg,#7A2E22,var(--bad));box-shadow:0 0 0 14px #F1E2DE;animation:pulse 1.2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 20px #F1E2DE}}
+  .hint{color:var(--muted);font-size:13px;text-align:center}
+  .btn{border:1px solid var(--line);background:var(--white);border-radius:14px;padding:10px 14px;font:inherit;cursor:pointer}
+  .btn.primary{border:0;color:var(--ivory);background:linear-gradient(160deg,var(--midnight),var(--lapis));padding:14px 18px;font-weight:600;width:100%}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  audio{width:100%;margin-top:8px}
+  .status{font-size:13px;color:var(--muted);min-height:20px;margin-top:8px;white-space:pre-wrap}
+  .result{border-radius:18px;padding:16px;border:1px solid var(--line);margin-top:12px;background:var(--white)}
+  .score{font:400 44px/1 Newsreader,serif}
+  .verdict{display:inline-block;padding:4px 12px;border-radius:999px;font-weight:600;font-size:13px;margin-left:10px;vertical-align:middle}
+  .pass{background:#E3F1EA;color:var(--ok)} .fail{background:#F4E4E0;color:var(--bad)} .maybe{background:#F7EEDB;color:var(--warn)}
+  .bar{height:8px;border-radius:8px;background:var(--sunken);position:relative;margin:12px 0 4px;overflow:visible}
+  .bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,var(--midnight),var(--lapis))}
+  .bar>b{position:absolute;left:80%;top:-4px;width:2px;height:16px;background:var(--gold)}
+  .kv{display:grid;grid-template-columns:140px 1fr;gap:4px 12px;font-size:14px;margin-top:10px}
+  .kv span:nth-child(odd){color:var(--muted)}
+  .ph{font-family:ui-monospace,Menlo,monospace;font-size:15px;letter-spacing:.04em}
+  .diff span{padding:1px 3px;border-radius:4px;margin:0 1px}
+  .d-ok{background:var(--pale)} .d-miss{background:#F4E4E0;color:var(--bad);text-decoration:line-through}
+  .d-sub{background:#F7EEDB;color:var(--warn)} .d-extra{background:#F4E4E0;color:var(--bad)}
+  .letters{display:flex;gap:6px;flex-wrap:wrap;direction:rtl;margin-top:10px}
+  .letters div{min-width:46px;text-align:center;padding:6px;border-radius:12px;border:1px solid var(--line)}
+  .letters .c{font:700 26px Amiri,serif}
+  .letters .s{font-size:12px;color:var(--muted);direction:ltr}
+  details{margin-top:12px} summary{cursor:pointer;color:var(--lapis);font-size:13px}
+  pre{background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;max-height:320px;font-size:12px}
+  .note{font-size:13px;color:var(--muted);border-left:3px solid var(--gold);padding:4px 0 4px 12px;margin:10px 0 0}
+  .log{margin-top:6px}
+  table.hist{width:100%;border-collapse:collapse;font-size:13px}
+  table.hist td,table.hist th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+  /* recording session */
+  .sess{border:1px solid var(--gold)}
+  .sstage{text-align:center;padding:6px 0 2px}
+  .sprog{font-size:13px;color:var(--muted)}
+  .sglyph{font:700 110px/1 Amiri,serif;color:var(--midnight);width:170px;height:170px;display:grid;place-items:center;
+          background:var(--white);border-radius:85px 85px 24px 24px;border:1px solid var(--gold);margin:18px auto 12px}
+  .sname{font:400 30px/1.1 Newsreader,serif}
+  .sstate{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:999px;font-weight:600;font-size:14px;background:var(--pale);color:var(--lapis)}
+  .sstate.hot{background:#F1E2DE;color:var(--bad)} .sstate.ok{background:#E3F1EA;color:var(--ok)}
+  .meter{height:6px;border-radius:6px;background:var(--sunken);margin:12px auto 0;max-width:280px;overflow:hidden}
+  .meter>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lapis),var(--gold));transition:width .05s}
+  .sbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+  .kbd{font:11px ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted);margin-left:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">ALIF · Proof of concept</div>
+  <h1>Say the letter. Get a score.</h1>
+  <p class="sub">Tests whether an Arabic letter was pronounced correctly, so "Alif" passes and "An" fails. Pick a letter, tap the mic, say it, and compare the engines.</p>
+
+  <!-- 0. RECORDING SESSION -->
+  <div class="card sess">
+    <div class="eyebrow">Calibration set</div>
+    <h2>Recording session</h2>
+    <div id="sSetup">
+      <p class="sub" style="margin:0 0 14px">Hands-free recording for the calibration set. It shows each letter, starts listening by itself, stops when you go quiet, saves the clip and moves to the next one. No scoring, no clicking between clips.</p>
+      <div class="row">
+        <div><label for="sSpeaker">Your name or initials (goes in the file names)</label><input id="sSpeaker" type="text" placeholder="e.g. rafi" /></div>
+        <div><label for="sTakes">Takes per letter</label>
+          <select id="sTakes"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <div><label for="sSet">Letters</label>
+          <select id="sSet">
+            <option value="all">All 28, problem letters first</option>
+            <option value="problem">Problem letters only (ق س ص ك ح ه ع ا)</option>
+            <option value="order">All 28, in alphabet order</option>
+          </select></div>
+        <div><label for="sMode">Say the…</label>
+          <select id="sMode">
+            <option value="name">Letter name (e.g. "Qaaf")</option>
+            <option value="sound">Letter sound with fatha (e.g. "qa")</option>
+          </select></div>
+      </div>
+      <div style="margin-top:14px"><button class="btn primary" id="sStart">Start session</button></div>
+      <button class="btn" id="sResume" style="display:none;width:100%;margin-top:8px"></button>
+      <div class="status" id="sMsg"></div>
+      <p class="note">Say each letter once per prompt, at a normal pace, then stay quiet for a moment. A quiet room helps. Only correct attempts are needed: the notebook scores every clip against all 28 letters, so a correct ص also tests "ص said instead of س".</p>
+    </div>
+
+    <div id="sStage" class="sstage" style="display:none">
+      <div class="sprog" id="sProg"></div>
+      <div class="bar" style="margin:10px 0 0"><i id="sBar" style="width:0"></i></div>
+      <div class="sglyph" id="sGlyph">ا</div>
+      <div class="sname" id="sName">Alif</div>
+      <div class="tar" id="sAr">أَلِف</div>
+      <div><span class="sstate" id="sState">Get ready…</span></div>
+      <div class="meter"><i id="sMeter"></i></div>
+      <div class="sbtns">
+        <button class="btn" id="sPause">Pause<span class="kbd">Space</span></button>
+        <button class="btn" id="sRedo">Redo last<span class="kbd">R</span></button>
+        <button class="btn" id="sSkip">Skip letter<span class="kbd">S</span></button>
+        <button class="btn" id="sStop" style="color:var(--bad)">Stop</button>
+      </div>
+    </div>
+
+    <div id="sDone" style="display:none;text-align:center;padding:6px 0">
+      <div class="sname" id="sDoneText">Session complete</div>
+      <p class="sub" style="margin:8px 0 14px">Download the zip, then unzip it into <code>MyDrive/alif/</code> so the files land in <code>MyDrive/alif/testset/</code>, where the notebook looks.</p>
+      <button class="btn primary" id="sZip">Download everything (.zip)</button>
+      <button class="btn" id="sAgain" style="width:100%;margin-top:8px">Start another session</button>
+    </div>
+  </div>
+
+  <!-- 1. TARGET -->
+  <div class="card">
+    <h2>1 · What should the learner say?</h2>
+    <div class="row">
+      <div>
+        <label for="letter">Letter</label>
+        <select id="letter"></select>
+      </div>
+      <div>
+        <label for="mode">Practice mode</label>
+        <select id="mode">
+          <option value="name">Letter name (e.g. "Alif", "Baa")</option>
+          <option value="sound">Letter sound with fatha (e.g. "a", "ba")</option>
+          <option value="custom">Custom Arabic text…</option>
+        </select>
+      </div>
+    </div>
+    <div id="customWrap" style="display:none;margin-top:12px">
+      <label for="customAr">Custom target (vowelized Arabic) and expected IPA for the in-browser engine</label>
+      <div class="row">
+        <input id="customAr" type="text" dir="rtl" placeholder="مثال: بَابٌ" />
+        <input id="customIpa" type="text" placeholder="IPA, e.g. baːbun" />
+      </div>
+    </div>
+    <div class="target">
+      <div class="glyph" id="tGlyph">ا</div>
+      <div>
+        <div class="tname" id="tName">Alif</div>
+        <div class="tar" id="tAr">أَلِف</div>
+        <div class="tipa">Expected sounds (IPA): <span class="ph" id="tIpa">ʔalif</span></div>
+        <div class="listen">
+          <button class="pill" id="hearBtn">🔊 Hear it</button>
+          <button class="pill" id="hearSlowBtn">🐢 Slower</button>
+          <select id="voiceSel" title="Voice"></select>
+        </div>
+        <div class="tipa" id="ttsNote"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. ENGINES -->
+  <div class="card">
+    <h2>2 · Which engine?</h2>
+    <div class="engines">
+      <label class="chip"><input type="checkbox" id="useIqra" checked />Iqra'Eval model (via the Qari Space)</label>
+      <label class="chip"><input type="checkbox" id="useLocal" />In-browser phoneme model (offline backup)</label>
+    </div>
+    <p class="note"><b>Iqra'Eval</b> runs on a free public Hugging Face Space (<code>Alayoob/ghabat-alhuroof</code>, "Qari") that uses <code>IqraEval/Iqra_wav2vec2_base</code>. If it's been idle, the first call can take 1–2 minutes while it wakes.<br/>
+    <b>In-browser</b> uses <code>wav2vec2-lv-60-espeak-cv-ft</code> through Transformers.js. It's a multilingual phoneme model that runs entirely on your computer. The first run downloads about 320 MB, which is then cached.</p>
+    <details>
+      <summary>Optional: Hugging Face token (raises the Space's free GPU quota)</summary>
+      <div style="margin-top:8px">
+        <input id="hfToken" type="password" placeholder="hf_… (kept only in this tab, never saved)" autocomplete="off" />
+      </div>
+    </details>
+  </div>
+
+  <!-- 3. RECORD -->
+  <div class="card">
+    <h2>3 · Say it</h2>
+    <div class="mic">
+      <button class="micbtn" id="micBtn" title="Tap to record">🎙</button>
+      <div class="hint" id="micHint">Tap, say <b id="sayWhat">"Alif"</b>, then tap again to stop (or it stops after 4 s).</div>
+    </div>
+    <div style="margin-top:10px">
+      <label for="fileIn">…or upload an audio file (wav, mp3, m4a, webm)</label>
+      <input id="fileIn" type="file" accept="audio/*" />
+    </div>
+    <div style="margin-top:12px">
+      <label for="intent">This attempt is… (for your test set)</label>
+      <select id="intent">
+        <option value="correct">A correct try, said properly</option>
+        <option value="mistake">A deliberate mistake (e.g. "An" for Alif, ه for ح)</option>
+      </select>
+    </div>
+    <audio id="player" controls style="display:none"></audio>
+    <div style="margin-top:14px"><button class="btn primary" id="checkBtn" disabled>Check pronunciation</button></div>
+    <div style="margin-top:8px"><button class="btn" id="saveOnlyBtn" disabled style="width:100%">Save to test set only (no scoring)</button></div>
+    <p class="note">Building your test set? The <b>Recording session</b> at the top is the quickest way. <b>Save only</b> here keeps a single recording and its label without calling any engine. The Colab notebook scores everything itself later.</p>
+    <div class="status" id="status"></div>
+  </div>
+
+  <!-- 4. RESULTS -->
+  <div id="results"></div>
+
+  <div class="card">
+    <h2>Test log</h2>
+    <p class="sub" style="margin:0 0 8px">Every attempt is <b>saved in this browser</b>, so the log and recordings are still here after a reload or after closing the tab. <span id="storeInfo"></span></p>
+    <table class="hist"><thead><tr><th>#</th><th>Target</th><th>Intent</th><th>Engine</th><th>Score</th><th>Verdict</th><th>Heard</th><th>Audio</th></tr></thead><tbody id="histBody"></tbody></table>
+    <div style="margin-top:10px"><button class="btn primary" id="zipBtn">Download everything (.zip)</button></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="csvBtn">Download log as CSV</button>
+      <button class="btn" id="allWavBtn">Download recordings one by one (.wav)</button>
+      <button class="btn" id="clearBtn" style="color:var(--bad)">Clear test set…</button>
+    </div>
+    <p class="note">The zip holds a <code>testset/</code> folder with the CSV and every .wav file. Unzip it into <code>MyDrive/alif/</code> for the notebook. Each file name matches the <code>file</code> column in the CSV.</p>
+  </div>
+</div>
+
+<script type="module">
+/* ============================================================
+   DATA — the 28 letters
+   name: English name, ar: vowelized name, ipa: espeak-style IPA of the name,
+   snd: letter + fatha, sipa: IPA of that sound
+   ============================================================ */
+const LETTERS = [
+  ["ا","Alif","أَلِف","ʔalif","أَ","ʔa"],
+  ["ب","Baa","بَاء","baːʔ","بَ","ba"],
+  ["ت","Taa","تَاء","taːʔ","تَ","ta"],
+  ["ث","Thaa","ثَاء","θaːʔ","ثَ","θa"],
+  ["ج","Jeem","جِيم","dʒiːm","جَ","dʒa"],
+  ["ح","Haa (ḥ)","حَاء","ħaːʔ","حَ","ħa"],
+  ["خ","Khaa","خَاء","xaːʔ","خَ","xa"],
+  ["د","Daal","دَال","daːl","دَ","da"],
+  ["ذ","Dhaal","ذَال","ðaːl","ذَ","ða"],
+  ["ر","Raa","رَاء","raːʔ","رَ","ra"],
+  ["ز","Zaay","زَاي","zaːj","زَ","za"],
+  ["س","Seen","سِين","siːn","سَ","sa"],
+  ["ش","Sheen","شِين","ʃiːn","شَ","ʃa"],
+  ["ص","Saad","صَاد","sˤaːd","صَ","sˤa"],
+  ["ض","Daad","ضَاد","dˤaːd","ضَ","dˤa"],
+  ["ط","Taa (ṭ)","طَاء","tˤaːʔ","طَ","tˤa"],
+  ["ظ","Zaa (ẓ)","ظَاء","ðˤaːʔ","ظَ","ðˤa"],
+  ["ع","Ayn","عَيْن","ʕajn","عَ","ʕa"],
+  ["غ","Ghayn","غَيْن","ɣajn","غَ","ɣa"],
+  ["ف","Faa","فَاء","faːʔ","فَ","fa"],
+  ["ق","Qaaf","قَاف","qaːf","قَ","qa"],
+  ["ك","Kaaf","كَاف","kaːf","كَ","ka"],
+  ["ل","Laam","لَام","laːm","لَ","la"],
+  ["م","Meem","مِيم","miːm","مَ","ma"],
+  ["ن","Noon","نُون","nuːn","نَ","na"],
+  ["ه","Haa (h)","هَاء","haːʔ","هَ","ha"],
+  ["و","Waaw","وَاو","waːw","وَ","wa"],
+  ["ي","Yaa","يَاء","jaːʔ","يَ","ja"],
+];
+
+const PASS = 80;          // ALIF mastery threshold
+const MAX_REC_MS = 4000;  // auto-stop
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+/* ---------- target UI ---------- */
+LETTERS.forEach((l,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=`${l[0]}  ·  ${l[1]}`; $("letter").appendChild(o); });
+
+function getTarget(){
+  const l = LETTERS[+$("letter").value];
+  const mode = $("mode").value;
+  if (mode==="custom") {
+    const ar = $("customAr").value.trim() || l[2];
+    return { glyph:l[0], label:"Custom", ar, ipa: $("customIpa").value.trim(), say: ar };
+  }
+  if (mode==="sound") return { glyph:l[0], label:`${l[1]} sound`, ar:l[4], ipa:l[5], say:`"${l[5].replace(/ʔ/g,"")}"` };
+  return { glyph:l[0], label:l[1], ar:l[2], ipa:l[3], say:`"${l[1].replace(/ \(.+\)/,"")}"` };
+}
+function renderTarget(){
+  const t = getTarget();
+  $("customWrap").style.display = $("mode").value==="custom" ? "block" : "none";
+  $("tGlyph").textContent = t.glyph; $("tName").textContent = t.label;
+  $("tAr").textContent = t.ar; $("tIpa").textContent = t.ipa || "—";
+  $("sayWhat").textContent = t.say;
+}
+["letter","mode","customAr","customIpa"].forEach(id=>$(id).addEventListener("input",renderTarget));
+renderTarget();
+
+/* ---------- expected sound (text-to-speech) ----------
+   1st choice: Microsoft neural Arabic voices, served by the Qari Space's /api/tts (edge-tts → MP3).
+   Fallback:   the browser's own Arabic voice (speechSynthesis), works offline if your OS has one. */
+const TTS_URL = "https://alayoob-ghabat-alhuroof.hf.space/api/tts";
+const ttsAudio = new Audio();
+function listVoices(){
+  const sel=$("voiceSel"), keep=sel.value; sel.innerHTML="";
+  const add=(v,t)=>{ const o=document.createElement("option"); o.value=v; o.textContent=t; sel.appendChild(o); };
+  add("neural","Neural voice (online)");
+  (speechSynthesis?.getVoices()||[]).filter(v=>v.lang?.toLowerCase().startsWith("ar"))
+    .forEach(v=>add("sys:"+v.name, `${v.name} (${v.lang}, this device)`));
+  if ([...sel.options].some(o=>o.value===keep)) sel.value=keep;
+}
+if ("speechSynthesis" in window){ listVoices(); speechSynthesis.onvoiceschanged = listVoices; } else listVoices();
+
+function setPlaying(btn,on){ ["hearBtn","hearSlowBtn"].forEach(id=>$(id).classList.remove("playing")); if(on) btn.classList.add("playing"); }
+function speakSystem(text, slow, btn, voiceName){
+  if (!("speechSynthesis" in window)) throw new Error("This browser has no built-in speech.");
+  const voices = speechSynthesis.getVoices().filter(v=>v.lang?.toLowerCase().startsWith("ar"));
+  const voice = voices.find(v=>v.name===voiceName) || voices[0];
+  if (!voice) throw new Error("No Arabic voice is installed on this device.");
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.voice=voice; u.lang=voice.lang; u.rate = slow?0.55:0.85;
+  u.onend = u.onerror = ()=>setPlaying(btn,false);
+  setPlaying(btn,true); speechSynthesis.speak(u);
+  $("ttsNote").textContent = `Playing ${voice.name}.`;
+}
+async function hear(slow){
+  const btn = slow?$("hearSlowBtn"):$("hearBtn");
+  const text = getTarget().ar, choice = $("voiceSel").value;
+  ttsAudio.pause(); speechSynthesis?.cancel();
+  if (choice.startsWith("sys:")){ try{ speakSystem(text,slow,btn,choice.slice(4)); }catch(e){ $("ttsNote").textContent=e.message; } return; }
+  try{
+    $("ttsNote").textContent = "Loading voice… (first time may take a moment while the Space wakes)";
+    ttsAudio.src = `${TTS_URL}?text=${encodeURIComponent(text)}&slow=${slow?1:0}`;
+    ttsAudio.onended = ()=>setPlaying(btn,false);
+    setPlaying(btn,true); await ttsAudio.play();
+    $("ttsNote").textContent = "Neural Arabic voice.";
+  }catch(e){
+    setPlaying(btn,false);
+    try{ speakSystem(text,slow,btn); $("ttsNote").textContent += " (Online voice unavailable, so using this device's voice.)"; }
+    catch(e2){ $("ttsNote").textContent = "Couldn't play a voice: the online voice is unavailable and "+e2.message.toLowerCase(); }
+  }
+}
+$("hearBtn").addEventListener("click", ()=>hear(false));
+$("hearSlowBtn").addEventListener("click", ()=>hear(true));
+
+/* ---------- recording ---------- */
+let mediaRec=null, chunks=[], audioBlob=null, stopTimer=null;
+const status = m => { $("status").textContent = m; };
+
+$("micBtn").addEventListener("click", async ()=>{
+  if (mediaRec && mediaRec.state==="recording") { mediaRec.stop(); return; }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ audio:{ channelCount:1, echoCancellation:true, noiseSuppression:true }});
+    chunks=[]; mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    mediaRec.onstop = () => {
+      clearTimeout(stopTimer); stream.getTracks().forEach(t=>t.stop());
+      $("micBtn").classList.remove("rec"); $("micBtn").textContent="🎙";
+      setAudio(new Blob(chunks,{type:mediaRec.mimeType||"audio/webm"}));
+      status("Recorded. Tap “Check pronunciation”.");
+    };
+    mediaRec.start(); $("micBtn").classList.add("rec"); $("micBtn").textContent="■";
+    status("Listening…");
+    stopTimer = setTimeout(()=> mediaRec.state==="recording" && mediaRec.stop(), MAX_REC_MS);
+  }catch(e){ status("Microphone not available: "+e.message+"\nAllow mic access, or open this file in Chrome/Edge/Safari."); }
+});
+$("fileIn").addEventListener("change", e=>{ const f=e.target.files[0]; if(f){ setAudio(f); status("File loaded. Tap “Check pronunciation”."); }});
+function setAudio(blob){
+  audioBlob = blob; const p=$("player"); p.src = URL.createObjectURL(blob); p.style.display="block";
+  $("checkBtn").disabled = false; $("saveOnlyBtn").disabled = false;
+}
+
+/* ---------- audio → 16 kHz mono (Float32 + WAV) ---------- */
+async function to16k(blob){
+  const buf = await blob.arrayBuffer();
+  const ctx = new (window.AudioContext||window.webkitAudioContext)();
+  const decoded = await ctx.decodeAudioData(buf); ctx.close();
+  const off = new OfflineAudioContext(1, Math.ceil(decoded.duration*16000), 16000);
+  const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start();
+  const rendered = await off.startRendering();
+  return trimSilence(rendered.getChannelData(0), 16000);
+}
+function trimSilence(x, sr){
+  let peak=0; for (const v of x) peak=Math.max(peak,Math.abs(v));
+  const th = Math.max(0.005, peak*0.02), pad = Math.floor(0.35*sr);   // gentle: keeps quiet sounds like ف and ح
+  let s=0,e=x.length-1; while(s<x.length && Math.abs(x[s])<th) s++; while(e>s && Math.abs(x[e])<th) e--;
+  s=Math.max(0,s-pad); e=Math.min(x.length,e+pad);
+  let y = x.slice(s,e);
+  if (y.length < 0.6*sr){ const z=new Float32Array(Math.ceil(0.6*sr)); z.set(y, Math.floor((z.length-y.length)/2)); y=z; } // min length
+  // normalise loudness
+  let pk=0; for(const v of y) pk=Math.max(pk,Math.abs(v)); if(pk>0){ const g=0.9/pk; for(let i=0;i<y.length;i++) y[i]*=g; }
+  return y;
+}
+function wavBlob(samples, sr=16000){
+  const b = new ArrayBuffer(44+samples.length*2), v = new DataView(b);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,"RIFF"); v.setUint32(4,36+samples.length*2,true); w(8,"WAVE"); w(12,"fmt ");
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true);
+  v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,samples.length*2,true);
+  for(let i=0;i<samples.length;i++){ const s=Math.max(-1,Math.min(1,samples[i])); v.setInt16(44+i*2, s<0?s*0x8000:s*0x7FFF, true); }
+  return new Blob([b],{type:"audio/wav"});
+}
+
+/* ============================================================
+   ENGINE A — Iqra'Eval model via the Qari Gradio Space
+   ============================================================ */
+const SPACE = "Alayoob/ghabat-alhuroof";
+let gradio=null, gradioClient=null;
+async function loadGradio(){
+  if (gradio) return gradio;
+  const sources = [
+    "https://alayoob-ghabat-alhuroof.hf.space/static/gradio-client.js", // same version the Space uses
+    "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js",
+  ];
+  let lastErr;
+  for (const s of sources){ try{ gradio = await import(s); if (gradio.Client) return gradio; }catch(e){ lastErr=e; } }
+  throw new Error("Could not load the Gradio client: "+(lastErr?.message||"unknown"));
+}
+// Gradio throws plain objects, not Errors, so pull a readable message out of whatever comes back.
+function errMsg(e){
+  if (!e) return "Unknown error";
+  if (typeof e === "string") return e;
+  const m = e.message || e.original_msg || e.detail || e.error || e.title;
+  if (m) return typeof m === "string" ? m : JSON.stringify(m);
+  try { return JSON.stringify(e); } catch { return String(e); }
+}
+const isQuota = m => /quota|GPU|ZeroGPU|exceeded|rate limit|too many/i.test(m);
+let lastToken = "";
+async function runIqra(samples, target){
+  const { Client, handle_file } = await loadGradio();
+  const token = $("hfToken").value.trim();
+  if (token !== lastToken) { gradioClient = null; lastToken = token; }   // reconnect when the token changes
+  const connect = async () => {
+    status("Connecting to the Iqra'Eval Space… (waking it can take 1–2 min)");
+    gradioClient = await Client.connect(SPACE, {
+      hf_token: token || undefined,
+      status_callback: s => s?.status && status("Space status: "+s.status+(s.detail?` (${s.detail})`:"")+"…"),
+    });
+  };
+  const file = new File([wavBlob(samples)], "attempt.wav", { type:"audio/wav" });
+  const t0 = performance.now();
+  for (let tryNo = 1; tryNo <= 2; tryNo++){
+    try{
+      if (!gradioClient) await connect();
+      status("Scoring with the Iqra'Eval model…");
+      const r = await gradioClient.predict("/analyze", { text: target.ar, recording: handle_file(file) });
+      const res = Array.isArray(r.data) ? r.data[0] : r.data;
+      return interpretIqra(res, performance.now()-t0);
+    }catch(e){
+      const m = errMsg(e);
+      if (tryNo === 2 || isQuota(m)) throw new Error(m);  // quota errors won't fix themselves on retry
+      gradioClient = null;                                  // stale connection: reconnect once
+      status("Connection dropped. Retrying once…");
+    }
+  }
+}
+function pct(v){ if (v==null || isNaN(v)) return null; return v<=1.0001 ? v*100 : v; }
+function interpretIqra(res, ms){
+  const words = res?.words || [];
+  const scores = words.map(w=>pct(w.score)).filter(v=>v!=null);
+  let score = scores.length ? scores.reduce((a,b)=>a+b,0)/scores.length : null;
+  const pa = pct(res?.metrics?.phoneme_accuracy);
+  if (score==null && pa!=null) score = pa;
+  const errors = words.flatMap(w=>w.errors||[]);
+  const omitted = words.some(w=>w.status==="omitted");
+  const hardErr = errors.some(e=>e.status==="error") || words.some(w=>w.status==="error") || omitted;
+  let verdict = score==null ? "maybe" : (score>=PASS && !hardErr ? "pass" : (score>=PASS-15 && !hardErr ? "maybe" : "fail"));
+  const heard = errors.map(e=>e.heard_text||e.heard).filter(Boolean).join(" ") || (hardErr ? "—" : "as expected");
+  return { engine:"Iqra'Eval", score, verdict, heard, words, errors, metrics:res?.metrics, raw:res, ms };
+}
+
+/* ============================================================
+   ENGINE B — in-browser phoneme recognition (Transformers.js)
+   ============================================================ */
+let asr=null;
+async function runLocal(samples, target){
+  if (!target.ipa) throw new Error("Add the expected IPA for this custom target.");
+  if (!asr){
+    status("Loading in-browser model (first time ~320 MB, then cached)…");
+    const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
+    env.allowLocalModels = false;
+    asr = await pipeline("automatic-speech-recognition", "onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX", {
+      dtype:"q8",
+      progress_callback: p => { if (p.status==="progress" && p.file?.endsWith(".onnx")) status(`Downloading model… ${Math.round(p.progress)}%`); },
+    });
+  }
+  status("Recognising sounds in your browser…");
+  const t0 = performance.now();
+  const out = await asr(samples);
+  const heardRaw = (out.text||"").trim();
+  const cmp = comparePhones(target.ipa, heardRaw);
+  const verdict = cmp.score>=PASS ? "pass" : (cmp.score>=PASS-15 ? "maybe" : "fail");
+  return { engine:"In-browser phonemes", score:cmp.score, verdict, heard:heardRaw||"(nothing)", cmp, raw:out, ms:performance.now()-t0 };
+}
+
+/* --- phoneme comparison (tolerant to small espeak notation differences) --- */
+const MULTI = ["dʒ","tʃ","sˤ","dˤ","tˤ","ðˤ","zˤ","aː","iː","uː","eː","oː"];
+function normIPA(s){
+  return s.normalize("NFC")
+    .replace(/[ˈˌ.\-\s]/g,"")      // stress, syllable marks, spaces
+    .replace(/ˠ/g,"ˤ")             // velarised ≈ pharyngealised (emphatics)
+    .replace(/[ɑæɐa̟]/g,"a").replace(/[ɪ]/g,"i").replace(/[ʊ]/g,"u")
+    .replace(/ɡ/g,"g").replace(/ɾ|r̩|ʁ̞/g,"r").replace(/d͡ʒ|ʤ/g,"dʒ")
+    .replace(/(.)ː?\1/g,(m,c)=>c==="ː"?m:c+"ː")   // doubled vowel → long
+    .replace(/[̀-ͯ]/g,"");
+}
+function tokenize(s){
+  const t=[]; let i=0; s=normIPA(s);
+  while(i<s.length){
+    const m = MULTI.find(x=>s.startsWith(x,i));
+    if (m){ t.push(m); i+=m.length; } else { if (s[i]!=="ː") t.push(s[i]); else if (t.length) t[t.length-1]+="ː"; i++; }
+  }
+  return t;
+}
+function base(p){ return p.replace("ː",""); }
+function subCost(a,b){
+  if (a===b) return 0;
+  if (base(a)===base(b)) return 0.25;           // only vowel length differs
+  return 1;                                     // any other swap (ح→ه, ع→ء, ق→ك, ص→س…) is a different letter
+}
+// Glottal stop at the very start or end (أَلِف / بَاءْ) is often silent in natural speech — don't penalise it.
+const trimGlottal = t => { while (t[0]==="ʔ") t.shift(); while (t.length && t[t.length-1]==="ʔ") t.pop(); return t; };
+function comparePhones(expected, heard){
+  const E=trimGlottal(tokenize(expected)), H=trimGlottal(tokenize(heard)), n=E.length, m=H.length;
+  const D=Array.from({length:n+1},()=>new Array(m+1).fill(0)), B=Array.from({length:n+1},()=>new Array(m+1).fill(""));
+  for(let i=1;i<=n;i++){ D[i][0]=i; B[i][0]="del"; }
+  for(let j=1;j<=m;j++){ D[0][j]=j; B[0][j]="ins"; }
+  for(let i=1;i<=n;i++) for(let j=1;j<=m;j++){
+    const opts=[[D[i-1][j-1]+subCost(E[i-1],H[j-1]),"sub"],[D[i-1][j]+1,"del"],[D[i][j-1]+1,"ins"]];
+    opts.sort((a,b)=>a[0]-b[0]); D[i][j]=opts[0][0]; B[i][j]=opts[0][1];
+  }
+  // backtrace for a readable diff
+  const ops=[]; let i=n,j=m;
+  while(i>0||j>0){
+    const b=B[i][j];
+    if (b==="sub"){ ops.unshift({t: subCost(E[i-1],H[j-1])===0?"ok":"sub", e:E[i-1], h:H[j-1]}); i--; j--; }
+    else if (b==="del"){ ops.unshift({t:"miss", e:E[i-1]}); i--; }
+    else { ops.unshift({t:"extra", h:H[j-1]}); j--; }
+  }
+  const score = Math.max(0, Math.round(100*(1 - D[n][m]/Math.max(n,1))));
+  return { score, E, H, ops };
+}
+
+/* ============================================================
+   RUN + RENDER
+   ============================================================ */
+let attempt=0; const log=[]; const recordings=new Map();
+function downloadBlob(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},4000); }
+
+/* ---------- persistent storage (IndexedDB): survives reloads and closing the tab ---------- */
+const DB = { db:null, ok:false };
+function idb(){
+  return new Promise((res,rej)=>{
+    const rq = indexedDB.open("alif-poc-testset", 1);
+    rq.onupgradeneeded = () => { const d=rq.result;
+      if (!d.objectStoreNames.contains("recs")) d.createObjectStore("recs", { keyPath:"n" });
+      if (!d.objectStoreNames.contains("log"))  d.createObjectStore("log",  { keyPath:"id", autoIncrement:true }); };
+    rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error);
+  });
+}
+function tx(store, mode, fn){
+  return new Promise((res,rej)=>{
+    const t = DB.db.transaction(store, mode), s = t.objectStore(store); const out = fn(s);
+    t.oncomplete = () => res(out?.result); t.onerror = () => rej(t.error);
+  });
+}
+async function dbPut(store, val){ if (DB.ok) try{ return await tx(store,"readwrite",s=>s.put(val)); }catch(e){ console.warn(e); } }
+async function dbDel(store, key){ if (DB.ok) try{ await tx(store,"readwrite",s=>s.delete(key)); }catch(e){ console.warn(e); } }
+async function dbAll(store){ return DB.ok ? await tx(store,"readonly",s=>s.getAll()) : []; }
+function updateStoreInfo(){
+  $("storeInfo").textContent = DB.ok
+    ? `Saved here: ${recordings.size} recording(s), ${log.length} log row(s).`
+    : "⚠️ This browser is blocking storage for local files, so data will be lost on reload. Use Chrome or Edge, and download before closing.";
+}
+async function restore(){
+  try{
+    DB.db = await idb(); DB.ok = true;
+    const recs = await dbAll("recs"), rows = await dbAll("log");
+    recs.sort((a,b)=>a.n-b.n).forEach(r=>recordings.set(r.n, { file:r.file, blob:r.blob }));
+    rows.sort((a,b)=>a.id-b.id).forEach(o=>{ log.push(o); renderLogRow(o); });
+    attempt = Math.max(0, ...recs.map(r=>r.n), ...rows.map(o=>o.n||0));
+    if (recs.length) status(`Restored ${recs.length} saved recording(s) from earlier.`);
+  }catch(e){ DB.ok = false; console.warn("Storage unavailable", e); }
+  updateStoreInfo();
+  refreshResume();
+}
+restore();
+
+/* prepare + store one attempt (used by both buttons) */
+async function newAttempt(){
+  const target = getTarget(); attempt++;
+  status("Preparing audio…");
+  const samples = await to16k(audioBlob);
+  const intent = $("intent").value;
+  const lname = LETTERS[+$("letter").value][1].replace(/[^A-Za-z]/g,"").toLowerCase();
+  const file = `${String(attempt).padStart(3,"0")}_${lname}_${$("mode").value}_${intent}.wav`;
+  const blob = wavBlob(samples);
+  recordings.set(attempt, { file, blob });
+  await dbPut("recs", { n:attempt, file, blob });
+  target.intent = intent; target.file = file; target.mode = $("mode").value; target.n = attempt;
+  return { target, samples };
+}
+function setBusy(b){ $("checkBtn").disabled = b; $("saveOnlyBtn").disabled = b; }
+
+$("saveOnlyBtn").addEventListener("click", async ()=>{
+  if (!audioBlob) return;
+  setBusy(true); $("results").innerHTML="";
+  try{
+    const { target } = await newAttempt();
+    await addLog(target, { engine:"(not scored)", score:null, verdict:"saved", heard:"" });
+    status(`Saved as ${target.file}. Record the next one.`);
+  }catch(e){ status("Could not read the audio: "+errMsg(e)); }
+  setBusy(false);
+});
+
+$("checkBtn").addEventListener("click", async ()=>{
+  if (!audioBlob) return;
+  const useI=$("useIqra").checked, useL=$("useLocal").checked;
+  if (!useI && !useL){ status("Pick at least one engine."); return; }
+  setBusy(true); $("results").innerHTML="";
+  try{
+    const { target, samples } = await newAttempt();
+    const jobs = [];
+    if (useI) jobs.push(["Iqra'Eval", ()=>runIqra(samples,target)]);
+    if (useL) jobs.push(["In-browser phonemes", ()=>runLocal(samples,target)]);
+    for (const [name,fn] of jobs){
+      try{ const r = await fn(); render(r,target); await addLog(target,r); }
+      catch(e){ const m=errMsg(e); renderError(name,new Error(m)); await addLog(target,{engine:name,score:null,verdict:"error",heard:m}); }
+    }
+    status(`Done. Recording saved as ${target.file}.`);
+  }catch(e){ status("Could not read the audio: "+errMsg(e)); }
+  setBusy(false);
+});
+
+function vClass(v){ return v==="pass"?"pass":v==="maybe"?"maybe":"fail"; }
+function vText(v){ return v==="pass"?"Pass":v==="maybe"?"Close — try again":v==="error"?"Error":v==="saved"?"Saved":"Try again"; }
+const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(r, target){
+  const sc = r.score==null ? "—" : Math.round(r.score)+"%";
+  let html = `<div class="card"><div class="eyebrow">${esc(r.engine)} · ${(r.ms/1000).toFixed(1)} s</div>
+    <div style="margin-top:6px"><span class="score">${sc}</span><span class="verdict ${vClass(r.verdict)}">${vText(r.verdict)}</span></div>
+    <div class="bar"><i style="width:${Math.max(0,Math.min(100,r.score||0))}%"></i><b title="80% unlock"></b></div>
+    <div class="tipa">Gold mark = ${PASS}% unlock threshold</div>
+    <div class="kv"><span>Target</span><span><span class="tar" style="font-size:20px">${esc(target.ar)}</span> · <span class="ph">${esc(target.ipa||"")}</span></span>`;
+  if (r.cmp){
+    html += `<span>Heard (IPA)</span><span class="ph">${esc(r.heard)}</span>
+      <span>Sound by sound</span><span class="ph diff">${r.cmp.ops.map(o=>
+        o.t==="ok"?`<span class="d-ok">${esc(o.e)}</span>`:
+        o.t==="sub"?`<span class="d-sub" title="expected ${esc(o.e)}">${esc(o.e)}→${esc(o.h)}</span>`:
+        o.t==="miss"?`<span class="d-miss" title="missing">${esc(o.e)}</span>`:
+        `<span class="d-extra" title="extra sound">+${esc(o.h)}</span>`).join("")}</span></div>
+      <p class="note">Blue = matched · yellow = wrong sound · struck through = missing · +x = extra sound. Saying "An" for Alif shows <span class="ph">l i f</span> as missing or swapped. A hamza at the very start or end is ignored, because it's often silent.</p>`;
+  } else {
+    const m=r.metrics||{};
+    html += `<span>Phoneme accuracy</span><span>${m.phoneme_accuracy!=null?Math.round(pct(m.phoneme_accuracy))+"%":"—"}</span>
+      <span>Haraka accuracy</span><span>${m.haraka_accuracy!=null?Math.round(pct(m.haraka_accuracy))+"%":"—"}</span>
+      <span>Errors</span><span>${r.errors.length? r.errors.map(e=>`${esc(e.type||e.status)}: expected <b>${esc(e.expected)}</b>, heard <b>${esc(e.heard_text||e.heard||"nothing")}</b>${e.detail?` (${esc(e.detail)})`:""}`).join("<br/>") : "none"}</span></div>`;
+    const letters = r.words.flatMap(w=>w.letters||[]);
+    if (letters.length) html += `<div class="letters">${letters.map(l=>`<div><div class="c">${esc(l.char)}</div><div class="s">${l.score!=null?Math.round(pct(l.score))+"%":""}</div></div>`).join("")}</div>`;
+  }
+  html += `<details><summary>Raw response</summary><pre>${esc(JSON.stringify(r.raw,null,2))}</pre></details></div>`;
+  $("results").insertAdjacentHTML("beforeend", html);
+}
+function renderError(engine, e){
+  let tip = "";
+  if (/fetch|network|CORS|load/i.test(e.message)) tip = "The Space may be asleep, busy or blocked. Open https://huggingface.co/spaces/Alayoob/ghabat-alhuroof in a tab to wake it, then try again.";
+  if (isQuota(e.message)) tip = "The Space's free GPU quota is used up. The Space reserves about 30 seconds of GPU per check, and visitors without a sign-in get very little each day, so it typically stops after 2–3 checks. Fixes: (1) paste a free Hugging Face token in the 'Optional' box above (sign up at huggingface.co → Settings → Access Tokens → Read), (2) wait and try later, or (3) use 'Save to test set only'. Colab scores everything without this limit.";
+  else if (!tip) tip = "If this keeps happening, use 'Save to test set only'. Your recordings are what matter for step 1, and the Colab notebook scores them itself.";
+  $("results").insertAdjacentHTML("beforeend",
+    `<div class="card"><div class="eyebrow">${esc(engine)}</div><div style="margin-top:6px"><span class="verdict fail">Error</span></div>
+     <p class="status">${esc(e.message)}</p>${tip?`<p class="note">${esc(tip)}</p>`:""}</div>`);
+}
+async function addLog(t,r){
+  const o = {n:t.n ?? attempt,file:t.file||"",target:t.ar,expected_ipa:t.ipa||"",mode:t.mode||$("mode").value,intent:t.intent||"",
+             engine:r.engine,score:r.score==null?"":Math.round(r.score),verdict:r.verdict,heard:r.heard??"",
+             speaker:t.speaker||"",take:t.take??""};
+  log.push(o); renderLogRow(o);
+  const id = await dbPut("log", o); if (id!=null) o.id = id;
+  updateStoreInfo();
+  return o;
+}
+function renderLogRow(o){
+  const vc = o.verdict==="saved" ? "maybe" : vClass(o.verdict);
+  $("histBody").insertAdjacentHTML("afterbegin",
+    `<tr><td>${o.n}</td><td class="tar" style="font-size:18px">${esc(o.target)}</td><td>${o.intent==="mistake"?"Mistake":"Correct"}</td><td>${esc(o.engine)}</td><td>${o.score===""||o.score==null?"—":o.score+"%"}</td>
+     <td><span class="verdict ${vc}" style="margin:0">${vText(o.verdict)}</span></td><td class="ph" style="max-width:220px;overflow:hidden;text-overflow:ellipsis">${esc(o.heard)}</td>
+     <td>${o.file?`<a href="#" data-n="${o.n}" class="wavdl">.wav</a>`:""}</td></tr>`);
+}
+$("clearBtn").addEventListener("click", async ()=>{
+  if (!log.length && !recordings.size){ status("Nothing to clear."); return; }
+  if (!confirm(`Delete all ${recordings.size} saved recordings and ${log.length} log rows from this browser?\n\nDownload the zip first if you still need them. This can't be undone.`)) return;
+  if (DB.ok){ await tx("recs","readwrite",s=>s.clear()); await tx("log","readwrite",s=>s.clear()); }
+  recordings.clear(); log.length = 0; attempt = 0; $("histBody").innerHTML = ""; $("results").innerHTML = "";
+  clearState(); refreshResume();
+  updateStoreInfo(); status("Test set cleared.");
+});
+$("histBody").addEventListener("click", e=>{
+  const a=e.target.closest(".wavdl"); if(!a) return; e.preventDefault();
+  const r=recordings.get(+a.dataset.n); if(r) downloadBlob(r.blob,r.file);
+});
+$("allWavBtn").addEventListener("click", async ()=>{
+  if(!recordings.size){ status("No recordings yet."); return; }
+  for (const r of recordings.values()){ downloadBlob(r.blob,r.file); await sleep(350); }
+});
+function csvText(){
+  const rows=[["attempt","file","target","expected_ipa","mode","intent","engine","score","verdict","heard","speaker","take"],
+    ...log.map(o=>[o.n,o.file,o.target,o.expected_ipa,o.mode,o.intent,o.engine,o.score,o.verdict,o.heard,o.speaker??"",o.take??""])];
+  return "﻿"+rows.map(r=>r.map(c=>`"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+}
+$("csvBtn").addEventListener("click", ()=> downloadBlob(new Blob([csvText()],{type:"text/csv"}), "alif-pronunciation-tests.csv"));
+
+/* ---------- zip (stored, no compression; no library needed) ---------- */
+const CRC_T = (()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c = c&1 ? 0xEDB88320^(c>>>1) : c>>>1; t[n]=c>>>0; } return t; })();
+function crc32(u8){ let c=0xFFFFFFFF; for(let i=0;i<u8.length;i++) c = (c>>>8) ^ CRC_T[(c^u8[i])&255]; return (c^0xFFFFFFFF)>>>0; }
+function makeZip(files){
+  const enc=new TextEncoder(), parts=[], central=[]; let off=0, cdSize=0;
+  for (const f of files){
+    const name=enc.encode(f.name), d=f.data, crc=crc32(d);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x0800,true); h.setUint16(8,0,true);
+    h.setUint16(10,0,true); h.setUint16(12,0x21,true);
+    h.setUint32(14,crc,true); h.setUint32(18,d.length,true); h.setUint32(22,d.length,true);
+    h.setUint16(26,name.length,true); h.setUint16(28,0,true);
+    parts.push(h.buffer, name, d);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x0800,true); c.setUint16(10,0,true);
+    c.setUint16(12,0,true); c.setUint16(14,0x21,true); c.setUint32(16,crc,true); c.setUint32(20,d.length,true); c.setUint32(24,d.length,true);
+    c.setUint16(28,name.length,true); c.setUint16(30,0,true); c.setUint16(32,0,true); c.setUint16(34,0,true); c.setUint16(36,0,true);
+    c.setUint32(38,0,true); c.setUint32(42,off,true);
+    central.push(c.buffer, name); cdSize += 46+name.length;
+    off += 30+name.length+d.length;
+  }
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true);
+  e.setUint32(12,cdSize,true); e.setUint32(16,off,true);
+  return new Blob([...parts, ...central, e.buffer], {type:"application/zip"});
+}
+async function downloadZip(){
+  if (!recordings.size){ status("No recordings yet."); return; }
+  const enc=new TextEncoder();
+  const files=[{ name:"testset/alif-pronunciation-tests.csv", data:enc.encode(csvText()) }];
+  for (const r of recordings.values()) files.push({ name:"testset/"+r.file, data:new Uint8Array(await r.blob.arrayBuffer()) });
+  downloadBlob(makeZip(files), "alif-testset.zip");
+}
+$("zipBtn").addEventListener("click", downloadZip);
+$("sZip").addEventListener("click", downloadZip);
+
+/* ============================================================
+   RECORDING SESSION — hands-free calibration recording
+   Shows a letter → waits for speech → stops after ~0.7 s of quiet →
+   saves the clip (16 kHz WAV, same as "Save only") → next prompt.
+   ============================================================ */
+const PROBLEM = ["ق","س","ص","ك","ح","ه","ع","ا"];
+const SKEY = "alif-poc-session";
+const S = { on:false, paused:false, busy:false, jump:false, gen:0, queue:[], i:0, cfg:null,
+            stream:null, ctx:null, an:null, abort:null, misses:0, saved:[] };
+
+function letterOrder(set){
+  const all = LETTERS.map((_,i)=>i), prob = PROBLEM.map(g=>LETTERS.findIndex(l=>l[0]===g));
+  if (set==="problem") return prob;
+  if (set==="order") return all;
+  return [...prob, ...all.filter(i=>!prob.includes(i))];
+}
+function buildQueue(cfg){ const q=[]; for (const li of letterOrder(cfg.set)) for (let t=1;t<=cfg.takes;t++) q.push({li,take:t}); return q; }
+function saveState(){ try{ localStorage.setItem(SKEY, JSON.stringify({cfg:S.cfg, i:S.i})); }catch{} }
+function loadState(){ try{ return JSON.parse(localStorage.getItem(SKEY)||"null"); }catch{ return null; } }
+function clearState(){ try{ localStorage.removeItem(SKEY); }catch{} }
+function refreshResume(){
+  const st=loadState(), b=$("sResume");
+  if (st?.cfg && st.i>0){ const n=buildQueue(st.cfg).length;
+    if (st.i<n){ b.style.display="block"; b.textContent=`Resume ${st.cfg.speaker}'s session (${st.i} of ${n} done)`; return; } }
+  b.style.display="none";
+}
+
+function sState(text, cls=""){ const e=$("sState"); e.textContent=text; e.className="sstate"+(cls?" "+cls:""); }
+function showPrompt(){
+  const q=S.queue[S.i]; if (!q) return;
+  const l=LETTERS[q.li], cfg=S.cfg, nLetters=letterOrder(cfg.set).length;
+  $("sGlyph").textContent = l[0];
+  $("sName").textContent = cfg.mode==="sound" ? `${l[1].replace(/ \(.+\)/,"")} sound` : l[1];
+  $("sAr").textContent = cfg.mode==="sound" ? l[4] : l[2];
+  $("sProg").textContent = `Letter ${Math.floor(S.i/cfg.takes)+1} of ${nLetters} · take ${q.take} of ${cfg.takes} · ${S.i} of ${S.queue.length} done`;
+  $("sBar").style.width = (100*S.i/S.queue.length)+"%";
+}
+
+/* Record one utterance with simple voice-activity detection. Resolves a Blob, or null if nothing was said / aborted. */
+function captureUtterance(){
+  return new Promise(resolve=>{
+    const rec = new MediaRecorder(S.stream), parts=[], buf=new Float32Array(S.an.fftSize);
+    const t0=performance.now();
+    let iv=0, floorSum=0, floorN=0, th=0.02, started=false, speechAt=0, loudAt=0, done=false, aborted=false;
+    const finish = ()=>{ clearInterval(iv); $("sMeter").style.width="0"; };
+    rec.ondataavailable = e => e.data.size && parts.push(e.data);
+    rec.onstop = ()=>{ finish(); resolve(aborted||!started ? null : new Blob(parts,{type:rec.mimeType||"audio/webm"})); };
+    const stop = ()=>{ if (done) return; done=true; if (rec.state!=="inactive") rec.stop(); else { finish(); resolve(null); } };
+    S.abort = ()=>{ aborted=true; stop(); };
+    rec.start();
+    sState("Listening… say it now");
+    iv = setInterval(()=>{
+      S.an.getFloatTimeDomainData(buf);
+      let s=0; for (const v of buf) s+=v*v; const rms=Math.sqrt(s/buf.length);
+      $("sMeter").style.width = Math.min(100, rms*400)+"%";
+      const now=performance.now(), el=now-t0;
+      if (el<250){ floorSum+=rms; floorN++; return; }                       // learn the room's noise level
+      if (floorN){ th=Math.min(0.08, Math.max(0.015, (floorSum/floorN)*3.5)); floorN=0; }
+      if (rms>th){ loudAt=now; if (!started){ started=true; speechAt=now; sState("Hearing you…","hot"); } }
+      if (started && (now-loudAt>700 || now-speechAt>MAX_REC_MS)) stop();  // quiet for 0.7 s, or 4 s max
+      else if (!started && el>6000) stop();                                 // nothing said in 6 s
+    }, 30);
+  });
+}
+
+async function saveClip(q, blob){
+  const l=LETTERS[q.li], cfg=S.cfg, sound=cfg.mode==="sound";
+  const samples = await to16k(blob);
+  attempt++;
+  const lname = l[1].replace(/[^A-Za-z]/g,"").toLowerCase();
+  const file = `${String(attempt).padStart(3,"0")}_${cfg.speaker}_${lname}_${cfg.mode}_correct_t${q.take}.wav`;
+  const wb = wavBlob(samples);
+  recordings.set(attempt, { file, blob:wb });
+  await dbPut("recs", { n:attempt, file, blob:wb });
+  const o = await addLog({ n:attempt, file, ar:sound?l[4]:l[2], ipa:sound?l[5]:l[3], mode:cfg.mode, intent:"correct", speaker:cfg.speaker, take:q.take },
+                         { engine:"(session)", score:null, verdict:"saved", heard:"" });
+  S.saved.push({ n:attempt, o });
+}
+
+async function sessionLoop(){
+  const id = ++S.gen;
+  const alive = ()=> S.on && !S.paused && id===S.gen;
+  while (alive() && S.i < S.queue.length){
+    showPrompt();
+    const blob = await captureUtterance();
+    S.abort = null;
+    if (!alive()) return;
+    if (S.jump){ S.jump=false; continue; }
+    if (!blob){
+      if (++S.misses >= 2){ pauseSession("Didn't hear anything. Check your mic, then press Resume."); return; }
+      sState("Didn't catch that. Say it again"); await sleep(900); continue;
+    }
+    S.misses = 0; S.busy = true;
+    try{ await saveClip(S.queue[S.i], blob); S.i++; saveState(); sState("Saved ✓","ok"); }
+    catch(e){ sState("Couldn't save that one: "+errMsg(e)); }
+    S.busy = false;
+    await sleep(500);
+  }
+  if (S.on && id===S.gen && S.i >= S.queue.length) finishSession();
+}
+
+async function startSession(cfg, i=0){
+  $("sMsg").textContent = "";
+  try{
+    S.stream = await navigator.mediaDevices.getUserMedia({ audio:{ channelCount:1, echoCancellation:true, noiseSuppression:true }});
+  }catch(e){ $("sMsg").textContent = "Microphone not available: "+e.message+"\nAllow mic access, or open this file in Chrome/Edge/Safari."; return; }
+  S.ctx = new (window.AudioContext||window.webkitAudioContext)(); await S.ctx.resume?.();
+  S.an = S.ctx.createAnalyser(); S.an.fftSize = 1024; S.ctx.createMediaStreamSource(S.stream).connect(S.an);
+  Object.assign(S, { cfg, queue:buildQueue(cfg), i, on:true, paused:false, jump:false, misses:0 });
+  saveState();
+  $("sSetup").style.display="none"; $("sDone").style.display="none"; $("sStage").style.display="block";
+  $("sPause").firstChild.textContent = "Pause";
+  sState("Get ready…"); showPrompt(); await sleep(700);
+  sessionLoop();
+}
+function releaseMic(){
+  S.stream?.getTracks().forEach(t=>t.stop()); S.stream=null;
+  try{ S.ctx?.close(); }catch{} S.ctx=null; S.an=null;
+}
+function pauseSession(msg){
+  if (!S.on) return;
+  S.paused = true; S.abort?.();
+  sState(msg || "Paused. Press Resume (or Space) to carry on");
+  $("sPause").firstChild.textContent = "Resume";
+}
+function resumeSession(){
+  if (!S.on || !S.paused) return;
+  S.paused = false; S.misses = 0; $("sPause").firstChild.textContent = "Pause";
+  sessionLoop();
+}
+function stopSession(){
+  S.on = false; S.gen++; S.abort?.(); releaseMic(); saveState();
+  $("sStage").style.display="none"; $("sSetup").style.display="block";
+  refreshResume();
+}
+function finishSession(){
+  const total = S.queue.length;
+  S.on = false; S.gen++; releaseMic(); clearState();
+  $("sBar").style.width = "100%";
+  $("sStage").style.display="none"; $("sDone").style.display="block";
+  $("sDoneText").textContent = `Session complete: ${S.saved.length} clip(s) saved`;
+  refreshResume();
+}
+function jump(){
+  S.misses = 0;
+  if (S.abort){ S.jump = true; S.abort(); }
+  else if (S.paused){ if (S.i >= S.queue.length) finishSession(); else showPrompt(); }
+}
+async function redoLast(){
+  if (!S.on || S.busy) return;
+  const last = S.saved.pop();
+  if (!last){ sState("Nothing to redo yet"); return; }
+  recordings.delete(last.n);
+  const k = log.indexOf(last.o); if (k>=0) log.splice(k,1);
+  await dbDel("recs", last.n); if (last.o.id!=null) await dbDel("log", last.o.id);
+  $("histBody").innerHTML = ""; log.forEach(renderLogRow); updateStoreInfo();
+  S.i = Math.max(0, S.i-1); saveState();
+  jump();
+}
+function skipLetter(){
+  if (!S.on || S.busy) return;
+  const li = S.queue[S.i]?.li;
+  while (S.i < S.queue.length && S.queue[S.i].li === li) S.i++;
+  saveState(); jump();
+}
+
+$("sStart").addEventListener("click", ()=>{
+  const speaker = $("sSpeaker").value.trim().toLowerCase().replace(/[^a-z0-9]+/g,"") || "speaker1";
+  S.saved = [];
+  startSession({ speaker, takes:+$("sTakes").value, set:$("sSet").value, mode:$("sMode").value }, 0);
+});
+$("sResume").addEventListener("click", ()=>{
+  const st = loadState(); if (!st?.cfg) return;
+  S.saved = log.filter(o=>o.engine==="(session)" && o.speaker===st.cfg.speaker).map(o=>({ n:o.n, o }));
+  startSession(st.cfg, st.i);
+});
+$("sPause").addEventListener("click", ()=> S.paused ? resumeSession() : pauseSession());
+$("sRedo").addEventListener("click", redoLast);
+$("sSkip").addEventListener("click", skipLetter);
+$("sStop").addEventListener("click", stopSession);
+$("sAgain").addEventListener("click", ()=>{ $("sDone").style.display="none"; $("sSetup").style.display="block"; });
+document.addEventListener("keydown", e=>{
+  if (!S.on || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.code==="Space"){ e.preventDefault(); S.paused ? resumeSession() : pauseSession(); }
+  else if (e.key==="r"||e.key==="R"){ e.preventDefault(); redoLast(); }
+  else if (e.key==="s"||e.key==="S"){ e.preventDefault(); skipLetter(); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mosque skyline (sign-in): two minarets, three domes, ground line. Tinted ivory at low alpha at use site. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="340dp"
+    android:height="70dp"
+    android:viewportWidth="340"
+    android:viewportHeight="70">
+    <path android:fillColor="#FF000000" android:pathData="M22,16h7v54h-7z" />
+    <path android:fillColor="#FF000000" android:pathData="M25.5,8L22,16L29,16Z" />
+    <path android:fillColor="#FF000000" android:pathData="M24,6a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0z" />
+    <path android:fillColor="#FF000000" android:pathData="M68,40C68,28 80,20 90,20C100,20 112,28 112,40V70H68Z" />
+    <path android:fillColor="#FF000000" android:pathData="M89.25,14h1.5v6h-1.5z" />
+    <path android:fillColor="#FF000000" android:pathData="M88.5,13a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0z" />
+    <path android:fillColor="#FF000000" android:pathData="M125,32C125,10 150,2 170,2C190,2 215,10 215,32V70H125Z" />
+    <path android:fillColor="#FF000000" android:pathData="M169,0h2v2h-2z" />
+    <path android:fillColor="#FF000000" android:pathData="M228,40C228,28 240,20 250,20C260,20 272,28 272,40V70H228Z" />
+    <path android:fillColor="#FF000000" android:pathData="M249.25,14h1.5v6h-1.5z" />
+    <path android:fillColor="#FF000000" android:pathData="M248.5,13a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0z" />
+    <path android:fillColor="#FF000000" android:pathData="M311,16h7v54h-7z" />
+    <path android:fillColor="#FF000000" android:pathData="M314.5,8L311,16L318,16Z" />
+    <path android:fillColor="#FF000000" android:pathData="M313,6a1.5,1.5 0,1 0,3 0a1.5,1.5 0,1 0,-3 0z" />
+    <path android:fillColor="#FF000000" android:pathData="M0,66h340v4h-340z" />
+</vector>

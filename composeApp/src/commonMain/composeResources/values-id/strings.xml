@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Indonesian UI text (iOS reports Indonesian as "id"). Android still reports the legacy code "in",
+  so values-in/strings.xml must stay an exact copy of this file.
+  Keys "same in every language" (see values/strings.xml) fall back to the default file.
+-->
+<resources>
+    <!-- Brand -->
+    <string name="brand_tagline">Belajar bahasa Arab, satu huruf demi satu huruf.</string>
+    <string name="cd_alif_logo">Logo ALIF</string>
+
+    <!-- Common -->
+    <string name="common_continue">Lanjutkan</string>
+    <string name="common_next">Berikutnya</string>
+    <string name="common_skip">Lewati</string>
+    <string name="common_prefer_not_to_say">Tidak ingin menyebutkan</string>
+    <string name="common_save_error">Pilihanmu gagal disimpan. Silakan coba lagi.</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_profile">Profil</string>
+    <string name="cd_selected">Dipilih</string>
+    <string name="cd_ustadha_noor">Ustazah Noor, gurumu</string>
+
+    <!-- Sign in -->
+    <string name="sign_in_google">Lanjutkan dengan Google</string>
+    <string name="sign_in_error">Tidak bisa masuk. Periksa koneksi Anda lalu coba lagi.</string>
+    <string name="sign_in_legal">Dengan melanjutkan, kamu menyetujui %1$s dan %2$s kami.</string>
+    <string name="sign_in_terms">Ketentuan</string>
+    <string name="sign_in_privacy">Kebijakan Privasi</string>
+
+    <!-- Welcome -->
+    <string name="welcome_iqra_caption">Iqra’ · Bacalah</string>
+    <string name="welcome_iqra_eyebrow">KATA PERTAMA</string>
+    <string name="welcome_iqra_title">Kata pertama yang diturunkan adalah “Bacalah”</string>
+    <string name="welcome_iqra_meaning">Bacalah dengan nama Tuhanmu yang menciptakan.</string>
+    <string name="welcome_iqra_reference">Al-‘Alaq 96:1</string>
+    <string name="welcome_knowledge_eyebrow">NABI ﷺ BERSABDA</string>
+    <string name="welcome_knowledge_title">Menuntut ilmu adalah bagian dari imanmu</string>
+    <string name="welcome_knowledge_meaning">Menuntut ilmu itu wajib bagi setiap Muslim.</string>
+    <string name="welcome_knowledge_reference">Sunan Ibnu Majah 224 · dinilai sahih oleh al-Albani</string>
+    <string name="welcome_knowledge_note">Bukan sekadar hobi — melainkan kewajiban, bagi setiap laki-laki dan perempuan. Dan untuk Al-Qur’an, semuanya dimulai dari huruf.</string>
+    <string name="welcome_alif_eyebrow">KENALI ALIF</string>
+    <string name="welcome_alif_title">Semua yang kamu butuhkan untuk belajar bahasa Arab</string>
+    <string name="welcome_alif_subtitle">Dari huruf pertamamu hingga membaca dengan percaya diri — sesuai kecepatanmu, dalam bahasamu sendiri.</string>
+    <string name="welcome_feature_lessons_title">Pelajaran terpandu</string>
+    <string name="welcome_feature_lessons_body">Pelajaran jelas, langkah demi langkah, dalam bahasamu sendiri.</string>
+    <string name="welcome_feature_practice_title">Dengar, ucapkan, tulis</string>
+    <string name="welcome_feature_practice_body">Dengarkan, ucapkan dengan lantang untuk umpan balik instan, lalu tulis dengan tangan.</string>
+    <string name="welcome_feature_quizzes_title">Kuis dan tes</string>
+    <string name="welcome_feature_quizzes_body">Periksa apa yang sudah kamu pelajari dan lihat kemajuanmu bertambah.</string>
+    <string name="welcome_begin">Mulai perjalananku</string>
+    <string name="cd_page_indicator">Halaman %1$d dari %2$d</string>
+
+    <!-- Onboarding steps -->
+    <string name="onboarding_step">LANGKAH %1$d DARI %2$d</string>
+
+    <!-- Language -->
+    <string name="language_title">Kamu ingin belajar dalam bahasa apa?</string>
+    <string name="language_subtitle">Kamu bisa mengubahnya kapan saja di Profil.</string>
+    <string name="language_name_arabic">Arab</string>
+    <string name="language_name_english">Inggris</string>
+    <string name="language_name_hindi">Hindi</string>
+    <string name="language_name_indonesian">Indonesia</string>
+    <string name="language_name_bengali">Bengali</string>
+    <string name="language_name_malayalam">Malayalam</string>
+    <string name="language_primary_badge">UTAMA</string>
+    <string name="language_default_medium">Bahasa pengantar bawaan</string>
+    <string name="language_note">Fonetik tajwid &amp; morfologi Al-Qur’an menyesuaikan otomatis dengan bunyi bahasa ibumu.</string>
+
+    <!-- Gender -->
+    <string name="gender_title">Bagaimana sebaiknya kami menyapamu?</string>
+    <string name="gender_subtitle">Dalam bahasa Arab, bentuk kata berubah antara maskulin dan feminin — sehingga kamu bisa dibimbing dan dipuji dengan tepat.</string>
+    <string name="gender_female">Perempuan</string>
+    <string name="gender_male">Laki-laki</string>
+    <string name="gender_example_says">Kamu akan mendengar: %1$s</string>
+    <string name="gender_well_done">“bagus sekali”</string>
+    <string name="gender_note">Bahasa Arab klasik menandai sapaan tunggal dan ganda melalui harakat (%1$s). Kamu bisa mengubah pilihan ini kapan saja di pengaturan.</string>
+
+    <!-- Age -->
+    <string name="age_title">Berapa usiamu?</string>
+    <string name="age_subtitle">Kami menyesuaikan tempo dan suara pengajaran — tampilan aplikasi sama untuk semua orang.</string>
+    <string name="age_under_13">Di bawah 13</string>
+    <string name="age_years">tahun</string>
+
+    <!-- Home -->
+    <string name="home_title">Beranda</string>
+    <string name="home_salam">Assalamu’alaikum,</string>
+    <string name="home_greeting_guest">Assalamu’alaikum</string>
+    <string name="home_teacher_name">Ustazah Noor</string>
+    <string name="home_teacher_role">Gurumu</string>
+    <string name="home_teacher_role_male">Gurumu</string>
+    <string name="home_teacher_specialty">Bahasa Arab Klasik &amp; Tajwid</string>
+    <string name="home_guide">Pemandu</string>
+    <string name="home_teacher_quote">“Kita akan belajar bahasa Arab bersama — selangkah demi selangkah, sesuai kecepatanmu.”</string>
+    <string name="home_step_listen">Dengar</string>
+    <string name="home_step_listen_hint">(dengan saksama)</string>
+    <string name="home_step_say">Ucapkan</string>
+    <string name="home_step_say_hint">(dengan lantang)</string>
+    <string name="home_step_write">Tulis</string>
+    <string name="home_step_write_hint">(dengan tangan)</string>
+    <string name="home_step_quiz">Kuis</string>
+    <string name="home_step_quiz_hint">(cek dirimu)</string>
+    <string name="home_step_test">Tes</string>
+    <string name="home_step_test_hint">(tiap bab)</string>
+    <string name="home_unlock_rule">Raih skor %1$d% atau lebih untuk membuka pelajaran berikutnya.</string>
+    <string name="home_your_path">Jalurmu</string>
+    <string name="home_chapter_count">2 bab</string>
+    <string name="home_chapter_one_eyebrow">BAB 1</string>
+    <string name="home_chapter_one_title">Kuasai Huruf Hijaiyah</string>
+    <string name="home_chapter_one_summary">%1$d huruf · kenali, ucapkan &amp; tulis</string>
+    <string name="home_stage">Tahap %1$d: %2$s</string>
+    <string name="home_completed">%1$d dari %2$d selesai</string>
+    <string name="home_start_with">Mulai dengan %1$s</string>
+    <string name="home_continue_with">Lanjutkan dengan %1$s</string>
+    <string name="home_chapter_two_eyebrow">BAB 2</string>
+    <string name="home_chapter_two_title">Fathah, Kasrah &amp; Dammah</string>
+    <string name="home_chapter_two_locked">Terbuka setelah Bab 1</string>
+    <string name="cd_bookmarks">Penanda</string>
+
+    <!-- Bottom tabs -->
+    <string name="tab_home">Beranda</string>
+    <string name="tab_learn">Bab</string>
+    <string name="tab_progress">Kemajuan</string>
+    <string name="tab_profile">Profil</string>
+
+    <!-- ===== Chapter detail, lesson, writing, avatars ===== -->
+
+    <!-- Teachers (avatars) -->
+    <string name="teacher_noor">Ustazah Noor</string>
+    <string name="teacher_khurram">Ustaz Khurram</string>
+    <string name="cd_teacher">%1$s, gurumu. Ketuk untuk menyapa.</string>
+
+    <!-- Chapter detail + lesson, shared -->
+    <string name="letter_of_total">HURUF %1$d DARI %2$d</string>
+    <string name="percent_value">%1$d%</string>
+    <string name="score_none">—</string>
+
+    <!-- Chapter detail -->
+    <string name="chapter_mastery">Penguasaan</string>
+    <string name="chapter_unlock_tick">Perlu %1$d%</string>
+    <string name="chapter_action_start">Mulai pelajaran</string>
+    <string name="chapter_action_continue">Lanjutkan pelajaran</string>
+    <string name="chapter_action_review">Ulangi huruf</string>
+    <string name="chapter_stat_mastered">Dikuasai</string>
+    <string name="chapter_stat_mastered_value">%1$d/%2$d</string>
+    <string name="chapter_stat_streak">Beruntun</string>
+    <string name="chapter_stat_attempts">Percobaan</string>
+    <string name="chapter_your_alphabet">Huruf-hurufmu</string>
+    <string name="chapter_rtl_hint">Baca dari kanan ke kiri, persis seperti ditulis</string>
+    <string name="chapter_progress">Kemajuan</string>
+    <string name="chapter_note_title">Catatan pelajaran</string>
+    <string name="chapter_note_changes_shape">Huruf %1$s berubah bentuk tergantung letaknya di awal, tengah, atau akhir kata.</string>
+    <string name="chapter_note_joins_right">Huruf %1$s tidak pernah bersambung dengan huruf sesudahnya, jadi hanya punya dua bentuk: sendiri dan di akhir kata.</string>
+    <string name="cd_alphabet_info">Tentang huruf hijaiah</string>
+    <string name="cd_letter_mastered">%1$s, sudah dikuasai</string>
+    <string name="cd_letter_review">%1$s, latih lagi nanti</string>
+    <string name="cd_letter_current">%1$s, huruf saat ini</string>
+    <string name="cd_letter_locked">%1$s, terkunci</string>
+
+    <!-- Lesson -->
+    <string name="cd_close_lesson">Tutup pelajaran</string>
+    <string name="cd_captions">Teks</string>
+    <string name="cd_lesson_progress">Langkah %1$d dari %2$d</string>
+    <string name="lesson_step_say">Ucapkan</string>
+    <string name="lesson_step_write">Tulis</string>
+    <string name="lesson_step_result">Hasil</string>
+    <string name="lesson_tries">Percobaan</string>
+    <string name="lesson_tries_value">%1$d/%2$d</string>
+    <string name="cd_mic">Rekam suaramu mengucapkan %1$s</string>
+    <string name="cd_write">Tulis hurufnya</string>
+    <string name="hint_say">Ketuk dan ucapkan ‘%1$s’</string>
+    <string name="hint_preparing">Bersiap mendengarkan… %1$d%</string>
+    <string name="hint_unavailable">Belum siap. Ketuk mikrofon untuk mencoba lagi.</string>
+    <string name="hint_listening">Mendengarkan…</string>
+    <string name="hint_checking">Memeriksa…</string>
+    <string name="hint_attempt">%1$d% · ketuk untuk mencoba lagi</string>
+    <string name="hint_passed">%1$d% · sekarang ketuk Tulis</string>
+    <string name="lesson_continue_later">Lanjut — latihan nanti</string>
+    <string name="lesson_mastery">Penguasaan %1$d%</string>
+    <string name="lesson_unlocks_next">%1$d% membuka %2$s</string>
+    <string name="lesson_unlocked_next">%1$s terbuka</string>
+    <string name="lesson_completes_chapter">%1$d% menyelesaikan bab</string>
+    <string name="lesson_pronunciation">Pelafalan</string>
+    <string name="lesson_handwriting">Tulisan</string>
+
+    <!-- Writing sheet -->
+    <string name="write_title">Tulis %1$s</string>
+    <string name="write_subtitle">Ikuti huruf abu-abu</string>
+    <string name="cd_close_writing">Kembali ke pengucapan</string>
+    <string name="cd_writing_canvas">Area menulis. Ikuti huruf %1$s dengan jarimu.</string>
+    <string name="write_undo">Urungkan</string>
+    <string name="write_clear">Hapus</string>
+    <string name="write_show_me">Tunjukkan</string>
+    <string name="write_check">Periksa tulisanku</string>
+
+    <!-- Lesson result -->
+    <string name="result_mastered">%1$s dikuasai</string>
+    <string name="result_keep_practising">Terus latih %1$s</string>
+    <string name="result_next">Huruf berikutnya</string>
+    <string name="result_again">Latihan lagi</string>
+    <string name="result_finish">Kembali ke bab</string>
+
+    <!-- Noor's captions in the lesson -->
+    <string name="noor_welcome">Ini %1$s. Ketuk mikrofon dan ucapkan bersamaku.</string>
+    <string name="noor_getting_ready">Sebentar, aku bersiap mendengarkan.</string>
+    <string name="noor_cant_listen">Aku belum bisa bersiap mendengarkan. Periksa koneksimu dan ketuk mikrofon lagi.</string>
+    <string name="noor_listening">Aku mendengarkan…</string>
+    <string name="noor_checking">Coba aku pikirkan…</string>
+    <string name="noor_excellent">Luar biasa! Tepat sekali.</string>
+    <string name="noor_close">Bagus, sangat dekat! Coba buat sedikit lebih mirip %1$s.</string>
+    <string name="noor_sounded_like">Itu terdengar seperti %1$s (%2$s). Ayo coba lagi.</string>
+    <string name="noor_try_again">Hampir. Coba sekali lagi.</string>
+    <string name="noor_nothing_heard">Aku tidak mendengarmu dengan jelas. Ucapkan sekali lagi.</string>
+    <string name="noor_practise_later">Kita akan berlatih ini lagi nanti. Sekarang ayo kita tulis.</string>
+    <string name="noor_write_intro">Sekarang ayo kita tulis. Ikuti huruf abu-abu pelan-pelan.</string>
+    <string name="noor_write_demo">Perhatikan bentuknya dulu, lalu ikuti.</string>
+    <string name="noor_writing_good">Tulisan yang indah!</string>
+    <string name="noor_writing_retry">Usaha yang bagus. Ikuti lebih dekat ke huruf abu-abu.</string>
+    <string name="noor_mastered">Masya Allah! Kamu sudah menguasai %1$s.</string>
+    <string name="noor_keep_practising">Kerja bagus. Kita akan kembali ke %1$s untuk menguatkannya.</string>
+    <string name="noor_something_wrong">Ada yang salah. Ayo coba lagi.</string>
+
+    <string name="mic_eyebrow">SEBELUM KAMU BICARA</string>
+    <string name="mic_title">Biarkan Noor mendengar ucapanmu</string>
+    <string name="mic_subtitle">Noor butuh mikrofonmu untuk memeriksa pelafalanmu dan membantumu mengucapkannya dengan benar.</string>
+    <string name="mic_private_title">Tetap di ponselmu</string>
+    <string name="mic_private_body">Suaramu diperiksa di sini, bahkan saat offline. Tidak pernah diunggah.</string>
+    <string name="mic_tap_title">Hanya saat kamu ketuk</string>
+    <string name="mic_tap_body">Noor hanya mendengarkan saat tombol mikrofon menyala.</string>
+    <string name="mic_quiet_title">Tempat yang tenang membantu</string>
+    <string name="mic_quiet_body">Bicaralah dengan jelas, sekitar sejengkal tangan dari ponsel.</string>
+    <string name="mic_allow">Izinkan mikrofon</string>
+    <string name="mic_open_settings">Buka Setelan</string>
+    <string name="mic_skip">Aku dengar dan menulis dulu</string>
+    <string name="mic_not_now">Nanti saja</string>
+    <string name="mic_change_later">Kamu bisa mengubahnya kapan saja di Setelan.</string>
+    <string name="mic_denied">Noor belum bisa mendengarmu. Ketuk “Izinkan mikrofon” untuk mencoba lagi.</string>
+    <string name="mic_blocked">Mikrofon untuk ALIF mati. Nyalakan di Setelan, lalu kembali.</string>
+    <string name="noor_mic_needed">Aku butuh mikrofonmu untuk mendengarmu. Ketuk mikrofon dan pilih Izinkan.</string>
+
+    <plurals name="chapter_streak_days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+</resources>

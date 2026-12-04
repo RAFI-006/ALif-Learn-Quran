@@ -1,0 +1,165 @@
+{
+  "format": "alif-avatar-behaviors",
+  "version": 1,
+  "chapter": 1,
+  "baseMood": "neutral",
+  "moods": {
+    "neutral": {
+      "smile": 0.35,
+      "browRaise": 0.0,
+      "browWorry": 0.0,
+      "squint": 0.0,
+      "blush": 0.0,
+      "tilt": 0,
+      "lean": 0.0,
+      "lookX": 0.0,
+      "lookY": 0.0
+    },
+    "happy": {
+      "smile": 0.95,
+      "browRaise": 0.45,
+      "browWorry": 0.0,
+      "squint": 0.45,
+      "blush": 0.7,
+      "tilt": 3,
+      "lean": 0.0,
+      "lookX": 0.0,
+      "lookY": 0.0
+    },
+    "encourage": {
+      "smile": 0.55,
+      "browRaise": 0.3,
+      "browWorry": 0.0,
+      "squint": 0.15,
+      "blush": 0.2,
+      "tilt": 4,
+      "lean": 0.2,
+      "lookX": 0.0,
+      "lookY": 0.0
+    },
+    "listening": {
+      "smile": 0.3,
+      "browRaise": 0.35,
+      "browWorry": 0.0,
+      "squint": 0.0,
+      "blush": 0.0,
+      "tilt": -5,
+      "lean": 0.6,
+      "lookX": 0.0,
+      "lookY": 0.6
+    },
+    "thinking": {
+      "smile": 0.1,
+      "browRaise": 0.2,
+      "browWorry": 0.2,
+      "squint": 0.1,
+      "blush": 0.0,
+      "tilt": -3,
+      "lean": 0.0,
+      "lookX": 0.5,
+      "lookY": -0.5
+    },
+    "concerned": {
+      "smile": 0.2,
+      "browRaise": 0.1,
+      "browWorry": 0.7,
+      "squint": 0.0,
+      "blush": 0.0,
+      "tilt": 5,
+      "lean": 0.3,
+      "lookX": 0.0,
+      "lookY": 0.0
+    },
+    "watching": {
+      "smile": 0.4,
+      "browRaise": 0.2,
+      "browWorry": 0.0,
+      "squint": 0.05,
+      "blush": 0.0,
+      "tilt": -3,
+      "lean": 0.4,
+      "lookX": 0.0,
+      "lookY": 0.8
+    },
+    "proud": {
+      "smile": 1.0,
+      "browRaise": 0.55,
+      "browWorry": 0.0,
+      "squint": 0.5,
+      "blush": 0.8,
+      "tilt": 4,
+      "lean": 0.1,
+      "lookX": 0.0,
+      "lookY": 0.0
+    }
+  },
+  "events": {
+    "lessonStart": {
+      "trigger": "greet",
+      "mood": "happy",
+      "holdMs": 1600
+    },
+    "teacherSpeaking": {
+      "talking": true,
+      "mood": "encourage"
+    },
+    "teacherDone": {
+      "talking": false,
+      "mood": "neutral"
+    },
+    "learnerRecording": {
+      "mood": "listening"
+    },
+    "scoring": {
+      "mood": "thinking"
+    },
+    "letterPassed": {
+      "trigger": "celebrate",
+      "mood": "happy",
+      "holdMs": 2200
+    },
+    "letterAccent": {
+      "trigger": "nod",
+      "mood": "encourage",
+      "holdMs": 1800
+    },
+    "letterFailed": {
+      "trigger": "nod",
+      "mood": "concerned",
+      "holdMs": 1800
+    },
+    "nothingHeard": {
+      "trigger": "tilt",
+      "mood": "listening",
+      "holdMs": 1500
+    },
+    "avatarTapped": {
+      "trigger": "giggle",
+      "mood": "happy",
+      "holdMs": 900
+    },
+    "learnerWriting": {
+      "mood": "watching"
+    },
+    "writingPassed": {
+      "trigger": "celebrate",
+      "mood": "happy",
+      "holdMs": 2200
+    },
+    "writingRetry": {
+      "trigger": "nod",
+      "mood": "encourage",
+      "holdMs": 1800
+    },
+    "letterMastered": {
+      "trigger": "celebrate",
+      "mood": "proud",
+      "holdMs": 3000
+    },
+    "lessonResult": {
+      "trigger": "greet",
+      "mood": "encourage",
+      "holdMs": 2400
+    }
+  }
+}

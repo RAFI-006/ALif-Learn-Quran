@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bengali UI text. Keys "same in every language" (see values/strings.xml) fall back to the default file. -->
+<resources>
+    <!-- Brand -->
+    <string name="brand_tagline">আরবি শিখুন, একটি একটি করে বর্ণ।</string>
+    <string name="cd_alif_logo">আলিফ লোগো</string>
+
+    <!-- Common -->
+    <string name="common_continue">চালিয়ে যান</string>
+    <string name="common_next">পরবর্তী</string>
+    <string name="common_skip">এড়িয়ে যান</string>
+    <string name="common_prefer_not_to_say">বলতে চাই না</string>
+    <string name="common_save_error">আপনার পছন্দ সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="cd_back">ফিরে যান</string>
+    <string name="cd_profile">প্রোফাইল</string>
+    <string name="cd_selected">নির্বাচিত</string>
+    <string name="cd_ustadha_noor">উস্তাযা নূর, আপনার শিক্ষিকা</string>
+
+    <!-- Sign in -->
+    <string name="sign_in_google">Google দিয়ে চালিয়ে যান</string>
+    <string name="sign_in_error">সাইন ইন করা যায়নি। আপনার সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="sign_in_legal">চালিয়ে গেলে আপনি আমাদের %1$s ও %2$s মেনে নিচ্ছেন।</string>
+    <string name="sign_in_terms">শর্তাবলি</string>
+    <string name="sign_in_privacy">গোপনীয়তা নীতি</string>
+
+    <!-- Welcome -->
+    <string name="welcome_iqra_caption">ইকরা · পড়ো</string>
+    <string name="welcome_iqra_eyebrow">প্রথম শব্দ</string>
+    <string name="welcome_iqra_title">প্রথম যে শব্দটি নাজিল হয়েছিল তা হলো “পড়ো”</string>
+    <string name="welcome_iqra_meaning">পড়ো, তোমার রবের নামে, যিনি সৃষ্টি করেছেন।</string>
+    <string name="welcome_iqra_reference">আল-আলাক 96:1</string>
+    <string name="welcome_knowledge_eyebrow">নবী ﷺ বলেছেন</string>
+    <string name="welcome_knowledge_title">জ্ঞান অর্জন আপনার ঈমানের অংশ</string>
+    <string name="welcome_knowledge_meaning">জ্ঞান অর্জন করা প্রত্যেক মুসলিমের উপর ফরজ।</string>
+    <string name="welcome_knowledge_reference">সুনান ইবনে মাজাহ 224 · আল-আলবানী সহিহ বলেছেন</string>
+    <string name="welcome_knowledge_note">এটা কোনো শখ নয় — প্রত্যেক নারী ও পুরুষের দায়িত্ব। আর কুরআনের জন্য, এর শুরু বর্ণমালা দিয়ে।</string>
+    <string name="welcome_alif_eyebrow">আলিফের সাথে পরিচিত হোন</string>
+    <string name="welcome_alif_title">আরবি শেখার জন্য যা কিছু দরকার</string>
+    <string name="welcome_alif_subtitle">প্রথম বর্ণ থেকে আত্মবিশ্বাসের সাথে পড়া পর্যন্ত — নিজের গতিতে, নিজের ভাষায়।</string>
+    <string name="welcome_feature_lessons_title">নির্দেশিত পাঠ</string>
+    <string name="welcome_feature_lessons_body">আপনার নিজের ভাষায় পরিষ্কার, ধাপে ধাপে পাঠ।</string>
+    <string name="welcome_feature_practice_title">শুনুন, বলুন, লিখুন</string>
+    <string name="welcome_feature_practice_body">শুনুন, জোরে বলুন আর সাথে সাথে ফিডব্যাক পান, তারপর হাতে লিখুন।</string>
+    <string name="welcome_feature_quizzes_title">কুইজ ও পরীক্ষা</string>
+    <string name="welcome_feature_quizzes_body">যা শিখেছেন যাচাই করুন এবং আপনার অগ্রগতি বাড়তে দেখুন।</string>
+    <string name="welcome_begin">আমার যাত্রা শুরু করুন</string>
+    <string name="cd_page_indicator">%2$d-এর মধ্যে পৃষ্ঠা %1$d</string>
+
+    <!-- Onboarding steps -->
+    <string name="onboarding_step">ধাপ %1$d / %2$d</string>
+
+    <!-- Language -->
+    <string name="language_title">আপনি কোন ভাষায় শিখতে চান?</string>
+    <string name="language_subtitle">প্রোফাইল থেকে যেকোনো সময় এটি বদলাতে পারবেন।</string>
+    <string name="language_name_arabic">আরবি</string>
+    <string name="language_name_english">ইংরেজি</string>
+    <string name="language_name_hindi">হিন্দি</string>
+    <string name="language_name_indonesian">ইন্দোনেশীয়</string>
+    <string name="language_name_bengali">বাংলা</string>
+    <string name="language_name_malayalam">মালয়ালম</string>
+    <string name="language_primary_badge">প্রধান</string>
+    <string name="language_default_medium">ডিফল্ট শিক্ষার মাধ্যম</string>
+    <string name="language_note">তাজবীদের উচ্চারণ ও কুরআনের শব্দগঠন স্বয়ংক্রিয়ভাবে আপনার মাতৃভাষার ধ্বনির সাথে মিলিয়ে নেওয়া হয়।</string>
+
+    <!-- Gender -->
+    <string name="gender_title">আপনাকে কীভাবে সম্বোধন করা হবে?</string>
+    <string name="gender_subtitle">আরবিতে পুংলিঙ্গ ও স্ত্রীলিঙ্গ অনুযায়ী শব্দের রূপ বদলায় — তাই আপনাকে সঠিকভাবে পথ দেখানো ও প্রশংসা করা যায়।</string>
+    <string name="gender_female">নারী</string>
+    <string name="gender_male">পুরুষ</string>
+    <string name="gender_example_says">আপনি শুনবেন: %1$s</string>
+    <string name="gender_well_done">“চমৎকার”</string>
+    <string name="gender_note">ক্লাসিক্যাল আরবিতে একবচন ও দ্বিবচনের সম্বোধন হরকতের (%1$s) মাধ্যমে বোঝানো হয়। সেটিংস থেকে যেকোনো সময় এই পছন্দ বদলাতে পারবেন।</string>
+
+    <!-- Age -->
+    <string name="age_title">আপনার বয়স কত?</string>
+    <string name="age_subtitle">শেখানোর গতি ও কণ্ঠ আপনার মতো করে নেওয়া হয় — অ্যাপটি সবার জন্য একই রকম দেখায়।</string>
+    <string name="age_under_13">13-এর কম</string>
+    <string name="age_years">বছর</string>
+
+    <!-- Home -->
+    <string name="home_title">হোম</string>
+    <string name="home_salam">আসসালামু আলাইকুম,</string>
+    <string name="home_greeting_guest">আসসালামু আলাইকুম</string>
+    <string name="home_teacher_name">উস্তাযা নূর</string>
+    <string name="home_teacher_role">আপনার শিক্ষিকা</string>
+    <string name="home_teacher_role_male">আপনার শিক্ষক</string>
+    <string name="home_teacher_specialty">ক্লাসিক্যাল আরবি ও তাজবীদ</string>
+    <string name="home_guide">গাইড</string>
+    <string name="home_teacher_quote">“আমরা একসাথে আরবি শিখব — ধাপে ধাপে, আপনার নিজের গতিতে।”</string>
+    <string name="home_step_listen">শুনুন</string>
+    <string name="home_step_listen_hint">(মনোযোগ দিয়ে)</string>
+    <string name="home_step_say">বলুন</string>
+    <string name="home_step_say_hint">(জোরে)</string>
+    <string name="home_step_write">লিখুন</string>
+    <string name="home_step_write_hint">(হাতে)</string>
+    <string name="home_step_quiz">কুইজ</string>
+    <string name="home_step_quiz_hint">(নিজেকে যাচাই করুন)</string>
+    <string name="home_step_test">পরীক্ষা</string>
+    <string name="home_step_test_hint">(প্রতি অধ্যায়ে)</string>
+    <string name="home_unlock_rule">পরের পাঠ খুলতে %1$d% বা তার বেশি স্কোর করুন।</string>
+    <string name="home_your_path">আপনার পথ</string>
+    <string name="home_chapter_count">2টি অধ্যায়</string>
+    <string name="home_chapter_one_eyebrow">অধ্যায় 1</string>
+    <string name="home_chapter_one_title">বর্ণমালায় দক্ষতা</string>
+    <string name="home_chapter_one_summary">%1$dটি বর্ণ · চিনুন, বলুন ও লিখুন</string>
+    <string name="home_stage">ধাপ %1$d: %2$s</string>
+    <string name="home_completed">%2$dটির মধ্যে %1$dটি সম্পন্ন</string>
+    <string name="home_start_with">%1$s দিয়ে শুরু করুন</string>
+    <string name="home_continue_with">%1$s দিয়ে চালিয়ে যান</string>
+    <string name="home_chapter_two_eyebrow">অধ্যায় 2</string>
+    <string name="home_chapter_two_title">যবর, যের ও পেশ</string>
+    <string name="home_chapter_two_locked">অধ্যায় 1-এর পরে খুলবে</string>
+    <string name="cd_bookmarks">বুকমার্ক</string>
+
+    <!-- Bottom tabs -->
+    <string name="tab_home">হোম</string>
+    <string name="tab_learn">অধ্যায়</string>
+    <string name="tab_progress">অগ্রগতি</string>
+    <string name="tab_profile">প্রোফাইল</string>
+
+    <!-- ===== Chapter detail, lesson, writing, avatars ===== -->
+
+    <!-- Teachers (avatars) -->
+    <string name="teacher_noor">উস্তাযা নূর</string>
+    <string name="teacher_khurram">উস্তাদ খুররম</string>
+    <string name="cd_teacher">%1$s, আপনার শিক্ষক। সালাম দিতে ট্যাপ করুন।</string>
+
+    <!-- Chapter detail + lesson, shared -->
+    <string name="letter_of_total">অক্ষর %1$d / %2$d</string>
+    <string name="percent_value">%1$d%</string>
+    <string name="score_none">—</string>
+
+    <!-- Chapter detail -->
+    <string name="chapter_mastery">দক্ষতা</string>
+    <string name="chapter_unlock_tick">%1$d% দরকার</string>
+    <string name="chapter_action_start">পাঠ শুরু করুন</string>
+    <string name="chapter_action_continue">পাঠ চালিয়ে যান</string>
+    <string name="chapter_action_review">অক্ষরটি আবার দেখুন</string>
+    <string name="chapter_stat_mastered">আয়ত্ত</string>
+    <string name="chapter_stat_mastered_value">%1$d/%2$d</string>
+    <string name="chapter_stat_streak">ধারাবাহিকতা</string>
+    <string name="chapter_stat_attempts">চেষ্টা</string>
+    <string name="chapter_your_alphabet">আপনার বর্ণমালা</string>
+    <string name="chapter_rtl_hint">ডান থেকে বামে পড়ুন, ঠিক যেভাবে লেখা হয়</string>
+    <string name="chapter_progress">অগ্রগতি</string>
+    <string name="chapter_note_title">শিক্ষণীয় নোট</string>
+    <string name="chapter_note_changes_shape">%1$s অক্ষরটি শব্দের শুরুতে, মাঝে না শেষে আছে তার ওপর ভিত্তি করে আকার বদলায়।</string>
+    <string name="chapter_note_joins_right">%1$s অক্ষরটি পরের অক্ষরের সাথে কখনো যুক্ত হয় না, তাই এর মাত্র দুটি রূপ: একা এবং শব্দের শেষে।</string>
+    <string name="cd_alphabet_info">বর্ণমালা সম্পর্কে</string>
+    <string name="cd_letter_mastered">%1$s, আয়ত্ত হয়েছে</string>
+    <string name="cd_letter_review">%1$s, পরে আবার অনুশীলন</string>
+    <string name="cd_letter_current">%1$s, বর্তমান অক্ষর</string>
+    <string name="cd_letter_locked">%1$s, লক করা</string>
+
+    <!-- Lesson -->
+    <string name="cd_close_lesson">পাঠ বন্ধ করুন</string>
+    <string name="cd_captions">ক্যাপশন</string>
+    <string name="cd_lesson_progress">ধাপ %1$d / %2$d</string>
+    <string name="lesson_step_say">বলুন</string>
+    <string name="lesson_step_write">লিখুন</string>
+    <string name="lesson_step_result">ফলাফল</string>
+    <string name="lesson_tries">চেষ্টা</string>
+    <string name="lesson_tries_value">%1$d/%2$d</string>
+    <string name="cd_mic">%1$s বলে নিজের কণ্ঠ রেকর্ড করুন</string>
+    <string name="cd_write">অক্ষরটি লিখুন</string>
+    <string name="hint_say">ট্যাপ করে বলুন ‘%1$s’</string>
+    <string name="hint_preparing">শোনার প্রস্তুতি চলছে… %1$d%</string>
+    <string name="hint_unavailable">প্রস্তুত হওয়া যায়নি। আবার চেষ্টা করতে মাইকে ট্যাপ করুন।</string>
+    <string name="hint_listening">শুনছি…</string>
+    <string name="hint_checking">যাচাই করছি…</string>
+    <string name="hint_attempt">%1$d% · আবার চেষ্টা করতে ট্যাপ করুন</string>
+    <string name="hint_passed">%1$d% · এবার ‘লিখুন’ ট্যাপ করুন</string>
+    <string name="lesson_continue_later">এগিয়ে যান — পরে অনুশীলন</string>
+    <string name="lesson_mastery">দক্ষতা %1$d%</string>
+    <string name="lesson_unlocks_next">%1$d% পেলে %2$s খুলবে</string>
+    <string name="lesson_unlocked_next">%1$s খুলে গেছে</string>
+    <string name="lesson_completes_chapter">%1$d% পেলে অধ্যায় শেষ</string>
+    <string name="lesson_pronunciation">উচ্চারণ</string>
+    <string name="lesson_handwriting">হাতের লেখা</string>
+
+    <!-- Writing sheet -->
+    <string name="write_title">%1$s লিখুন</string>
+    <string name="write_subtitle">ধূসর অক্ষরের ওপর দিয়ে আঁকুন</string>
+    <string name="cd_close_writing">বলায় ফিরে যান</string>
+    <string name="cd_writing_canvas">লেখার জায়গা। আঙুল দিয়ে %1$s অক্ষরটি আঁকুন।</string>
+    <string name="write_undo">পূর্বাবস্থা</string>
+    <string name="write_clear">মুছুন</string>
+    <string name="write_show_me">দেখান</string>
+    <string name="write_check">আমার লেখা যাচাই করুন</string>
+
+    <!-- Lesson result -->
+    <string name="result_mastered">%1$s আয়ত্ত হয়েছে</string>
+    <string name="result_keep_practising">%1$s অনুশীলন চালিয়ে যান</string>
+    <string name="result_next">পরের অক্ষর</string>
+    <string name="result_again">আবার অনুশীলন করুন</string>
+    <string name="result_finish">অধ্যায়ে ফিরে যান</string>
+
+    <!-- Noor's captions in the lesson -->
+    <string name="noor_welcome">এটি %1$s। মাইকে ট্যাপ করে আমার সাথে বলুন।</string>
+    <string name="noor_getting_ready">একটু অপেক্ষা করুন, আমি শোনার জন্য প্রস্তুত হচ্ছি।</string>
+    <string name="noor_cant_listen">আমি শোনার জন্য প্রস্তুত হতে পারিনি। সংযোগ দেখে আবার মাইকে ট্যাপ করুন।</string>
+    <string name="noor_listening">আমি শুনছি…</string>
+    <string name="noor_checking">একটু ভেবে দেখি…</string>
+    <string name="noor_excellent">চমৎকার! একদম ঠিক।</string>
+    <string name="noor_close">ভালো, খুব কাছাকাছি! আরেকটু %1$s-এর মতো করে বলুন।</string>
+    <string name="noor_sounded_like">এটা %1$s (%2$s)-এর মতো শোনাল। আবার চেষ্টা করি।</string>
+    <string name="noor_try_again">প্রায় হয়েছে। আরেকবার চেষ্টা করুন।</string>
+    <string name="noor_nothing_heard">আমি আপনাকে স্পষ্ট শুনতে পাইনি। আরেকবার বলুন।</string>
+    <string name="noor_practise_later">এটা আমরা পরে আবার অনুশীলন করব। এখন চলুন লিখি।</string>
+    <string name="noor_write_intro">এবার চলুন লিখি। ধীরে ধীরে ধূসর অক্ষরের ওপর দিয়ে আঁকুন।</string>
+    <string name="noor_write_demo">আগে আকৃতিটা দেখুন, তারপর আঁকুন।</string>
+    <string name="noor_writing_good">সুন্দর লেখা!</string>
+    <string name="noor_writing_retry">ভালো চেষ্টা। ধূসর অক্ষরের আরেকটু কাছ দিয়ে আঁকুন।</string>
+    <string name="noor_mastered">মাশাআল্লাহ! আপনি %1$s আয়ত্ত করেছেন।</string>
+    <string name="noor_keep_practising">ভালো কাজ। আমরা %1$s-এ ফিরে এসে আরও মজবুত করব।</string>
+    <string name="noor_something_wrong">কিছু একটা ভুল হয়েছে। আবার চেষ্টা করি।</string>
+
+    <string name="mic_eyebrow">বলার আগে</string>
+    <string name="mic_title">নূরকে আপনার উচ্চারণ শুনতে দিন</string>
+    <string name="mic_subtitle">আপনার উচ্চারণ যাচাই করতে ও ঠিকভাবে বলতে সাহায্য করতে নূরের আপনার মাইক্রোফোন দরকার।</string>
+    <string name="mic_private_title">আপনার ফোনেই থাকে</string>
+    <string name="mic_private_body">আপনার কণ্ঠ এখানেই যাচাই হয়, অফলাইনেও। এটি কখনো আপলোড হয় না।</string>
+    <string name="mic_tap_title">শুধু ট্যাপ করলে</string>
+    <string name="mic_tap_body">মাইক বোতাম চালু থাকলেই শুধু নূর শোনেন।</string>
+    <string name="mic_quiet_title">শান্ত জায়গা সাহায্য করে</string>
+    <string name="mic_quiet_body">ফোন থেকে প্রায় এক হাত দূরে থেকে স্পষ্ট করে বলুন।</string>
+    <string name="mic_allow">মাইক্রোফোন চালু করুন</string>
+    <string name="mic_open_settings">সেটিংস খুলুন</string>
+    <string name="mic_skip">আপাতত শুনব আর লিখব</string>
+    <string name="mic_not_now">এখন নয়</string>
+    <string name="mic_change_later">সেটিংসে যেকোনো সময় এটি বদলাতে পারবেন।</string>
+    <string name="mic_denied">নূর এখনো আপনাকে শুনতে পাচ্ছেন না। আবার চেষ্টা করতে “মাইক্রোফোন চালু করুন” ট্যাপ করুন।</string>
+    <string name="mic_blocked">ALIF-এর জন্য মাইক্রোফোন বন্ধ আছে। সেটিংসে চালু করে ফিরে আসুন।</string>
+    <string name="noor_mic_needed">আপনাকে শুনতে আমার মাইক্রোফোন দরকার। মাইক ট্যাপ করে অনুমতি দিন।</string>
+
+    <plurals name="chapter_streak_days">
+        <item quantity="one">%1$d দিন</item>
+        <item quantity="other">%1$d দিন</item>
+    </plurals>
+</resources>

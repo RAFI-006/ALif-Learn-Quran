@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arabic UI text. Keys "same in every language" (see values/strings.xml) fall back to the default file. -->
+<resources>
+    <!-- Brand -->
+    <string name="brand_tagline">تعلّم العربية، حرفًا بعد حرف.</string>
+    <string name="cd_alif_logo">شعار ألف</string>
+
+    <!-- Common -->
+    <string name="common_continue">متابعة</string>
+    <string name="common_next">التالي</string>
+    <string name="common_skip">تخطي</string>
+    <string name="common_prefer_not_to_say">أفضّل عدم الإجابة</string>
+    <string name="common_save_error">تعذّر حفظ اختيارك. يُرجى المحاولة مرة أخرى.</string>
+    <string name="cd_back">رجوع</string>
+    <string name="cd_profile">الملف الشخصي</string>
+    <string name="cd_selected">محدَّد</string>
+    <string name="cd_ustadha_noor">الأستاذة نور، معلّمتك</string>
+
+    <!-- Sign in -->
+    <string name="sign_in_google">المتابعة باستخدام Google</string>
+    <string name="sign_in_error">تعذّر تسجيل الدخول. تحقّق من اتصالك وحاول مرة أخرى.</string>
+    <string name="sign_in_legal">بالمتابعة، فإنك توافق على %1$s و%2$s.</string>
+    <string name="sign_in_terms">الشروط</string>
+    <string name="sign_in_privacy">سياسة الخصوصية</string>
+
+    <!-- Welcome -->
+    <string name="welcome_iqra_caption">أوّل ما نزل</string>
+    <string name="welcome_iqra_eyebrow">الكلمة الأولى</string>
+    <string name="welcome_iqra_title">أول كلمة نزلت كانت «اقرأ»</string>
+    <string name="welcome_iqra_meaning">ابدأ القراءة باسم ربك الذي خلق.</string>
+    <string name="welcome_iqra_reference">سورة العلق، الآية 1</string>
+    <string name="welcome_knowledge_eyebrow">قال النبي ﷺ</string>
+    <string name="welcome_knowledge_title">طلب العلم جزء من إيمانك</string>
+    <string name="welcome_knowledge_meaning">طلب العلم واجب على كل مسلم.</string>
+    <string name="welcome_knowledge_reference">سنن ابن ماجه 224 · صحّحه الألباني</string>
+    <string name="welcome_knowledge_note">ليس هواية — بل فريضة على كل رجل وامرأة. وتعلّم القرآن يبدأ بالحروف.</string>
+    <string name="welcome_alif_eyebrow">تعرّف على ألف</string>
+    <string name="welcome_alif_title">كل ما تحتاجه لتعلّم العربية</string>
+    <string name="welcome_alif_subtitle">من حرفك الأول إلى القراءة بثقة — بالسرعة التي تناسبك، وبلغتك.</string>
+    <string name="welcome_feature_lessons_title">دروس موجَّهة</string>
+    <string name="welcome_feature_lessons_body">دروس واضحة خطوة بخطوة بلغتك.</string>
+    <string name="welcome_feature_practice_title">استمع، انطق، اكتب</string>
+    <string name="welcome_feature_practice_body">استمع، وانطق بصوت عالٍ لتحصل على تقييم فوري، ثم اكتب بيدك.</string>
+    <string name="welcome_feature_quizzes_title">اختبارات وتمارين</string>
+    <string name="welcome_feature_quizzes_body">راجع ما تعلّمته وشاهد تقدّمك ينمو.</string>
+    <string name="welcome_begin">ابدأ رحلتي</string>
+    <string name="cd_page_indicator">الصفحة %1$d من %2$d</string>
+
+    <!-- Onboarding steps -->
+    <string name="onboarding_step">الخطوة %1$d من %2$d</string>
+
+    <!-- Language -->
+    <string name="language_title">بأي لغة تحب أن تتعلّم؟</string>
+    <string name="language_subtitle">يمكنك تغيير ذلك في أي وقت من الملف الشخصي.</string>
+    <string name="language_name_arabic">العربية</string>
+    <string name="language_name_english">الإنجليزية</string>
+    <string name="language_name_hindi">الهندية</string>
+    <string name="language_name_indonesian">الإندونيسية</string>
+    <string name="language_name_bengali">البنغالية</string>
+    <string name="language_name_malayalam">المالايالامية</string>
+    <string name="language_primary_badge">أساسية</string>
+    <string name="language_default_medium">لغة التعليم الافتراضية</string>
+    <string name="language_note">تتوافق أصوات التجويد وبنية الكلمات القرآنية تلقائيًا مع أصوات لغتك الأم.</string>
+
+    <!-- Gender -->
+    <string name="gender_title">كيف نخاطبك؟</string>
+    <string name="gender_subtitle">في العربية تختلف صيغ الكلام بين المذكر والمؤنث — وهذا يساعدنا على توجيهك ومدحك بدقة.</string>
+    <string name="gender_female">أنثى</string>
+    <string name="gender_male">ذكر</string>
+    <string name="gender_example_says">ستسمع: %1$s</string>
+    <string name="gender_well_done">«عملٌ رائع»</string>
+    <string name="gender_note">تميّز العربية الفصحى المخاطَب المفرد والمثنى عبر الحركات (%1$s). يمكنك تغيير هذا الاختيار في أي وقت من الإعدادات.</string>
+
+    <!-- Age -->
+    <string name="age_title">كم عمرك؟</string>
+    <string name="age_subtitle">نضبط وتيرة التعليم والصوت — ويبقى التطبيق كما هو للجميع.</string>
+    <string name="age_under_13">أقل من 13</string>
+    <string name="age_60_plus">60 فأكثر</string>
+    <string name="age_years">سنة</string>
+
+    <!-- Home -->
+    <string name="home_title">الرئيسية</string>
+    <string name="home_salam">السلام عليكم،</string>
+    <string name="home_greeting_guest">السلام عليكم</string>
+    <string name="home_teacher_name">الأستاذة نور</string>
+    <string name="home_teacher_role">معلّمتك</string>
+    <string name="home_teacher_role_male">معلّمك</string>
+    <string name="home_teacher_specialty">العربية الفصحى والتجويد</string>
+    <string name="home_guide">مرشدة</string>
+    <string name="home_teacher_quote">«سنتعلّم العربية معًا — خطوة بخطوة، وبالسرعة التي تناسبك.»</string>
+    <string name="home_step_listen">استمع</string>
+    <string name="home_step_listen_hint">(بانتباه)</string>
+    <string name="home_step_say">انطقه</string>
+    <string name="home_step_say_hint">(بصوت عالٍ)</string>
+    <string name="home_step_write">اكتبه</string>
+    <string name="home_step_write_hint">(بيدك)</string>
+    <string name="home_step_quiz">اختبار قصير</string>
+    <string name="home_step_quiz_hint">(تحقّق من نفسك)</string>
+    <string name="home_step_test">امتحان</string>
+    <string name="home_step_test_hint">(لكل فصل)</string>
+    <string name="home_unlock_rule">احصل على %1$d% أو أكثر لفتح الدرس التالي.</string>
+    <string name="home_your_path">مسارك</string>
+    <string name="home_chapter_count">فصلان</string>
+    <string name="home_chapter_one_eyebrow">الفصل 1</string>
+    <string name="home_chapter_one_title">إتقان الحروف الهجائية</string>
+    <string name="home_chapter_one_summary">%1$d حرفًا · تعرّف وانطق واكتب</string>
+    <string name="home_stage">المرحلة %1$d: %2$s</string>
+    <string name="home_completed">أُنجز %1$d من %2$d</string>
+    <string name="home_start_with">ابدأ بحرف %1$s</string>
+    <string name="home_continue_with">تابع بحرف %1$s</string>
+    <string name="home_chapter_two_eyebrow">الفصل 2</string>
+    <string name="home_chapter_two_title">الفتحة والكسرة والضمة</string>
+    <string name="home_chapter_two_locked">يُفتح بعد الفصل 1</string>
+    <string name="cd_bookmarks">المحفوظات</string>
+
+    <!-- Bottom tabs -->
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_learn">الفصول</string>
+    <string name="tab_progress">التقدّم</string>
+    <string name="tab_profile">الملف</string>
+
+    <!-- ===== Chapter detail, lesson, writing, avatars ===== -->
+
+    <!-- Teachers (avatars) -->
+    <string name="teacher_noor">الأستاذة نور</string>
+    <string name="teacher_khurram">الأستاذ خرّم</string>
+    <string name="cd_teacher">%1$s، معلّمك. اضغط لتلقي التحية.</string>
+
+    <!-- Chapter detail + lesson, shared -->
+    <string name="letter_of_total">الحرف %1$d من %2$d</string>
+    <string name="percent_value">%1$d%</string>
+    <string name="score_none">—</string>
+
+    <!-- Chapter detail -->
+    <string name="chapter_mastery">الإتقان</string>
+    <string name="chapter_unlock_tick">%1$d% مطلوب</string>
+    <string name="chapter_action_start">ابدأ الدرس</string>
+    <string name="chapter_action_continue">تابع الدرس</string>
+    <string name="chapter_action_review">راجع الحرف</string>
+    <string name="chapter_stat_mastered">أُتقن</string>
+    <string name="chapter_stat_mastered_value">%1$d/%2$d</string>
+    <string name="chapter_stat_streak">أيام متتالية</string>
+    <string name="chapter_stat_attempts">المحاولات</string>
+    <string name="chapter_your_alphabet">حروفك</string>
+    <string name="chapter_rtl_hint">اقرأ من اليمين إلى اليسار، كما تُكتب تمامًا</string>
+    <string name="chapter_progress">التقدّم</string>
+    <string name="chapter_note_title">ملاحظة تعليمية</string>
+    <string name="chapter_note_changes_shape">يتغيّر شكل الحرف %1$s بحسب موضعه في أول الكلمة أو وسطها أو آخرها.</string>
+    <string name="chapter_note_joins_right">الحرف %1$s لا يتصل بالحرف الذي بعده، فله شكلان فقط: منفصلًا وفي آخر الكلمة.</string>
+    <string name="cd_alphabet_info">عن الحروف الهجائية</string>
+    <string name="cd_letter_mastered">%1$s، مُتقَن</string>
+    <string name="cd_letter_review">%1$s، للمراجعة لاحقًا</string>
+    <string name="cd_letter_current">%1$s، الحرف الحالي</string>
+    <string name="cd_letter_locked">%1$s، مقفل</string>
+
+    <!-- Lesson -->
+    <string name="cd_close_lesson">إغلاق الدرس</string>
+    <string name="cd_captions">التعليقات النصية</string>
+    <string name="cd_lesson_progress">الخطوة %1$d من %2$d</string>
+    <string name="lesson_step_say">انطق</string>
+    <string name="lesson_step_write">اكتب</string>
+    <string name="lesson_step_result">النتيجة</string>
+    <string name="lesson_tries">المحاولات</string>
+    <string name="lesson_tries_value">%1$d/%2$d</string>
+    <string name="cd_mic">سجّل صوتك وأنت تنطق %1$s</string>
+    <string name="cd_write">اكتب الحرف</string>
+    <string name="hint_say">اضغط وقل ‘%1$s’</string>
+    <string name="hint_preparing">نستعد للاستماع… %1$d%</string>
+    <string name="hint_unavailable">تعذّر الاستعداد. اضغط الميكروفون للمحاولة مجددًا.</string>
+    <string name="hint_listening">أستمع…</string>
+    <string name="hint_checking">أتحقق…</string>
+    <string name="hint_attempt">%1$d% · اضغط لتحاول مجددًا</string>
+    <string name="hint_passed">%1$d% · الآن اضغط «اكتب»</string>
+    <string name="lesson_continue_later">تابع — وسنتدرّب لاحقًا</string>
+    <string name="lesson_mastery">الإتقان %1$d%</string>
+    <string name="lesson_unlocks_next">%1$d% يفتح %2$s</string>
+    <string name="lesson_unlocked_next">فُتح %1$s</string>
+    <string name="lesson_completes_chapter">%1$d% يُكمل الفصل</string>
+    <string name="lesson_pronunciation">النطق</string>
+    <string name="lesson_handwriting">الكتابة</string>
+
+    <!-- Writing sheet -->
+    <string name="write_title">اكتب %1$s</string>
+    <string name="write_subtitle">تتبّع الحرف الرمادي</string>
+    <string name="cd_close_writing">العودة إلى النطق</string>
+    <string name="cd_writing_canvas">مساحة الكتابة. تتبّع الحرف %1$s بإصبعك.</string>
+    <string name="write_undo">تراجع</string>
+    <string name="write_clear">مسح</string>
+    <string name="write_show_me">أرِني</string>
+    <string name="write_check">تحقّق من كتابتي</string>
+
+    <!-- Lesson result -->
+    <string name="result_mastered">أتقنت %1$s</string>
+    <string name="result_keep_practising">واصل التدرّب على %1$s</string>
+    <string name="result_next">الحرف التالي</string>
+    <string name="result_again">تدرّب مرة أخرى</string>
+    <string name="result_finish">العودة إلى الفصل</string>
+
+    <!-- Noor's captions in the lesson -->
+    <string name="noor_welcome">هذا حرف %1$s. اضغط الميكروفون وانطقه معي.</string>
+    <string name="noor_getting_ready">لحظة، أستعد للاستماع إليك.</string>
+    <string name="noor_cant_listen">لم أتمكن من الاستعداد للاستماع. تحقّق من اتصالك واضغط الميكروفون مجددًا.</string>
+    <string name="noor_listening">أنا أستمع…</string>
+    <string name="noor_checking">دعني أفكّر في ذلك…</string>
+    <string name="noor_excellent">ممتاز! هذا صحيح تمامًا.</string>
+    <string name="noor_close">جيد، قريب جدًا! حاول أن تجعله أقرب قليلًا إلى %1$s.</string>
+    <string name="noor_sounded_like">بدا ذلك مثل %1$s (%2$s). لنحاول مجددًا.</string>
+    <string name="noor_try_again">اقتربت. حاول مرة أخرى.</string>
+    <string name="noor_nothing_heard">لم أسمعك بوضوح. قلها مرة أخرى.</string>
+    <string name="noor_practise_later">سنتدرّب على هذا الحرف لاحقًا. والآن لنكتبه.</string>
+    <string name="noor_write_intro">والآن لنكتبه. تتبّع الحرف الرمادي على مهل.</string>
+    <string name="noor_write_demo">انظر إلى الشكل أولًا، ثم تتبّعه.</string>
+    <string name="noor_writing_good">كتابة جميلة!</string>
+    <string name="noor_writing_retry">محاولة جيدة. اقترب أكثر من الحرف الرمادي.</string>
+    <string name="noor_mastered">ما شاء الله! لقد أتقنت %1$s.</string>
+    <string name="noor_keep_practising">عمل جيد. سنعود إلى %1$s لنقوّيه.</string>
+    <string name="noor_something_wrong">حدث خطأ ما. لنحاول مجددًا.</string>
+
+    <string name="mic_eyebrow">قبل أن تتكلم</string>
+    <string name="mic_title">دع نور تسمعك وأنت تنطقه</string>
+    <string name="mic_subtitle">تحتاج نور إلى الميكروفون لتتحقق من نطقك وتساعدك على النطق الصحيح.</string>
+    <string name="mic_private_title">يبقى على هاتفك</string>
+    <string name="mic_private_body">يُفحص صوتك هنا على الهاتف، حتى دون إنترنت. ولا يُرفع أبدًا.</string>
+    <string name="mic_tap_title">فقط عندما تضغط</string>
+    <string name="mic_tap_body">تستمع نور فقط أثناء تشغيل زر الميكروفون.</string>
+    <string name="mic_quiet_title">المكان الهادئ يساعد</string>
+    <string name="mic_quiet_body">تكلّم بوضوح، على بُعد كفّ تقريبًا من الهاتف.</string>
+    <string name="mic_allow">السماح بالميكروفون</string>
+    <string name="mic_open_settings">فتح الإعدادات</string>
+    <string name="mic_skip">سأستمع وأكتب الآن</string>
+    <string name="mic_not_now">ليس الآن</string>
+    <string name="mic_change_later">يمكنك تغيير ذلك في أي وقت من الإعدادات.</string>
+    <string name="mic_denied">لا تستطيع نور سماعك بعد. اضغط «السماح بالميكروفون» للمحاولة مجددًا.</string>
+    <string name="mic_blocked">الميكروفون متوقف لتطبيق ALIF. فعّله من الإعدادات ثم عُد.</string>
+    <string name="noor_mic_needed">أحتاج إلى الميكروفون لأسمعك. اضغط على الميكروفون واختر السماح.</string>
+
+    <plurals name="chapter_streak_days">
+        <item quantity="zero">%1$d يوم</item>
+        <item quantity="one">يوم واحد</item>
+        <item quantity="two">يومان</item>
+        <item quantity="few">%1$d أيام</item>
+        <item quantity="many">%1$d يومًا</item>
+        <item quantity="other">%1$d يوم</item>
+    </plurals>
+</resources>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALIF avatars — live preview</title>
+<style>
+  :root{--midnight:#1E2A4A;--lapis:#3B4F82;--mist:#A9B6D3;--pale:#E6EAF3;--ivory:#F5F3EE;--ink:#252A36;--muted:#767B86;--gold:#D9B875;--line:#E4E0D6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 48px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lapis);font-weight:600}
+  h1{font:400 32px/1.15 Georgia,"Newsreader",serif;margin:6px 0 4px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:24px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .stage{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(170deg,#121A30,#24345C);aspect-ratio:393/430}
+  .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 46%,rgba(217,184,117,.22),transparent 70%)}
+  .arch{position:absolute;left:12%;right:12%;top:9%;bottom:0;border:1.5px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;opacity:.75}
+  .stage canvas{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:94%;height:auto;cursor:pointer}
+  .caption{position:absolute;left:8%;right:8%;bottom:14px;background:rgba(18,26,48,.78);border-radius:16px;padding:10px 14px;color:var(--ivory);font-size:14px;backdrop-filter:blur(4px)}
+  .caption b{display:block;font-size:11px;letter-spacing:.14em;color:var(--mist);font-weight:600;margin-bottom:2px}
+  .panel{background:#fff;border-radius:22px;padding:18px 18px 8px;box-shadow:0 1px 0 var(--line)}
+  .panel h3{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  button{border:1px solid var(--line);background:#fff;color:var(--midnight);border-radius:999px;padding:8px 14px;font:600 13px inherit;cursor:pointer}
+  button:hover{border-color:var(--mist)}
+  button.on{background:linear-gradient(160deg,var(--midnight),var(--lapis));color:var(--ivory);border-color:transparent}
+  .who button{padding:8px 16px}
+  label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+  input[type=range]{flex:1;accent-color:var(--midnight)}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+  .mini{border-radius:20px;background:linear-gradient(170deg,#121A30,#24345C);aspect-ratio:1/1.1;position:relative;overflow:hidden;cursor:pointer}
+  .mini canvas{position:absolute;inset:0;width:100%;height:100%}
+  .mini span{position:absolute;left:12px;top:10px;color:var(--mist);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .note{color:var(--muted);font-size:13px;margin-top:4px}
+  code{background:var(--pale);padding:1px 6px;border-radius:6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">ALIF · Avatar rig v1</div>
+  <h1>Live avatar preview</h1>
+  <p class="sub">The app draws the avatars from these same JSON files. Tap the avatar, or use the buttons to fire the Chapter 1 lesson events.</p>
+
+  <div class="grid">
+    <div class="stage" id="stage">
+      <div class="arch"></div>
+      <canvas id="main" width="800" height="960"></canvas>
+      <div class="caption"><b id="capName">USTADHA NOOR</b><span id="capText">Tap me, or try the lesson events →</span></div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h3>Teacher</h3>
+        <div class="row who" id="who"></div>
+        <h3>Lesson events (behaviors/chapter1.json)</h3>
+        <div class="row" id="events"></div>
+        <h3>Moods</h3>
+        <div class="row" id="moods"></div>
+        <h3>Talking</h3>
+        <div class="row">
+          <button id="talk">Talk (fake syllables)</button>
+          <button id="env">Talk from envelope</button>
+        </div>
+        <label>Mouth level <input type="range" id="level" min="0" max="100" value="0"></label>
+        <h3>Learner voice (attention)</h3>
+        <label>Mic level <input type="range" id="attention" min="0" max="100" value="0"></label>
+        <p class="note">While the learner records, the app feeds the mic level here: the teacher leans in and lifts her brows.</p>
+        <p class="note">The envelope button plays a sample loudness curve, which is how the app syncs the mouth to the real teacher audio (<code>tools/make_envelope.py</code>).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="trio" id="trio"></div>
+</div>
+
+<script>
+// ALIF avatar — reference renderer + controller (JS).
+// The Kotlin version (AlifAvatar.kt) follows the same maths 1:1.
+// If you change a number here, change it there too.
+
+const MOOD_KEYS = ["smile","browRaise","browWorry","squint","blush","tilt","lean","lookX","lookY"];
+const TRIGGER_SECONDS = { celebrate: 1.2, nod: 0.9, greet: 1.4, giggle: 0.8, tilt: 1.0, shake: 1.0 };
+
+function approach(cur, target, k, dt) { return cur + (target - cur) * (1 - Math.exp(-k * dt)); }
+function rand(a, b) { return a + Math.random() * (b - a); }
+
+class AvatarController {
+  constructor(rig, behaviors) {
+    this.rig = rig;
+    this.behaviors = behaviors;
+    this.t = 0;
+    this.baseMood = behaviors.baseMood || "neutral";
+    this.mood = this.baseMood;
+    this.moodUntil = -1;
+    this.v = Object.assign({}, this.moodTarget(this.mood));   // smoothed mood values
+    this.mouthOpen = 0;
+    this.talking = false;
+    this.externalLevel = null;      // 0..1 from audio envelope, or null
+    this.attention = 0; this.attentionTarget = 0;   // 0..1 learner's voice level while listening
+    this.blink = 0; this.nextBlink = rand(1.5, 4); this.blinkStart = -1; this.doubleBlink = false;
+    this.wander = { x: 0, y: 0 }; this.wanderTarget = { x: 0, y: 0 }; this.nextWander = rand(2, 4);
+    this.tapLook = null; this.tapLookUntil = -1;
+    this.active = [];               // [{name, start}]
+    this.sparkles = [];
+  }
+
+  moodTarget(name) {
+    const m = (this.behaviors.moods || {})[name] || (this.behaviors.moods || {})[this.baseMood] || {};
+    const out = {}; MOOD_KEYS.forEach(k => out[k] = m[k] || 0); return out;
+  }
+
+  // ---- public API (same names in Kotlin) ----
+  setMood(name, holdMs) { this.mood = name; this.moodUntil = holdMs ? this.t + holdMs / 1000 : -1; }
+  setTalking(on) { this.talking = on; if (!on) this.externalLevel = null; }
+  setMouthLevel(level) { this.externalLevel = level == null ? null : Math.max(0, Math.min(1, level)); }
+  setAttention(level) { this.attentionTarget = Math.max(0, Math.min(1, level || 0)); }
+  trigger(name) {
+    if (!(name in TRIGGER_SECONDS)) return;
+    this.active = this.active.filter(a => a.name !== name);
+    this.active.push({ name, start: this.t });
+    if (name === "celebrate") this.spawnSparkles(7);
+  }
+  onEvent(eventName) {
+    const e = (this.behaviors.events || {})[eventName]; if (!e) return;
+    if (e.talking !== undefined) this.setTalking(e.talking);
+    if (e.mood) this.setMood(e.mood, e.holdMs);
+    if (e.trigger) this.trigger(e.trigger);
+  }
+  onTap(x, y) {   // x, y in rig viewBox units
+    const [hx, hy] = this.rig.face.mouth.center;
+    this.tapLook = { x: Math.max(-1, Math.min(1, (x - hx) / 120)), y: Math.max(-1, Math.min(1, (y - hy + 60) / 120)) };
+    this.tapLookUntil = this.t + 1.2;
+    this.onEvent("avatarTapped");
+  }
+
+  spawnSparkles(n) {
+    const vb = this.rig.viewBox;
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI * (0.1 + 0.8 * (i / (n - 1)));       // arc above the head
+      const r = rand(130, 175);
+      this.sparkles.push({ x: vb[0] / 2 + Math.cos(a) * r, y: 215 + Math.sin(a) * r * 0.9,
+        start: this.t + i * 0.06, life: rand(0.9, 1.3), size: rand(7, 12) });
+    }
+  }
+
+  update(dt) {
+    dt = Math.min(dt, 0.05);
+    this.t += dt; const t = this.t;
+
+    if (this.moodUntil > 0 && t >= this.moodUntil) { this.mood = this.baseMood; this.moodUntil = -1; }
+
+    // mood smoothing
+    const target = this.moodTarget(this.mood);
+    MOOD_KEYS.forEach(k => this.v[k] = approach(this.v[k], target[k], 6, dt));
+
+    // blink
+    if (this.blinkStart < 0 && t >= this.nextBlink) { this.blinkStart = t; this.doubleBlink = Math.random() < 0.2; }
+    if (this.blinkStart >= 0) {
+      const d = this.doubleBlink ? 0.36 : 0.16, p = (t - this.blinkStart) / 0.16;
+      const local = p % 1; this.blink = local < 0.5 ? local * 2 : (1 - local) * 2;
+      if (t - this.blinkStart >= d) { this.blinkStart = -1; this.blink = 0; this.nextBlink = t + rand(2.2, 5.0); }
+    }
+
+    // eye wander
+    if (t >= this.nextWander) { this.wanderTarget = { x: rand(-0.3, 0.3), y: rand(-0.2, 0.2) }; this.nextWander = t + rand(2.5, 4.5); }
+    this.wander.x = approach(this.wander.x, this.wanderTarget.x, 8, dt);
+    this.wander.y = approach(this.wander.y, this.wanderTarget.y, 8, dt);
+
+    // mouth
+    let openTarget = 0;
+    if (this.externalLevel != null) openTarget = this.externalLevel;
+    else if (this.talking) openTarget = Math.max(0, Math.sin(t * 11) * 0.6 + Math.sin(t * 17.3) * 0.4) * 0.85;
+    this.mouthOpen = approach(this.mouthOpen, openTarget, 18, dt);
+
+    // attention: lean in and lift the brows while the learner speaks
+    this.attention = approach(this.attention, this.attentionTarget, 10, dt);
+
+    // pose
+    const breath = Math.sin(2 * Math.PI * t / 4.2);
+    const pose = {
+      bodyY: 0, bodyScaleY: 1 + 0.012 * breath,
+      headX: 0, headY: -1.2 * breath + this.v.lean * 4 + this.attention * 3,
+      headRot: this.v.tilt + 1.2 * Math.sin(2 * Math.PI * t / 7.3) + 0.6 * Math.sin(2 * Math.PI * t / 3.1),
+      headScale: 1 + this.v.lean * 0.03 + this.attention * 0.02,
+      smile: this.v.smile, open: this.mouthOpen,
+      browRaise: this.v.browRaise + this.attention * 0.3, browWorry: this.v.browWorry,
+      squint: this.v.squint, blush: Math.max(this.v.blush, this.rig.baseBlush || 0),
+      blink: this.blink,
+      lookX: this.v.lookX + this.wander.x, lookY: this.v.lookY + this.wander.y,
+    };
+    if (this.tapLook && t < this.tapLookUntil) { pose.lookX = this.tapLook.x; pose.lookY = this.tapLook.y; }
+
+    // triggers
+    this.active = this.active.filter(a => t - a.start < TRIGGER_SECONDS[a.name]);
+    for (const a of this.active) {
+      const p = (t - a.start) / TRIGGER_SECONDS[a.name], s = Math.sin(Math.PI * p);
+      switch (a.name) {
+        case "celebrate": pose.bodyY -= 16 * Math.abs(Math.sin(2 * Math.PI * p)) * (1 - p); pose.smile += 0.2 * s; pose.browRaise += 0.4 * s; break;
+        case "nod":       pose.headY += 5 * Math.sin(4 * Math.PI * p) * (1 - p); break;
+        case "greet":     pose.headRot += 6 * s; pose.browRaise += 0.6 * s; pose.smile += 0.3 * s; break;
+        case "giggle":    pose.bodyY -= 5 * Math.abs(Math.sin(4 * Math.PI * p)) * (1 - p); pose.squint += 0.6 * s; pose.smile += 0.4 * s; break;
+        case "tilt":      pose.headRot -= 8 * s; pose.browRaise += 0.5 * s; break;
+        case "shake":     pose.headRot += 5 * Math.sin(5 * Math.PI * p) * (1 - p); break;
+      }
+    }
+    pose.smile = Math.max(-1, Math.min(1, pose.smile));
+    pose.squint = Math.min(1, pose.squint);
+    pose.browRaise = Math.max(-1, Math.min(1, pose.browRaise));
+    pose.lookX = Math.max(-1, Math.min(1, pose.lookX)); pose.lookY = Math.max(-1, Math.min(1, pose.lookY));
+
+    // sparkles
+    this.sparkles = this.sparkles.filter(s => t - s.start < s.life);
+    pose.sparkles = this.sparkles.filter(s => t >= s.start).map(s => {
+      const p = (t - s.start) / s.life;
+      return { x: s.x, y: s.y - 10 * p, size: s.size * Math.sin(Math.PI * p), alpha: Math.sin(Math.PI * p) };
+    });
+    return pose;
+  }
+}
+
+// ---------------- renderer (Canvas 2D) ----------------
+function color(rig, key) { if (!key) return null; return key.startsWith("#") ? key : (rig.palette[key] || "#FF00FF"); }
+
+function drawFace(ctx, rig, p) {
+  const f = rig.face;
+  const fx = p.lookX * 3, fy = p.lookY * 2;           // whole-face parallax
+  // blush
+  if (f.blush && p.blush > 0.01) {
+    ctx.save(); ctx.globalAlpha = 0.5 * p.blush; ctx.fillStyle = color(rig, f.blush.color);
+    for (const c of [f.blush.left, f.blush.right]) { ctx.beginPath(); ctx.ellipse(c[0] + fx, c[1] + fy, f.blush.rx, f.blush.ry, 0, 0, Math.PI * 2); ctx.fill(); }
+    ctx.restore();
+  }
+  // eyes
+  const e = f.eyes, open = (1 - p.blink) * (1 - 0.45 * p.squint);
+  for (const c of [e.left, e.right]) {
+    const cx = c[0] + fx + p.lookX * 2.5, cy = c[1] + fy + p.lookY * 2;
+    const ry = e.ry * Math.max(open, 0.08);
+    ctx.fillStyle = color(rig, e.color);
+    ctx.beginPath(); ctx.ellipse(cx, cy, e.rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    if (open > 0.35) { ctx.fillStyle = "rgba(255,255,255,0.9)"; ctx.beginPath(); ctx.arc(cx + e.rx * 0.3, cy - ry * 0.35, e.rx * 0.28, 0, Math.PI * 2); ctx.fill(); }
+    if (e.lid) {
+      ctx.strokeStyle = color(rig, e.color); ctx.lineWidth = 2.5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(cx - e.rx * 1.15, cy - ry * 0.2);
+      ctx.quadraticCurveTo(cx, cy - ry * 1.25 - 2, cx + e.rx * 1.15, cy - ry * 0.2); ctx.stroke();
+      if (e.lash) {
+        const side = c === e.left ? -1 : 1;
+        ctx.beginPath(); ctx.moveTo(cx + side * e.rx * 1.1, cy - ry * 0.35);
+        ctx.lineTo(cx + side * e.rx * 1.4, cy - ry * 0.6); ctx.stroke();
+      }
+    }
+  }
+  // brows
+  const b = f.brows;
+  ctx.strokeStyle = color(rig, b.color); ctx.lineWidth = b.thickness; ctx.lineCap = "round";
+  [[b.left, -1], [b.right, 1]].forEach(([c, s]) => {
+    const base = c[1] + fy - p.browRaise * 6;
+    const innerX = c[0] + fx - s * b.width / 2, outerX = c[0] + fx + s * b.width / 2;
+    const innerY = base - p.browWorry * 7, outerY = base + p.browWorry * 3;
+    ctx.beginPath(); ctx.moveTo(outerX, outerY);
+    ctx.quadraticCurveTo(c[0] + fx, Math.min(innerY, outerY) - 4, innerX, innerY); ctx.stroke();
+  });
+  // mouth
+  const m = f.mouth, cx = m.center[0] + fx, cy = m.center[1] + fy;
+  const ww = m.width * (1 - 0.25 * p.open), cornerY = cy - p.smile * 6;
+  const topY = cy + p.smile * 2 - p.open * 6, botY = cy + p.smile * 9 + p.open * 20;
+  ctx.beginPath(); ctx.moveTo(cx - ww / 2, cornerY);
+  ctx.quadraticCurveTo(cx, topY, cx + ww / 2, cornerY);
+  ctx.quadraticCurveTo(cx, botY, cx - ww / 2, cornerY); ctx.closePath();
+  ctx.fillStyle = color(rig, p.open > 0.05 ? m.inner : m.color); ctx.fill();
+  ctx.strokeStyle = color(rig, m.color); ctx.lineWidth = m.strokeWidth || 3; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+}
+
+function drawStar(ctx, x, y, r) {
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4 - Math.PI / 2, rr = i % 2 === 0 ? r : r * 0.32;
+    const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr;
+    i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+  }
+  ctx.closePath(); ctx.fill();
+}
+
+const pathCache = new WeakMap();
+function pathOf(layer) { let p = pathCache.get(layer); if (!p) { p = new Path2D(layer.d); pathCache.set(layer, p); } return p; }
+
+function drawAvatar(ctx, rig, pose, w, h) {
+  const [vw, vh] = rig.viewBox, scale = Math.min(w / vw, h / vh);
+  ctx.save();
+  ctx.translate((w - vw * scale) / 2, (h - vh * scale) / 2); ctx.scale(scale, scale);
+  const [bx, by] = rig.pivots.body, [hx, hy] = rig.pivots.head;
+  const bodyT = () => { ctx.translate(0, pose.bodyY); ctx.translate(bx, by); ctx.scale(1, pose.bodyScaleY); ctx.translate(-bx, -by); };
+  const headT = () => { bodyT(); ctx.translate(pose.headX, pose.headY); ctx.translate(hx, hy); ctx.rotate(pose.headRot * Math.PI / 180); ctx.scale(pose.headScale, pose.headScale); ctx.translate(-hx, -hy); };
+  for (const L of rig.layers) {
+    ctx.save();
+    if (L.type === "face") { headT(); drawFace(ctx, rig, pose); ctx.restore(); continue; }
+    L.group === "head" ? headT() : bodyT();
+    ctx.globalAlpha = L.opacity == null ? 1 : L.opacity;
+    const path = pathOf(L);
+    if (L.fill) { ctx.fillStyle = color(rig, L.fill); ctx.fill(path); }
+    if (L.stroke) { ctx.strokeStyle = color(rig, L.stroke); ctx.lineWidth = L.strokeWidth || 2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.stroke(path); }
+    ctx.restore();
+  }
+  ctx.fillStyle = color(rig, rig.sparkleColor || "#D9B875");
+  for (const s of pose.sparkles || []) { ctx.save(); ctx.globalAlpha = s.alpha; drawStar(ctx, s.x, s.y, s.size); ctx.restore(); }
+  ctx.restore();
+}
+
+// Mouth envelope: same format produced by tools/make_envelope.py
+function envelopeLevel(env, positionMs) {
+  if (!env) return 0;
+  const i = Math.floor(positionMs / env.frameMs);
+  return i < 0 || i >= env.levels.length ? 0 : env.levels[i];
+}
+
+const RIGS = {"girl": {"format": "alif-avatar", "version": 1, "id": "girl", "name": "Ustadha Noor", "viewBox": [400, 480], "pivots": {"body": [200, 480], "head": [200, 300]}, "palette": {"skin": "#E7B792", "skinShade": "#C98C69", "ink": "#252A36", "lip": "#B0605A", "mouthInner": "#6B2C2C", "blush": "#E58C7E", "scarf": "#8FA3C4", "scarfShade": "#7489AE", "scarfLight": "#A9B9D5", "blouse": "#F5F3EE", "blouseShade": "#E4E0D6", "white": "#FFFFFF"}, "layers": [{"id": "blouse", "group": "body", "d": "M34 480 C40 404 96 366 158 352 L242 352 C304 366 360 404 366 480 Z", "fill": "blouse"}, {"id": "blouseFold", "group": "body", "d": "M92 480 C98 440 110 410 128 392", "stroke": "blouseShade", "strokeWidth": 3}, {"id": "blouseFold2", "group": "body", "d": "M308 480 C302 440 290 410 272 392", "stroke": "blouseShade", "strokeWidth": 3}, {"id": "drape", "group": "body", "d": "M118 296 C92 330 64 360 50 410 L44 456 C110 442 160 452 200 478 C240 452 290 442 356 456 L350 410 C336 360 308 330 282 296 Z", "fill": "scarf"}, {"id": "drapeFold", "group": "body", "d": "M146 360 C140 392 144 424 156 452", "stroke": "scarfShade", "strokeWidth": 3}, {"id": "drapeFold2", "group": "body", "d": "M254 360 C260 392 256 424 244 452", "stroke": "scarfShade", "strokeWidth": 3}, {"id": "hood", "group": "head", "d": "M200 90 C284 90 320 150 318 222 C316 280 300 318 280 342 L120 342 C100 318 84 280 82 222 C80 150 116 90 200 90 Z", "fill": "scarf"}, {"id": "hoodShine", "group": "head", "d": "M108 196 C104 244 112 290 132 324", "stroke": "scarfLight", "strokeWidth": 4, "opacity": 0.8}, {"id": "chinShadow", "group": "head", "d": "M156 306 a44 14 0 1 0 88 0 a44 14 0 1 0 -88 0", "fill": "scarfShade", "opacity": 0.9}, {"id": "face", "group": "head", "d": "M200 126 C250 126 272 168 272 212 C272 262 244 304 200 304 C156 304 128 262 128 212 C128 168 150 126 200 126 Z", "fill": "skin"}, {"id": "faceShade", "group": "head", "d": "M236 136 C262 154 274 186 272 222 C270 262 248 296 214 303 C244 286 260 256 262 222 C264 188 254 158 236 136 Z", "fill": "skinShade", "opacity": 0.3}, {"id": "underscarf", "group": "head", "d": "M126 206 C128 152 160 120 200 120 C240 120 272 152 274 206 C262 170 236 150 200 150 C164 150 138 170 126 206 Z", "fill": "scarfShade"}, {"id": "scarfEdge", "group": "head", "d": "M120 214 C120 150 156 112 200 112 C244 112 280 150 280 214 C272 160 240 128 200 128 C160 128 128 160 120 214 Z", "fill": "scarfLight", "opacity": 0.55}, {"id": "nose", "group": "head", "d": "M201 232 C198 244 196 250 201 253", "stroke": "skinShade", "strokeWidth": 3}, {"type": "face"}, {"id": "pin", "group": "head", "d": "M268 300 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0", "fill": "#D9B875"}], "face": {"eyes": {"left": [172, 222], "right": [228, 222], "rx": 8, "ry": 10, "color": "ink", "lid": true, "lash": true}, "brows": {"left": [172, 199], "right": [228, 199], "width": 28, "thickness": 4.5, "color": "#4A3A33"}, "mouth": {"center": [200, 276], "width": 34, "color": "lip", "inner": "mouthInner", "strokeWidth": 3}, "blush": {"left": [158, 256], "right": [242, 256], "rx": 14, "ry": 8, "color": "blush"}}, "sparkleColor": "#D9B875"}, "boy": {"format": "alif-avatar", "version": 1, "id": "boy", "name": "Ustadh Yusuf", "viewBox": [400, 480], "pivots": {"body": [200, 480], "head": [200, 300]}, "palette": {"skin": "#D6A07A", "skinShade": "#B47E5B", "ink": "#252A36", "lip": "#9E5A4E", "mouthInner": "#5E2828", "blush": "#D98070", "hair": "#2B2321", "hairLight": "#3D3330", "shirt": "#3B4F82", "shirtShade": "#2F4070", "collar": "#F5F3EE", "white": "#FFFFFF", "shirtLight": "#4B5F94"}, "layers": [{"id": "shirt", "group": "body", "d": "M30 480 C36 402 94 362 156 348 L244 348 C306 362 364 402 370 480 Z", "fill": "shirt"}, {"id": "shirtShine", "group": "body", "d": "M70 440 C86 404 116 382 150 370", "stroke": "shirtLight", "strokeWidth": 4, "opacity": 0.9}, {"id": "shirtFold", "group": "body", "d": "M96 480 C100 444 112 414 130 394", "stroke": "shirtShade", "strokeWidth": 3}, {"id": "shirtFold2", "group": "body", "d": "M304 480 C300 444 288 414 270 394", "stroke": "shirtShade", "strokeWidth": 3}, {"id": "neck", "group": "body", "d": "M170 270 L230 270 L236 352 C222 366 178 366 164 352 Z", "fill": "skinShade"}, {"id": "neckShadow", "group": "body", "d": "M166 312 a34 14 0 1 0 68 0 a34 14 0 1 0 -68 0", "fill": "ink", "opacity": 0.18}, {"id": "collar", "group": "body", "d": "M160 344 C176 364 224 364 240 344 L252 352 C232 378 168 378 148 352 Z", "fill": "collar"}, {"id": "placket", "group": "body", "d": "M200 366 L200 480", "stroke": "shirtShade", "strokeWidth": 3}, {"id": "earL", "group": "head", "d": "M114 224 a13 19 0 1 0 26 0 a13 19 0 1 0 -26 0", "fill": "skinShade"}, {"id": "earR", "group": "head", "d": "M260 224 a13 19 0 1 0 26 0 a13 19 0 1 0 -26 0", "fill": "skinShade"}, {"id": "face", "group": "head", "d": "M200 124 C252 124 274 166 274 212 C274 262 248 302 200 304 C152 302 126 262 126 212 C126 166 148 124 200 124 Z", "fill": "skin"}, {"id": "faceShade", "group": "head", "d": "M238 134 C264 152 276 186 274 222 C272 262 250 296 216 303 C246 286 262 256 264 222 C266 188 256 158 238 134 Z", "fill": "skinShade", "opacity": 0.3}, {"id": "beard", "group": "head", "d": "M130 236 C132 282 160 314 200 314 C240 314 268 282 270 236 C264 262 248 284 226 290 C216 282 184 282 174 290 C152 284 136 262 130 236 Z", "fill": "hair", "opacity": 0.92}, {"id": "moustache", "group": "head", "d": "M178 266 C186 258 196 260 200 263 C204 260 214 258 222 266 C212 264 206 266 200 268 C194 266 188 264 178 266 Z", "fill": "hair"}, {"id": "hair", "group": "head", "d": "M122 206 C112 138 150 100 200 100 C254 100 290 138 278 206 C274 178 266 162 252 154 C232 146 200 158 172 148 C150 144 130 166 122 206 Z", "fill": "hair"}, {"id": "hairShine", "group": "head", "d": "M168 118 C184 110 214 108 236 116", "stroke": "hairLight", "strokeWidth": 4}, {"id": "nose", "group": "head", "d": "M202 226 C197 244 195 252 202 256", "stroke": "skinShade", "strokeWidth": 3}, {"type": "face"}], "face": {"eyes": {"left": [172, 222], "right": [228, 222], "rx": 7.5, "ry": 9, "color": "ink", "lid": true, "lash": false}, "brows": {"left": [172, 198], "right": [228, 198], "width": 30, "thickness": 6, "color": "hair"}, "mouth": {"center": [200, 278], "width": 32, "color": "lip", "inner": "mouthInner", "strokeWidth": 3}, "blush": {"left": [156, 254], "right": [244, 254], "rx": 13, "ry": 7, "color": "blush"}}, "sparkleColor": "#D9B875"}, "child": {"format": "alif-avatar", "version": 1, "id": "child", "name": "Amal", "viewBox": [400, 480], "pivots": {"body": [200, 480], "head": [200, 310]}, "palette": {"skin": "#EFC29E", "skinShade": "#D29F7A", "ink": "#252A36", "lip": "#B8645C", "mouthInner": "#6B2C2C", "blush": "#EE8F80", "hair": "#4A3226", "hairLight": "#6A4A38", "hoodie": "#3B4F82", "hoodieShade": "#2F4070", "string": "#F5F3EE", "white": "#FFFFFF", "hoodieLight": "#4B5F94"}, "layers": [{"id": "hoodie", "group": "body", "d": "M62 480 C68 410 114 372 162 360 L238 360 C286 372 332 410 338 480 Z", "fill": "hoodie"}, {"id": "hoodieShine", "group": "body", "d": "M98 446 C112 414 136 392 164 380", "stroke": "hoodieLight", "strokeWidth": 4, "opacity": 0.9}, {"id": "hood", "group": "body", "d": "M136 356 C150 340 250 340 264 356 C262 378 236 392 200 392 C164 392 138 378 136 356 Z", "fill": "hoodieShade"}, {"id": "neck", "group": "body", "d": "M176 290 L224 290 L228 362 C216 374 184 374 172 362 Z", "fill": "skinShade"}, {"id": "neckShadow", "group": "body", "d": "M172 312 a28 12 0 1 0 56 0 a28 12 0 1 0 -56 0", "fill": "ink", "opacity": 0.16}, {"id": "stringL", "group": "body", "d": "M184 384 L180 430", "stroke": "string", "strokeWidth": 4}, {"id": "stringR", "group": "body", "d": "M216 384 L220 430", "stroke": "string", "strokeWidth": 4}, {"id": "pocket", "group": "body", "d": "M150 452 C170 444 230 444 250 452", "stroke": "hoodieShade", "strokeWidth": 3}, {"id": "earL", "group": "head", "d": "M104 232 a14 18 0 1 0 28 0 a14 18 0 1 0 -28 0", "fill": "skinShade"}, {"id": "earR", "group": "head", "d": "M268 232 a14 18 0 1 0 28 0 a14 18 0 1 0 -28 0", "fill": "skinShade"}, {"id": "face", "group": "head", "d": "M200 130 C258 130 286 172 286 224 C286 276 250 312 200 312 C150 312 114 276 114 224 C114 172 142 130 200 130 Z", "fill": "skin"}, {"id": "faceShade", "group": "head", "d": "M240 142 C272 160 288 192 286 228 C284 270 256 304 216 311 C252 292 274 262 276 226 C278 192 264 162 240 142 Z", "fill": "skinShade", "opacity": 0.3}, {"id": "hair", "group": "head", "d": "M110 222 C98 150 140 106 200 106 C262 106 304 150 290 222 C284 196 274 180 262 172 C250 188 230 184 222 170 C208 186 182 186 172 170 C160 184 140 186 132 174 C122 186 114 202 110 222 Z", "fill": "hair"}, {"id": "hairCurl", "group": "head", "d": "M190 108 C182 96 194 88 204 96", "stroke": "hair", "strokeWidth": 6}, {"id": "hairShine", "group": "head", "d": "M160 124 C176 116 204 114 226 120", "stroke": "hairLight", "strokeWidth": 4}, {"id": "nose", "group": "head", "d": "M195 252 C199 256 203 256 206 252", "stroke": "skinShade", "strokeWidth": 3}, {"type": "face"}], "face": {"eyes": {"left": [166, 232], "right": [234, 232], "rx": 10, "ry": 12, "color": "ink", "lid": true, "lash": false}, "brows": {"left": [166, 204], "right": [234, 204], "width": 24, "thickness": 4.5, "color": "hair"}, "mouth": {"center": [200, 278], "width": 30, "color": "lip", "inner": "mouthInner", "strokeWidth": 3}, "blush": {"left": [150, 264], "right": [250, 264], "rx": 15, "ry": 9, "color": "blush"}}, "baseBlush": 0.35, "sparkleColor": "#D9B875"}};
+const BEHAVIORS = {"format": "alif-avatar-behaviors", "version": 1, "chapter": 1, "baseMood": "neutral", "moods": {"neutral": {"smile": 0.35, "browRaise": 0.0, "browWorry": 0.0, "squint": 0.0, "blush": 0.0, "tilt": 0, "lean": 0.0, "lookX": 0.0, "lookY": 0.0}, "happy": {"smile": 0.95, "browRaise": 0.45, "browWorry": 0.0, "squint": 0.45, "blush": 0.7, "tilt": 3, "lean": 0.0, "lookX": 0.0, "lookY": 0.0}, "encourage": {"smile": 0.55, "browRaise": 0.3, "browWorry": 0.0, "squint": 0.15, "blush": 0.2, "tilt": 4, "lean": 0.2, "lookX": 0.0, "lookY": 0.0}, "listening": {"smile": 0.3, "browRaise": 0.35, "browWorry": 0.0, "squint": 0.0, "blush": 0.0, "tilt": -5, "lean": 0.6, "lookX": 0.0, "lookY": 0.6}, "thinking": {"smile": 0.1, "browRaise": 0.2, "browWorry": 0.2, "squint": 0.1, "blush": 0.0, "tilt": -3, "lean": 0.0, "lookX": 0.5, "lookY": -0.5}, "concerned": {"smile": 0.2, "browRaise": 0.1, "browWorry": 0.7, "squint": 0.0, "blush": 0.0, "tilt": 5, "lean": 0.3, "lookX": 0.0, "lookY": 0.0}, "watching": {"smile": 0.4, "browRaise": 0.2, "browWorry": 0.0, "squint": 0.05, "blush": 0.0, "tilt": -3, "lean": 0.4, "lookX": 0.0, "lookY": 0.8}, "proud": {"smile": 1.0, "browRaise": 0.55, "browWorry": 0.0, "squint": 0.5, "blush": 0.8, "tilt": 4, "lean": 0.1, "lookX": 0.0, "lookY": 0.0}}, "events": {"lessonStart": {"trigger": "greet", "mood": "happy", "holdMs": 1600}, "teacherSpeaking": {"talking": true, "mood": "encourage"}, "teacherDone": {"talking": false, "mood": "neutral"}, "learnerRecording": {"mood": "listening"}, "scoring": {"mood": "thinking"}, "letterPassed": {"trigger": "celebrate", "mood": "happy", "holdMs": 2200}, "letterAccent": {"trigger": "nod", "mood": "encourage", "holdMs": 1800}, "letterFailed": {"trigger": "nod", "mood": "concerned", "holdMs": 1800}, "nothingHeard": {"trigger": "tilt", "mood": "listening", "holdMs": 1500}, "avatarTapped": {"trigger": "giggle", "mood": "happy", "holdMs": 900}, "learnerWriting": {"mood": "watching"}, "writingPassed": {"trigger": "celebrate", "mood": "happy", "holdMs": 2200}, "writingRetry": {"trigger": "nod", "mood": "encourage", "holdMs": 1800}, "letterMastered": {"trigger": "celebrate", "mood": "proud", "holdMs": 3000}, "lessonResult": {"trigger": "greet", "mood": "encourage", "holdMs": 2400}}};
+const SAMPLE_ENV = {"format": "alif-mouth-envelope", "version": 1, "frameMs": 20, "levels": [0.0, 0.19, 0.49, 0.6, 0.76, 0.85, 0.97, 0.81, 0.75, 0.54, 0.46, 0.22, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.19, 0.29, 0.41, 0.69, 0.68, 0.65, 0.92, 0.75, 0.97, 0.66, 0.78, 0.67, 0.43, 0.34, 0.19, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 0.34, 0.58, 0.72, 0.63, 0.7, 0.76, 0.98, 0.79, 0.77, 0.59, 0.5, 0.33, 0.17, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 0.37, 0.58, 0.71, 0.86, 0.86, 0.74, 0.95, 0.94, 0.84, 0.65, 0.54, 0.31, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.17, 0.44, 0.66, 0.6, 0.88, 0.82, 0.74, 0.74, 0.77, 0.64, 0.33, 0.21, 0.0, 0.0, 0.0, 0.17, 0.39, 0.58, 0.63, 0.87, 0.75, 0.72, 0.88, 0.67, 0.66, 0.61, 0.52, 0.3, 0.15, 0.0, 0.0, 0.0, 0.0]};
+
+const captions = {
+  lessonStart: "As-salamu alaykum! Let's begin with Alif.",
+  teacherSpeaking: "This is Alif — the very first letter.",
+  teacherDone: "Now you try.",
+  learnerRecording: "I'm listening…",
+  scoring: "Let me hear that…",
+  letterPassed: "أَحْسَنْتِ — beautiful!",
+  letterAccent: "Good — very close. Once more?",
+  letterFailed: "That sounded like another letter. Try again with me.",
+  nothingHeard: "I couldn't hear you — a little louder?",
+  avatarTapped: "Hehe — shall we continue?",
+  learnerWriting: "Start at the top and follow the shape.",
+  writingPassed: "Beautiful writing!",
+  writingRetry: "Nice try — trace a little closer to the grey letter.",
+  letterMastered: "You've mastered this letter!",
+  lessonResult: "Here's how you did."
+};
+
+let current = "girl";
+const ctrls = {}; for (const id in RIGS) ctrls[id] = new AvatarController(RIGS[id], BEHAVIORS);
+document.getElementById("attention").oninput = e => { for (const id in ctrls) ctrls[id].setAttention(e.target.value / 100); };
+const main = document.getElementById("main"), mctx = main.getContext("2d");
+
+function btn(parent, label, fn) { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; parent.appendChild(b); return b; }
+const whoRow = document.getElementById("who");
+const whoBtns = {};
+for (const id in RIGS) whoBtns[id] = btn(whoRow, RIGS[id].name, () => select(id));
+function select(id) {
+  current = id; for (const k in whoBtns) whoBtns[k].classList.toggle("on", k === id);
+  document.getElementById("capName").textContent = RIGS[id].name.toUpperCase();
+  ctrls[id].onEvent("lessonStart"); document.getElementById("capText").textContent = captions.lessonStart;
+}
+const evRow = document.getElementById("events");
+for (const ev in BEHAVIORS.events) btn(evRow, ev, () => { ctrls[current].onEvent(ev); document.getElementById("capText").textContent = captions[ev] || ev; talkBtn.classList.toggle("on", ctrls[current].talking); });
+const moodRow = document.getElementById("moods");
+for (const m in BEHAVIORS.moods) btn(moodRow, m, () => ctrls[current].setMood(m));
+
+const talkBtn = document.getElementById("talk");
+talkBtn.onclick = () => { const c = ctrls[current]; c.setTalking(!c.talking); talkBtn.classList.toggle("on", c.talking); };
+let envStart = -1;
+document.getElementById("env").onclick = () => { envStart = performance.now(); ctrls[current].setTalking(true); ctrls[current].setMood("encourage"); };
+const level = document.getElementById("level");
+level.oninput = () => { const v = level.value / 100; ctrls[current].setMouthLevel(v > 0 ? v : null); };
+
+main.addEventListener("click", ev => {
+  const r = main.getBoundingClientRect(), rig = RIGS[current];
+  const scale = Math.min(r.width / rig.viewBox[0], r.height / rig.viewBox[1]);
+  const x = (ev.clientX - r.left - (r.width - rig.viewBox[0] * scale) / 2) / scale;
+  const y = (ev.clientY - r.top - (r.height - rig.viewBox[1] * scale) / 2) / scale;
+  ctrls[current].onTap(x, y); document.getElementById("capText").textContent = captions.avatarTapped;
+});
+
+const trio = document.getElementById("trio"), minis = {};
+for (const id in RIGS) {
+  const d = document.createElement("div"); d.className = "mini";
+  d.innerHTML = `<span>${id}</span><canvas width="400" height="440"></canvas>`;
+  d.onclick = () => select(id); trio.appendChild(d); minis[id] = d.querySelector("canvas").getContext("2d");
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = (now - last) / 1000; last = now;
+  if (envStart >= 0) {
+    const pos = now - envStart;
+    if (pos > SAMPLE_ENV.levels.length * SAMPLE_ENV.frameMs) { envStart = -1; ctrls[current].setMouthLevel(null); ctrls[current].setTalking(false); ctrls[current].setMood("neutral"); }
+    else ctrls[current].setMouthLevel(envelopeLevel(SAMPLE_ENV, pos));
+  }
+  for (const id in ctrls) {
+    const pose = ctrls[id].update(dt);
+    if (id === current) { mctx.clearRect(0, 0, main.width, main.height); drawAvatar(mctx, RIGS[id], pose, main.width, main.height); }
+    const m = minis[id]; m.clearRect(0, 0, 400, 440); drawAvatar(m, RIGS[id], pose, 400, 440);
+  }
+  requestAnimationFrame(frame);
+}
+select("girl");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

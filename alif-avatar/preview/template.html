@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALIF avatars — live preview</title>
+<style>
+  :root{--midnight:#1E2A4A;--lapis:#3B4F82;--mist:#A9B6D3;--pale:#E6EAF3;--ivory:#F5F3EE;--ink:#252A36;--muted:#767B86;--gold:#D9B875;--line:#E4E0D6}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ivory);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 48px}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--lapis);font-weight:600}
+  h1{font:400 32px/1.15 Georgia,"Newsreader",serif;margin:6px 0 4px}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:24px}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}}
+  .stage{position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(170deg,#121A30,#24345C);aspect-ratio:393/430}
+  .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 46%,rgba(217,184,117,.22),transparent 70%)}
+  .arch{position:absolute;left:12%;right:12%;top:9%;bottom:0;border:1.5px solid var(--gold);border-bottom:0;border-radius:999px 999px 0 0;opacity:.75}
+  .stage canvas{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:94%;height:auto;cursor:pointer}
+  .caption{position:absolute;left:8%;right:8%;bottom:14px;background:rgba(18,26,48,.78);border-radius:16px;padding:10px 14px;color:var(--ivory);font-size:14px;backdrop-filter:blur(4px)}
+  .caption b{display:block;font-size:11px;letter-spacing:.14em;color:var(--mist);font-weight:600;margin-bottom:2px}
+  .panel{background:#fff;border-radius:22px;padding:18px 18px 8px;box-shadow:0 1px 0 var(--line)}
+  .panel h3{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  button{border:1px solid var(--line);background:#fff;color:var(--midnight);border-radius:999px;padding:8px 14px;font:600 13px inherit;cursor:pointer}
+  button:hover{border-color:var(--mist)}
+  button.on{background:linear-gradient(160deg,var(--midnight),var(--lapis));color:var(--ivory);border-color:transparent}
+  .who button{padding:8px 16px}
+  label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:10px}
+  input[type=range]{flex:1;accent-color:var(--midnight)}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+  .mini{border-radius:20px;background:linear-gradient(170deg,#121A30,#24345C);aspect-ratio:1/1.1;position:relative;overflow:hidden;cursor:pointer}
+  .mini canvas{position:absolute;inset:0;width:100%;height:100%}
+  .mini span{position:absolute;left:12px;top:10px;color:var(--mist);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .note{color:var(--muted);font-size:13px;margin-top:4px}
+  code{background:var(--pale);padding:1px 6px;border-radius:6px;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">ALIF · Avatar rig v1</div>
+  <h1>Live avatar preview</h1>
+  <p class="sub">The app draws the avatars from these same JSON files. Tap the avatar, or use the buttons to fire the Chapter 1 lesson events.</p>
+
+  <div class="grid">
+    <div class="stage" id="stage">
+      <div class="arch"></div>
+      <canvas id="main" width="800" height="960"></canvas>
+      <div class="caption"><b id="capName">USTADHA NOOR</b><span id="capText">Tap me, or try the lesson events →</span></div>
+    </div>
+
+    <div>
+      <div class="panel">
+        <h3>Teacher</h3>
+        <div class="row who" id="who"></div>
+        <h3>Lesson events (behaviors/chapter1.json)</h3>
+        <div class="row" id="events"></div>
+        <h3>Moods</h3>
+        <div class="row" id="moods"></div>
+        <h3>Talking</h3>
+        <div class="row">
+          <button id="talk">Talk (fake syllables)</button>
+          <button id="env">Talk from envelope</button>
+        </div>
+        <label>Mouth level <input type="range" id="level" min="0" max="100" value="0"></label>
+        <h3>Learner voice (attention)</h3>
+        <label>Mic level <input type="range" id="attention" min="0" max="100" value="0"></label>
+        <p class="note">While the learner records, the app feeds the mic level here: the teacher leans in and lifts her brows.</p>
+        <p class="note">The envelope button plays a sample loudness curve, which is how the app syncs the mouth to the real teacher audio (<code>tools/make_envelope.py</code>).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="trio" id="trio"></div>
+</div>
+
+<script>
+__AVATAR_JS__
+const RIGS = __RIGS__;
+const BEHAVIORS = __BEHAVIORS__;
+const SAMPLE_ENV = __ENVELOPE__;
+
+const captions = {
+  lessonStart: "As-salamu alaykum! Let's begin with Alif.",
+  teacherSpeaking: "This is Alif — the very first letter.",
+  teacherDone: "Now you try.",
+  learnerRecording: "I'm listening…",
+  scoring: "Let me hear that…",
+  letterPassed: "أَحْسَنْتِ — beautiful!",
+  letterAccent: "Good — very close. Once more?",
+  letterFailed: "That sounded like another letter. Try again with me.",
+  nothingHeard: "I couldn't hear you — a little louder?",
+  avatarTapped: "Hehe — shall we continue?",
+  learnerWriting: "Start at the top and follow the shape.",
+  writingPassed: "Beautiful writing!",
+  writingRetry: "Nice try — trace a little closer to the grey letter.",
+  letterMastered: "You've mastered this letter!",
+  lessonResult: "Here's how you did."
+};
+
+let current = "girl";
+const ctrls = {}; for (const id in RIGS) ctrls[id] = new AvatarController(RIGS[id], BEHAVIORS);
+document.getElementById("attention").oninput = e => { for (const id in ctrls) ctrls[id].setAttention(e.target.value / 100); };
+const main = document.getElementById("main"), mctx = main.getContext("2d");
+
+function btn(parent, label, fn) { const b = document.createElement("button"); b.textContent = label; b.onclick = fn; parent.appendChild(b); return b; }
+const whoRow = document.getElementById("who");
+const whoBtns = {};
+for (const id in RIGS) whoBtns[id] = btn(whoRow, RIGS[id].name, () => select(id));
+function select(id) {
+  current = id; for (const k in whoBtns) whoBtns[k].classList.toggle("on", k === id);
+  document.getElementById("capName").textContent = RIGS[id].name.toUpperCase();
+  ctrls[id].onEvent("lessonStart"); document.getElementById("capText").textContent = captions.lessonStart;
+}
+const evRow = document.getElementById("events");
+for (const ev in BEHAVIORS.events) btn(evRow, ev, () => { ctrls[current].onEvent(ev); document.getElementById("capText").textContent = captions[ev] || ev; talkBtn.classList.toggle("on", ctrls[current].talking); });
+const moodRow = document.getElementById("moods");
+for (const m in BEHAVIORS.moods) btn(moodRow, m, () => ctrls[current].setMood(m));
+
+const talkBtn = document.getElementById("talk");
+talkBtn.onclick = () => { const c = ctrls[current]; c.setTalking(!c.talking); talkBtn.classList.toggle("on", c.talking); };
+let envStart = -1;
+document.getElementById("env").onclick = () => { envStart = performance.now(); ctrls[current].setTalking(true); ctrls[current].setMood("encourage"); };
+const level = document.getElementById("level");
+level.oninput = () => { const v = level.value / 100; ctrls[current].setMouthLevel(v > 0 ? v : null); };
+
+main.addEventListener("click", ev => {
+  const r = main.getBoundingClientRect(), rig = RIGS[current];
+  const scale = Math.min(r.width / rig.viewBox[0], r.height / rig.viewBox[1]);
+  const x = (ev.clientX - r.left - (r.width - rig.viewBox[0] * scale) / 2) / scale;
+  const y = (ev.clientY - r.top - (r.height - rig.viewBox[1] * scale) / 2) / scale;
+  ctrls[current].onTap(x, y); document.getElementById("capText").textContent = captions.avatarTapped;
+});
+
+const trio = document.getElementById("trio"), minis = {};
+for (const id in RIGS) {
+  const d = document.createElement("div"); d.className = "mini";
+  d.innerHTML = `<span>${id}</span><canvas width="400" height="440"></canvas>`;
+  d.onclick = () => select(id); trio.appendChild(d); minis[id] = d.querySelector("canvas").getContext("2d");
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = (now - last) / 1000; last = now;
+  if (envStart >= 0) {
+    const pos = now - envStart;
+    if (pos > SAMPLE_ENV.levels.length * SAMPLE_ENV.frameMs) { envStart = -1; ctrls[current].setMouthLevel(null); ctrls[current].setTalking(false); ctrls[current].setMood("neutral"); }
+    else ctrls[current].setMouthLevel(envelopeLevel(SAMPLE_ENV, pos));
+  }
+  for (const id in ctrls) {
+    const pose = ctrls[id].update(dt);
+    if (id === current) { mctx.clearRect(0, 0, main.width, main.height); drawAvatar(mctx, RIGS[id], pose, main.width, main.height); }
+    const m = minis[id]; m.clearRect(0, 0, 400, 440); drawAvatar(m, RIGS[id], pose, 400, 440);
+  }
+  requestAnimationFrame(frame);
+}
+select("girl");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

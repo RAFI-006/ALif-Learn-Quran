@@ -1,0 +1,63 @@
+{
+  "project_info": {
+    "project_number": "688478407047",
+    "project_id": "alif-dev",
+    "storage_bucket": "alif-dev.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:688478407047:android:5ccffb3f250f8de7e9ab22",
+        "android_client_info": {
+          "package_name": "in.inblocks.alif"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "688478407047-8j0s5loj819mqe5ve671l686sd2n8is0.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "in.inblocks.alif",
+            "certificate_hash": "4db5237385d74af9148bbb2bce30883885010aaf"
+          }
+        },
+        {
+          "client_id": "688478407047-j9sarotquf9h71i7r3nvod409g4uuehg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "in.inblocks.alif",
+            "certificate_hash": "852445db941f652d6ab7748c7fa3ed0ff8b10b05"
+          }
+        },
+        {
+          "client_id": "688478407047-jl86vi6k957tm8h1crocvhqlku7srb8l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "in.inblocks.alif",
+            "certificate_hash": "c05c8aae0743bc309a9915a059b28602c890677c"
+          }
+        },
+        {
+          "client_id": "688478407047-0k8l69lj33r10oqhiijl5uk5dego0rij.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAFe12_z6szswdgGAzSey-iSnF8wBTG2wQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "688478407047-0k8l69lj33r10oqhiijl5uk5dego0rij.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
