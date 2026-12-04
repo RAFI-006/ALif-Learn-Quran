@@ -14,5 +14,7 @@ Rules:
   scorer identical to `ml/reference/alif_letter_scorer_reference.py`.
 - **Model-side work (notebook, scorer rules, ONNX export, calibration) is done by the developer himself
   to learn: explain and guide step by step; don't rewrite it for him.** App code can be written normally.
+- Git: never add `Co-Authored-By` (or any Claude/AI attribution) lines to commit messages or PRs.
 - Build order: (1) Android spike — record → ONNX → score on a real phone, check against
   `ml/testdata/letter_scorer.csv`; (2) model download manager; (3) lesson screen; (4) other screens; (5) iOS.
+- Don't add Co-Authored-By lines to commit messages.
