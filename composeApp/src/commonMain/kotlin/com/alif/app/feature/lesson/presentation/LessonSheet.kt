@@ -70,6 +70,7 @@ import com.alif.app.resources.lesson_continue_later
 import com.alif.app.resources.lesson_handwriting
 import com.alif.app.resources.lesson_mastery
 import com.alif.app.resources.lesson_pronunciation
+import com.alif.app.resources.lesson_skip_letter
 import com.alif.app.resources.lesson_step_write
 import com.alif.app.resources.lesson_tries
 import com.alif.app.resources.lesson_tries_value
@@ -218,6 +219,7 @@ private fun SayControls(state: LessonState, onIntent: (LessonIntent) -> Unit) {
         Text(state.sayHintText(), style = MaterialTheme.typography.labelMedium, color = AlifColors.Periwinkle, textAlign = TextAlign.Center)
         if (state.sayHint == SayHint.PREPARING && state.downloadPercent > 0) DownloadBar(state.downloadPercent)
         if (state.canContinueWithoutPass) ContinueLater(onClick = { onIntent(LessonIntent.ContinueAnyway) })
+        if (state.canSkip) SkipLetter(onClick = { onIntent(LessonIntent.SkipLetter) })
     }
 }
 
@@ -301,6 +303,21 @@ private fun ContinueLater(onClick: () -> Unit) {
             .padding(top = 6.h)
             .clip(CircleShape)
             .background(AlifColors.PaleIndigoSoft)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 14.w, vertical = 6.h),
+    )
+}
+
+/** Quiet way out: skip this letter for now (it comes back for review). */
+@Composable
+private fun SkipLetter(onClick: () -> Unit) {
+    Text(
+        text = stringResource(Res.string.lesson_skip_letter),
+        style = MaterialTheme.typography.labelMedium,
+        color = AlifColors.Graphite,
+        modifier = Modifier
+            .padding(top = 4.h)
+            .clip(CircleShape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 14.w, vertical = 6.h),
     )

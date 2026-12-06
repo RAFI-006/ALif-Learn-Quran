@@ -175,6 +175,7 @@
     <string name="hint_attempt">%1$d% · ketuk untuk mencoba lagi</string>
     <string name="hint_passed">%1$d% · sekarang ketuk Tulis</string>
     <string name="lesson_continue_later">Lanjut — latihan nanti</string>
+    <string name="lesson_skip_letter">Lewati — latihan nanti</string>
     <string name="lesson_mastery">Penguasaan %1$d%</string>
     <string name="lesson_unlocks_next">%1$d% membuka %2$s</string>
     <string name="lesson_unlocked_next">%1$s terbuka</string>

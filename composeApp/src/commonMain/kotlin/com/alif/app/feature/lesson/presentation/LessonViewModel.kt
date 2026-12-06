@@ -70,6 +70,7 @@ class LessonViewModel(
         LessonIntent.TapMic -> tapMic()
         LessonIntent.TapWrite -> openWriting()
         LessonIntent.ContinueAnyway -> continueWithoutPass()
+        LessonIntent.SkipLetter -> skipLetter()
         LessonIntent.CloseWriting -> setState { copy(step = LessonStep.SAY) }
         LessonIntent.WritingDemoStarted -> setState { copy(noorLine = NoorLine.WriteDemo) }
         is LessonIntent.WritingChecked -> onWritingChecked(intent.score)
@@ -232,6 +233,20 @@ class LessonViewModel(
     private fun continueWithoutPass() {
         setState { copy(needsReview = true, canWrite = true, canContinueWithoutPass = false) }
         openWriting(NoorLine.PractiseLater)
+    }
+
+    /**
+     * Skip (pass) without a passing score: the letter is saved for review, which opens the next one,
+     * and the lesson moves on. A letter already mastered stays mastered.
+     */
+    private fun skipLetter() {
+        if (!currentState.canSkip) return
+        stopSpeaking()
+        val s = currentState
+        viewModelScope.launch {
+            saveResult(s.letter.glyph, s.bestPronunciation, s.bestHandwriting, needsReview = !s.isMastered)
+            sendEffect(LessonEffect.GoToNextLetter(s.nextLetter?.glyph))
+        }
     }
 
     // ---------------------------------------------------------------- write

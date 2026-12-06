@@ -171,6 +171,7 @@
     <string name="hint_attempt">%1$d% · फिर कोशिश के लिए टैप करें</string>
     <string name="hint_passed">%1$d% · अब ‘लिखें’ पर टैप करें</string>
     <string name="lesson_continue_later">आगे बढ़ें — बाद में अभ्यास</string>
+    <string name="lesson_skip_letter">छोड़ें — बाद में अभ्यास</string>
     <string name="lesson_mastery">महारत %1$d%</string>
     <string name="lesson_unlocks_next">%1$d% पर %2$s खुलेगा</string>
     <string name="lesson_unlocked_next">%1$s खुल गया</string>

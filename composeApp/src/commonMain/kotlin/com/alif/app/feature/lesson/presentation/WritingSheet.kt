@@ -142,7 +142,7 @@ private fun WritingCanvas(state: WritingState, onIntent: (WritingIntent) -> Unit
     val arabic = AlifFonts.Arabic
     var canvasSize by remember { mutableStateOf(IntSize.Zero) }
     val ghost by animateColorAsState(if (state.isDemoing) AlifColors.MistBlue else AlifColors.StoneHighest, tween(AlifMotion.EMPHASIZED_MS))
-    val layout = remember(canvasSize, state.glyph, arabic) { canvasSize.takeIf { it.height > 0 }?.let { glyphLayout(measurer, state.glyph, arabic, it.height.toFloat(), density) } }
+    val guide = remember(canvasSize, state.glyph, arabic) { canvasSize.takeIf { it.height > 0 }?.let { glyphGuide(measurer, state.glyph, arabic, it.height.toFloat(), density) } }
     val description = stringResource(Res.string.cd_writing_canvas, state.letterName)
     val shape = RoundedCornerShape(22.r)
 
@@ -157,7 +157,7 @@ private fun WritingCanvas(state: WritingState, onIntent: (WritingIntent) -> Unit
             .semantics { contentDescription = description },
     ) {
         drawGuideLines()
-        layout?.let { drawGlyph(it, ghost) }
+        guide?.let { drawGlyph(it, ghost) }
         drawStrokes(state.strokes, AlifColors.MidnightLapis, size.height * PEN_SHARE)
     }
 }

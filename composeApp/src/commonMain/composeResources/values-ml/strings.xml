@@ -171,6 +171,7 @@
     <string name="hint_attempt">%1$d% · വീണ്ടും ശ്രമിക്കാൻ ടാപ്പ് ചെയ്യുക</string>
     <string name="hint_passed">%1$d% · ഇനി ‘എഴുതുക’ ടാപ്പ് ചെയ്യുക</string>
     <string name="lesson_continue_later">തുടരുക — പിന്നീട് പരിശീലിക്കാം</string>
+    <string name="lesson_skip_letter">ഒഴിവാക്കുക — പിന്നീട് പരിശീലിക്കാം</string>
     <string name="lesson_mastery">പ്രാവീണ്യം %1$d%</string>
     <string name="lesson_unlocks_next">%1$d% നേടിയാൽ %2$s തുറക്കും</string>
     <string name="lesson_unlocked_next">%1$s തുറന്നു</string>

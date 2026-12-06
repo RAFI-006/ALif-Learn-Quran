@@ -172,6 +172,7 @@
     <string name="hint_attempt">%1$d% · اضغط لتحاول مجددًا</string>
     <string name="hint_passed">%1$d% · الآن اضغط «اكتب»</string>
     <string name="lesson_continue_later">تابع — وسنتدرّب لاحقًا</string>
+    <string name="lesson_skip_letter">تخطَّ — وسنتدرّب لاحقًا</string>
     <string name="lesson_mastery">الإتقان %1$d%</string>
     <string name="lesson_unlocks_next">%1$d% يفتح %2$s</string>
     <string name="lesson_unlocked_next">فُتح %1$s</string>

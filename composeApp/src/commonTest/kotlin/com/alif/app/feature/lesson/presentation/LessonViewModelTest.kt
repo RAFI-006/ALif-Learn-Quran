@@ -242,6 +242,25 @@ class LessonViewModelTest {
         assertEquals(NoorLine.PractiseLater, vm.state.value.noorLine)
     }
 
+    @Test fun skippingWithoutPassingMarksForReviewAndGoesToTheNextLetter() = runTest {
+        val vm = viewModel()
+        val effects = effectsOf(vm)
+        vm.say("q", "aa")
+        assertTrue(vm.state.value.canSkip)
+
+        vm.onIntent(LessonIntent.SkipLetter)
+        assertEquals(listOf<LessonEffect>(LessonEffect.GoToNextLetter("ت")), effects)
+        val saved = progress.progress.value[BAA]
+        assertEquals(true, saved?.needsReview)
+        assertEquals(false, saved?.mastered)
+    }
+
+    @Test fun skipGivesWayToContinueLaterAfterThreeMisses() = runTest {
+        val vm = viewModel()
+        repeat(3) { vm.say("q", "aa") }
+        assertFalse(vm.state.value.canSkip)
+    }
+
     @Test fun writeStaysLockedUntilSayPasses() = runTest {
         val vm = viewModel()
         vm.onIntent(LessonIntent.TapWrite)

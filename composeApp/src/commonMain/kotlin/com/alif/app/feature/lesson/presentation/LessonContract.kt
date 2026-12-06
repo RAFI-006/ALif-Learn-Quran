@@ -86,6 +86,9 @@ data class LessonState(
     val unlockFraction: Float get() = unlockThreshold / PERCENT
     val isMastered: Boolean get() = masteryPercent >= unlockThreshold
 
+    /** On the Say step the learner may skip the letter (set aside for review) at any time. */
+    val canSkip: Boolean get() = step == LessonStep.SAY && !canContinueWithoutPass && micStatus != MicStatus.RECORDING && micStatus != MicStatus.SCORING
+
     /** Mastered, or set aside with the 3-tries rule: the next letter is open either way. */
     val canGoNext: Boolean get() = isMastered || needsReview
     val resultAction: ResultAction
@@ -127,6 +130,7 @@ sealed interface LessonIntent : UiIntent {
     data object TapMic : LessonIntent
     data object TapWrite : LessonIntent
     data object ContinueAnyway : LessonIntent
+    data object SkipLetter : LessonIntent
     data object CloseWriting : LessonIntent
     data object WritingDemoStarted : LessonIntent
     data class WritingChecked(val score: Int) : LessonIntent
